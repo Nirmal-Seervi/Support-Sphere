@@ -1,0 +1,15 @@
+angularapp/node_modules
+karma
+junit
+angularapp/.editorconfig
+angularapp/package-lock.json
+angularapp/tsconfig.app.json
+angularapp/tsconfig.json
+angularapp/src/test.ts
+angularapp/tsconfig.spec.json
+angularapp/angular.json
+springapp/pom.xml
+springapp/mvnw
+springapp/mvnw.cmd
+springapp/target
+ 
