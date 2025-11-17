@@ -1,5 +1,9 @@
 package com.examly.springapp.repository;
 
-public interface SupportAgentRepo {
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.examly.springapp.model.SupportAgent;
+
+public interface SupportAgentRepo extends JpaRepository<SupportAgent,Long> {
 
 }
