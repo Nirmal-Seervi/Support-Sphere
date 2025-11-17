@@ -1,5 +1,5 @@
-export interface SupportAgent {
-
+export interface SupportAgent 
+{
     agentId?:number;
     name:string;
     email:string;
@@ -11,6 +11,4 @@ export interface SupportAgent {
     profile:string;
     shiftTiming:string;
     remarks:string;
-
-
 }
