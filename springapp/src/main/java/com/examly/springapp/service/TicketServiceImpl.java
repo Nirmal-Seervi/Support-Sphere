@@ -1,5 +1,79 @@
 package com.examly.springapp.service;
 
-public class TicketServiceImpl {
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import com.examly.springapp.model.SupportAgent;
+import com.examly.springapp.model.Ticket;
+import com.examly.springapp.repository.SupportAgentRepo;
+import com.examly.springapp.repository.TicketRepo;
+import com.examly.springapp.repository.UserRepo;
+
+public class TicketServiceImpl implements TicketService{
+
+    @Autowired
+    TicketRepo ticketRepo;
+
+    @Override
+    public Ticket addTicket(Ticket ticket) {
+        return ticketRepo.save(ticket);
+    }
+
+    @Override
+    public Ticket getTicketById(Long ticketId) {
+        return ticketRepo.findById(ticketId).orElse(null);
+    }
+
+    @Override
+    public List<Ticket> getAllTickets() {
+        return ticketRepo.findAll();
+    }
+
+    @Override
+    public Ticket updateTicket(Long ticketId, Ticket ticket) {
+       Ticket  oldTicket = ticketRepo.findById(ticketId).orElse(null);
+       if(oldTicket!=null){
+        oldTicket.setTitle(ticket.getTitle());
+        oldTicket.setDescription(ticket.getDescription());
+        oldTicket.setPriority(ticket.getPriority());
+        oldTicket.setStatus(ticket.getStatus());
+        oldTicket.setCreatedDate(ticket.getCreatedDate());
+        oldTicket.setResolutionDate(ticket.getResolutionDate());
+        oldTicket.setIssueCategory(ticket.getIssueCategory());
+        oldTicket.setResolutionSummary(ticket.getResolutionSummary());
+        oldTicket.setSatisfied(ticket.isSatisfied());
+        oldTicket.setUser(ticket.getUser());
+        oldTicket.setSupportAgent(ticket.getSupportAgent());
+
+        return ticketRepo.save(oldTicket);
+        
+       }
+
+       return null;
+    }
+
+    @Override
+    public Ticket deleteTicket(Long ticketId) {
+
+        Ticket ticket = ticketRepo.findById(ticketId).orElse(null);
+        if(ticket !=null)
+        {
+            ticketRepo.delete(ticket);
+            return ticket;
+
+        }
+        return null;
+    }
+
+    @Override
+    public List<Ticket> getTicketsByAgentId(Long agentId) {
+        return ticketRepo.findBySuppoerAgent_AgentId(agentId);
+    }
+
+    @Override
+    public List<Ticket> getTicketsByUserId(Long userId) {
+        return ticketRepo.findByUser_UserId(userId);
+    }
 
 }
