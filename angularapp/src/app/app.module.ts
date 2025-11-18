@@ -26,7 +26,26 @@ import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    AuthguardComponent,
+    CliennavComponent,
+    ClientViewTicketsComponent,
+    ClientpostfeedbackComponent,
+    ClientviewfeedbackComponent,
+    ErrorComponent,
+    HomePageComponent,
+    LoginComponent,
+    ManagerDashboardComponent,
+    ManagerViewAgentsComponent,
+    ManagerViewTicketsComponent,
+    ManagernavComponent,
+    ManagerviewfeedbackComponent,
+    SignupComponent,
+    SupportAgentManagementComponent,
+    SupportAgentManagementComponent,
+    SupportedAgentsComponent,
+    TicketDetailsComponent,
+    TicketManagementComponent
   ],
   imports: [
     BrowserModule,

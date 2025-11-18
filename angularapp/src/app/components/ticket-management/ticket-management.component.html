@@ -1,1 +1,34 @@
-<p>ticket-management works!</p>
+<h1>Create New Ticket</h1>
+<form (ngSubmit)="addTicket(form)" #form="ngForm">
+    <label for="title">Title</label>
+    <input type="text" name="title" id="title" [(ngModel)]="ticket.title" required>
+    <div *ngIf="form.submitted && !ticket.title">Title is required</div><br>
+
+    <label for="description">Description</label>
+    <textarea name="description" id="description" [(ngModel)]="ticket.description" required></textarea>
+    <div *ngIf="form.submitted && !ticket.description">Description is required</div><br>
+
+    <label for="priority">Priority</label>
+    <select [(ngModel)]="ticket.priority" name="priority" id="priority" required>
+        <option *ngFor="let priority of priorityList" [value]="priority">
+            {{priority}}
+        </option>
+    </select><br>
+
+    <label for="issueCategory">Issue Category</label>
+    <select [(ngModel)]="ticket.issueCategory" name="issueCategory" id="issueCategory" required>
+        <option *ngFor="let category of issueCategoryList" [value]="category">
+            {{category}}
+        </option>
+    </select><br>
+
+    <button type="submit">Add Ticket</button>
+
+    <div *ngIf="form.submitted && form.valid">
+        <h3>Ticket Added Successfully!</h3>
+        <button (click)="formRest(form)">Ok</button>
+    </div>
+
+</form>
+
+
