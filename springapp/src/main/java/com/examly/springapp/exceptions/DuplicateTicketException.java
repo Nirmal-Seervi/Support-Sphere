@@ -1,5 +1,7 @@
 package com.examly.springapp.exceptions;
 
-public class DuplicateTicketException {
-
+public class DuplicateTicketException extends RuntimeException{
+    public DuplicateTicketException(String msg){
+        super(msg);
+    }
 }

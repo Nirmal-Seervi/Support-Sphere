@@ -1,5 +1,7 @@
 package com.examly.springapp.exceptions;
 
-public class TicketDeletionException {
-
+public class TicketDeletionException extends RuntimeException{
+    public TicketDeletionException(String msg){
+        super(msg);
+    }
 }

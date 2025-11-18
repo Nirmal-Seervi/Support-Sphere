@@ -1,9 +1,26 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { User } from '../models/user.model';
+import { Login } from '../models/login.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
 
-  constructor() { }
+
+  apiUrl="";
+
+  constructor(private httpClient:HttpClient) { }
+
+  register(user:User):Observable<any>{
+    return this.httpClient.post(this.apiUrl,user);
+  }
+
+
+  login(login:Login):Observable<any>{
+    return this.httpClient.post(this.apiUrl,login)
+
+  }
 }

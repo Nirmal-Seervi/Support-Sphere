@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { AuthguardComponent } from './components/authguard/authguard.component';
@@ -21,32 +20,19 @@ import { SupportAgentManagementComponent } from './components/support-agent-mana
 import { SupportedAgentsComponent } from './components/supported-agents/supported-agents.component';
 import { TicketDetailsComponent } from './components/ticket-details/ticket-details.component';
 import { TicketManagementComponent } from './components/ticket-management/ticket-management.component';
+import { HttpClientModule } from '@angular/common/http';
+import { FormsModule } from '@angular/forms';
+
 
 @NgModule({
   declarations: [
-    AppComponent,
-    AuthguardComponent,
-    ClientViewTicketsComponent,
-    CliennavComponent,
-    ClientpostfeedbackComponent,
-    ClientviewfeedbackComponent,
-    ErrorComponent,
-    HomePageComponent,
-    LoginComponent,
-    ManagerDashboardComponent,
-    ManagerViewAgentsComponent,
-    ManagerViewTicketsComponent,
-    ManagernavComponent,
-    ManagerviewfeedbackComponent,
-    SignupComponent,
-    SupportAgentManagementComponent,
-    SupportedAgentsComponent,
-    TicketDetailsComponent,
-    TicketManagementComponent
+    AppComponent
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    HttpClientModule,
+    FormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]
