@@ -17,6 +17,7 @@ public class User {
     private String username;
     private String mobileNumber;
     private String userRole;   //Manager/Client
+  
     public long getUserId() {
         return userId;
     }
