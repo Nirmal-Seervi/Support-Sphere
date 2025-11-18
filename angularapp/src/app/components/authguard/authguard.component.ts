@@ -6,17 +6,5 @@ import { Component } from '@angular/core';
   styleUrls: ['./authguard.component.css']
 })
 export class AuthguardComponent {
-
-
   
-
-  
-
-
-
-
-
-
-
-
 }
