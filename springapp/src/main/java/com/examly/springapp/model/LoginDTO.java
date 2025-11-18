@@ -42,10 +42,4 @@ public class LoginDTO {
    }
    public LoginDTO() {
    }
-
-   
-
-
-
-
 }
