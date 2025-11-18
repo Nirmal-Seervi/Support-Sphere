@@ -3,10 +3,14 @@ package com.examly.springapp.service;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.examly.springapp.model.SupportAgent;
+import com.examly.springapp.model.User;
 import com.examly.springapp.repository.SupportAgentRepo;
+import com.examly.springapp.repository.UserRepo;
 
+@Service
 public class SupportAgentServiceImpl  implements SupportAgentService{
 
     @Autowired
@@ -17,14 +21,14 @@ public class SupportAgentServiceImpl  implements SupportAgentService{
 
         return supportAgentRepo.save(supportAgent); 
     }
-
+    
     @Override
     public SupportAgent getSupportAgentById(Long agentId) {
         return supportAgentRepo.findById(agentId).orElse(null);
     }
 
     @Override
-    public List<SupportAgent> getAllSupportAgent() {
+    public List<SupportAgent> getAllSupportAgents() {
         return supportAgentRepo.findAll();
     }
 

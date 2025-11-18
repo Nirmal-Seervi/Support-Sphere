@@ -1,21 +1,31 @@
-package com.examly.springapp.config;
+// package com.examly.springapp.config;
 
-import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.web.SecurityFilterChain;
+// // import org.springframework.context.annotation.Configuration;
+// // import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+// // import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+// // import org.springframework.security.web.SecurityFilterChain;
 
-@Configuration
-@EnableWebSecurity
-public class SecurityConfig {
+// // import org.springframework.context.annotation.Configuration;
+// // import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+// // import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+// // import org.springframework.security.web.SecurityFilterChain;
 
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
-         http.csrf(csrf -> csrf.disable())
-        .authorizeHttpRequests( auth -> auth
-                .anyRequest().permitAll()
-        );
-        return http.build();
+// // import org.springframework.context.annotation.Configuration;
+// // import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+// // import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+// // import org.springframework.security.web.SecurityFilterChain;
 
-    }
+// // @Configuration
+// // @EnableWebSecurity
+// public class SecurityConfig {
 
-}
+//     // public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
+//     //      http.csrf(csrf -> csrf.disable())
+//     //     .authorizeHttpRequests( auth -> auth
+//     //             .anyRequest().permitAll()
+//     //     );
+//     //     return http.build();
+
+//     // }
+
+// }

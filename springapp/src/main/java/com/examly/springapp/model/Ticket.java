@@ -1,13 +1,21 @@
 package com.examly.springapp.model;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 
 @Entity
 public class Ticket {
@@ -16,6 +24,7 @@ public class Ticket {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     private long ticketId;
+
     private String title;
     private String description;
     private String priority;
@@ -31,8 +40,15 @@ public class Ticket {
     private User user;
 
     @ManyToOne
-    @JoinColumn(name="agent_id",nullable = true)
+    @JoinColumn(name="agent_id",nullable = false)
     private SupportAgent supportAgent;
+
+
+    @OneToMany(mappedBy = "ticket", cascade = CascadeType.ALL)
+    @JsonIgnore
+    private List<Feedback> feedbacks = new ArrayList<>();
+
+
 
     public long getTicketId() {
         return ticketId;
@@ -129,13 +145,22 @@ public class Ticket {
     public void setSupportAgent(SupportAgent supportAgent) {
         this.supportAgent = supportAgent;
     }
+    
 
     public Ticket() {
     }
 
+    public List<Feedback> getFeedbacks() {
+        return feedbacks;
+    }
+
+    public void setFeedbacks(List<Feedback> feedbacks) {
+        this.feedbacks = feedbacks;
+    }
+
     public Ticket(long ticketId, String title, String description, String priority, String status,
             LocalDate createdDate, LocalDate resolutionDate, String issueCategory, String resolutionSummary,
-            boolean satisfied, User user, SupportAgent supportAgent) {
+            boolean satisfied, User user, SupportAgent supportAgent, List<Feedback> feedbacks) {
         this.ticketId = ticketId;
         this.title = title;
         this.description = description;
@@ -148,7 +173,11 @@ public class Ticket {
         this.satisfied = satisfied;
         this.user = user;
         this.supportAgent = supportAgent;
+        this.feedbacks = feedbacks;
     }
+    
+
+    
 
 
     

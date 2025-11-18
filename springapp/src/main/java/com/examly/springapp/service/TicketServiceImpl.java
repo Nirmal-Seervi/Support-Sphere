@@ -3,21 +3,40 @@ package com.examly.springapp.service;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.examly.springapp.model.SupportAgent;
 import com.examly.springapp.model.Ticket;
+import com.examly.springapp.model.User;
 import com.examly.springapp.repository.SupportAgentRepo;
 import com.examly.springapp.repository.TicketRepo;
 import com.examly.springapp.repository.UserRepo;
 
+@Service
 public class TicketServiceImpl implements TicketService{
 
     @Autowired
     TicketRepo ticketRepo;
 
+    @Autowired
+    UserRepo userRepo;
+
+    @Autowired
+    SupportAgentRepo supportAgentRepo;
+
     @Override
     public Ticket addTicket(Ticket ticket) {
-        return ticketRepo.save(ticket);
+        User user = userRepo.findById(ticket.getUser().getUserId()).orElse(null);
+        SupportAgent agent = supportAgentRepo.findById(ticket.getSupportAgent().getAgentId()).orElse(null);
+        if(user!=null && agent!=null){
+            user.getTickets().add(ticket);
+            userRepo.save(user);
+            ticket.setUser(user);
+            agent.getTickets().add(ticket);
+            ticket.setSupportAgent(agent);
+        }
+        
+       return ticketRepo.save(ticket);
     }
 
     @Override
@@ -61,14 +80,13 @@ public class TicketServiceImpl implements TicketService{
         {
             ticketRepo.delete(ticket);
             return ticket;
-
         }
         return null;
     }
 
     @Override
     public List<Ticket> getTicketsByAgentId(Long agentId) {
-        return ticketRepo.findBySuppoerAgent_AgentId(agentId);
+        return ticketRepo.findBySupportAgent_AgentId(agentId);
     }
 
     @Override
