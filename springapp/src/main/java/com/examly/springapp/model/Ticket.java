@@ -2,6 +2,8 @@ package com.examly.springapp.model;
 
 import java.time.LocalDate;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -29,7 +31,9 @@ public class Ticket {
     @ManyToOne
     @JoinColumn(name="user_id",nullable = false)
     private User user;
-
+    
+    
+    @JsonBackReference
     @ManyToOne
     @JoinColumn(name="agent_id",nullable = true)
     private SupportAgent supportAgent;

@@ -1,1 +1,81 @@
-<p>client-view-tickets works!</p>
+<div class="tickets-container">
+    <h2>Your Tickets</h2>
+
+
+    <!-- search & filter -->
+    <div class="filters">
+        <div class="filters">
+        <label for="search">Search by:</label>
+        <input type="text" [(ngModel)]="searchText"  (input)="getfilteredTickets()" placeholder="Ticket title or Issue" />
+    </div>
+
+    <div class="filter-box">
+        <label for="filter">Filter by Priority:</label>
+        <select [(ngModel)]="selectedPriority" (change)="getTicketsByPriority()">
+        <option *ngFor="let p of priorities">{{p}}</option>
+    </select>
+</div>
+    </div>
+
+
+
+    <!-- Ticket Table -->
+    <table border="1" class="tickets-table">
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>TITLE</th>
+                <th>ISSUE CATEGORY</th>
+                <th>PRIORITY</th>
+                <th>CREATED DATE</th>
+                <th>STATUS</th>
+                <th>RESOLUTION DATE</th>
+                <th>ACTION</th>
+            </tr>
+        </thead>
+
+
+
+
+        <tbody>
+            <!-- display tickets dynamically -->
+
+            <tr *ngFor="let ticket of filteredTickets; let i=index">
+            
+            <td>{{i+1}}</td>
+        <td>{{ticket.title}}</td>
+        <td>{{ticket.issueCategory}}</td>
+        <td>{{ticket.priority}}</td>
+        <td>{{ticket.createdDate | date:'yyyy-MM-dd' }}</td>
+        <td>{{ticket.status}}</td>
+        <td>{{ticket.resolutionDate || 'Not Resolved' }}</td>
+
+        <td>
+            <button class="edit-butn">Edit</button>
+            <button class="delete-btn">Delete</button>
+        </td>
+
+
+    </tr>
+
+
+
+
+    <!-- if no records found -->
+
+    <tr *ngIf="filteredTickets.length===0">
+    <td colspan="8" style="text-align:center; color:gray;">
+    Oops! No records found </td>
+
+    </tr>
+    </tbody>
+    </table>
+
+
+
+    
+
+
+
+
+</div>
