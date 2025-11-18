@@ -20,9 +20,6 @@ import { SupportAgentManagementComponent } from './components/support-agent-mana
 import { SupportedAgentsComponent } from './components/supported-agents/supported-agents.component';
 import { TicketDetailsComponent } from './components/ticket-details/ticket-details.component';
 import { TicketManagementComponent } from './components/ticket-management/ticket-management.component';
-import { HttpClientModule } from '@angular/common/http';
-import { FormsModule } from '@angular/forms';
-
 
 @NgModule({
   declarations: [
