@@ -63,11 +63,4 @@ public class User {
         this.mobileNumber = mobileNumber;
         this.userRole = userRole;
     }
-
-
-    
-
-    
-
-
 }
