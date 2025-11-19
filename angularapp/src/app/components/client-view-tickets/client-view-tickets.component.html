@@ -1,81 +1,52 @@
-<div class="tickets-container">
+<div class="ticket-container">
     <h2>Your Tickets</h2>
-
-
-    <!-- search & filter -->
-    <div class="filters">
-        <div class="filters">
-        <label for="search">Search by:</label>
-        <input type="text" [(ngModel)]="searchText"  (input)="getfilteredTickets()" placeholder="Ticket title or Issue" />
-    </div>
-
-    <div class="filter-box">
-        <label for="filter">Filter by Priority:</label>
+  
+    <!-- Search and Filter -->
+    <div class="filter-section">
+      <div>
+        <label>Search by:</label>
+        <input type="text" [(ngModel)]="searchText" (input)="getfilteredTickets()" placeholder="Ticket Title or Issue">
+      </div>
+      <div>
+        <label>Filter by Priority:</label>
         <select [(ngModel)]="selectedPriority" (change)="getTicketsByPriority()">
-        <option *ngFor="let p of priorities">{{p}}</option>
-    </select>
-</div>
+          <option *ngFor="let priority of priorities" [value]="priority">{{priority}}</option>
+        </select>
+      </div>
     </div>
-
-
-
-    <!-- Ticket Table -->
-    <table border="1" class="tickets-table">
-        <thead>
-            <tr>
-                <th>S.No</th>
-                <th>TITLE</th>
-                <th>ISSUE CATEGORY</th>
-                <th>PRIORITY</th>
-                <th>CREATED DATE</th>
-                <th>STATUS</th>
-                <th>RESOLUTION DATE</th>
-                <th>ACTION</th>
-            </tr>
-        </thead>
-
-
-
-
-        <tbody>
-            <!-- display tickets dynamically -->
-
-            <tr *ngFor="let ticket of filteredTickets; let i=index">
-            
-            <td>{{i+1}}</td>
-        <td>{{ticket.title}}</td>
-        <td>{{ticket.issueCategory}}</td>
-        <td>{{ticket.priority}}</td>
-        <td>{{ticket.createdDate | date:'yyyy-MM-dd' }}</td>
-        <td>{{ticket.status}}</td>
-        <td>{{ticket.resolutionDate || 'Not Resolved' }}</td>
-
-        <td>
-            <button class="edit-butn">Edit</button>
-            <button class="delete-btn">Delete</button>
-        </td>
-
-
-    </tr>
-
-
-
-
-    <!-- if no records found -->
-
-    <tr *ngIf="filteredTickets.length===0">
-    <td colspan="8" style="text-align:center; color:gray;">
-    Oops! No records found </td>
-
-    </tr>
-    </tbody>
+  
+    <!-- Tickets Table -->
+    <table  border="1"   class="ticket-table">
+      <thead>
+        <tr>
+          <th>S.NO</th>
+          <th>TITLE</th>
+          <th>ISSUE CATEGORY</th>
+          <th>PRIORITY</th>
+          <th>CREATED DATE</th>
+          <th>TICKET STATUS</th>
+          <th>RESOLUTION DATE</th>
+          <th>ACTION</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let ticket of filteredTickets; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ ticket.title }}</td>
+          <td>{{ ticket.issueCategory }}</td>
+          <td>{{ ticket.priority }}</td>
+          <td>{{ ticket.createdDate }}</td>
+          <td>{{ ticket.status }}</td>
+          <td>{{ ticket.resolutionDate ? ticket.resolutionDate : 'Not Resolved' }}</td>
+          <td>
+            <button class="btn-edit" (click)="editTicket(ticket.ticketId)">Edit</button>
+            <button class="btn-delete" (click)="deleteTicket(ticket.ticketId)">Delete</button>
+            <button class="btn-view" *ngIf="ticket.supportAgent" (click)="viewAgent(ticket.supportAgent.agentId)">View Agent</button>
+          </td>
+        </tr>
+        <tr *ngIf="filteredTickets.length === 0">
+          <td colspan="8">Oops! No records found</td>
+        </tr>
+      </tbody>
     </table>
-
-
-
-    
-
-
-
-
-</div>
+  </div>

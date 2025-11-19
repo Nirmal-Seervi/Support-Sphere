@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { Ticket } from 'src/app/models/ticket.model';
 import { TicketService } from 'src/app/services/ticket.service';
 
@@ -16,13 +17,20 @@ export class ClientViewTicketsComponent implements OnInit{
   priorities=['All Priorities','High','Medium','Low'];
 
 
-  constructor(private service:TicketService){
+  constructor(private service:TicketService,private router:Router){
+
 
   }
   ngOnInit(): void {
-    this.service.getAllTickets().subscribe(data=>{
-      this.tickets=data
-      this.filteredTickets=data});  }
+    this.loadTickets()
+     }
+
+
+      loadTickets(){
+        this.service.getAllTickets().subscribe(data=>{
+          this.tickets=data
+          this.filteredTickets=data}); 
+      }
 
 
 
@@ -39,5 +47,29 @@ export class ClientViewTicketsComponent implements OnInit{
         }
         
       }
+
+
+      editTicket(ticketId: number){
+
+        this.router.navigate(['/ticket-management',ticketId]);
+        
+      }
+
+
+      deleteTicket(ticketId: number){
+        if(confirm('Are you sure you want to delete this ticket?')) {
+          this.service.deleteTicket(ticketId).subscribe(()=>{
+            alert('Ticket deleted successfully!');
+            this.loadTickets()
+          })
+        }
+      }
+
+
+      
+ viewAgent(agentId: number) {
+  this.router.navigate(['/ticket-details', agentId]);
+}
+
 
 }
