@@ -25,7 +25,6 @@ public class UserServiceImpl implements UserService{
         private final JwtUtils jwtUtils;
         private final PasswordEncoder passwordEncoder;
 
-    UserPrincipal userPrincipal;
 
 
      public UserServiceImpl(UserRepo userRepo, AuthenticationManager authenticationManager, JwtUtils jwtUtils, PasswordEncoder passwordEncoder) {
@@ -65,7 +64,7 @@ public class UserServiceImpl implements UserService{
             }
 
             // 4) Generate JWT (prefer from Authentication or UserDetails)
-            String token = jwtUtils.generateToken(user.getEmail());
+            String token = jwtUtils.generateToken(user.getEmail(), user.getUserRole(), user.getUserId());
 
             // 5) Role from DB (or from authorities if you prefer)
             String role = user.getUserRole(); // ensure it's "ROLE_ADMIN" style or convert
@@ -73,7 +72,8 @@ public class UserServiceImpl implements UserService{
             // 6) Build response DTO
             return new LoginDTO(
                 token,
-                user.getEmail(),   // or user.getemail()
+                user.getUsername(),
+                user.getEmail(),   // or user.getUsername()
                 role,
                 user.getUserId()
             );

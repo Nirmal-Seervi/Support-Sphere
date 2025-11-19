@@ -22,7 +22,7 @@ public class TicketController {
     @Autowired
     TicketService ticketService;
     
-    @PreAuthorize("hasRole('CLIENT')")
+    @PreAuthorize("hasRole('Client')")
     @PostMapping(path = "api/ticket",consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Ticket> addTicket(@RequestBody Ticket ticket){
         try {
@@ -44,7 +44,7 @@ public class TicketController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(400));
         }
     }
-    @PreAuthorize("hasRole('CLIENT')")
+    @PreAuthorize("hasRole('Client')")
     @GetMapping("api/ticket/{ticketId}")
     public ResponseEntity<?> getTicketById(@PathVariable long ticketId){
         try {
@@ -53,7 +53,7 @@ public class TicketController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
-    @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
+    @PreAuthorize("hasAnyRole('Client','Manager')")
     @PutMapping("api/ticket/{ticketId}")
     public ResponseEntity<?> updateTicket(@PathVariable long ticketId,@RequestBody Ticket ticket){
         try {
@@ -62,7 +62,7 @@ public class TicketController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
-    @PreAuthorize("hasRole('CLIENT')")
+    @PreAuthorize("hasRole('Client')")
     @DeleteMapping("api/ticket/{ticketId}")
     public ResponseEntity<?> deleteTicket(@PathVariable long ticketId){
         try {
@@ -71,7 +71,7 @@ public class TicketController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
-    @PreAuthorize("hasRole('CLIENT')")
+    @PreAuthorize("hasRole('Client')")
     @GetMapping("api/ticket/user/{userId}")
     public ResponseEntity<?> getTicketsUserId(@PathVariable long userId){
         try {
@@ -80,7 +80,7 @@ public class TicketController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
-    @PreAuthorize("hasRole('CLIENT')")
+    @PreAuthorize("hasRole('Client')")
     @GetMapping("api/ticket/agent/{agentId}")
     public ResponseEntity<?> getTicketsAgentId(@PathVariable long agentId){
         try {
