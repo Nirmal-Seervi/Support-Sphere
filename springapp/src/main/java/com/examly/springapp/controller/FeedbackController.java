@@ -3,6 +3,7 @@ package com.examly.springapp.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,6 +21,7 @@ public class FeedbackController {
     @Autowired
     FeedbackService feedbackService;
 
+    @PreAuthorize("hasRole('CLIENT')")
     @PostMapping("api/feedback")
     public ResponseEntity<?> addFeedback(@RequestBody Feedback feedback){
         try {
@@ -31,7 +33,9 @@ public class FeedbackController {
 
     }
 
+    
     @GetMapping("api/feedback")
+    @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     public ResponseEntity<?> getAllFeedbacks(){
         try {
             return new ResponseEntity<>(feedbackService.getAllFeedbacks(),HttpStatusCode.valueOf(200));
@@ -41,6 +45,7 @@ public class FeedbackController {
         }
     }
 
+    @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     @GetMapping("api/feedback/{feedbackId}")
     public ResponseEntity<?> getFeedbackById(@PathVariable long feedbackId){
         try {
@@ -50,6 +55,8 @@ public class FeedbackController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
+
+    @PreAuthorize("hasRole('CLIENT')")
     @DeleteMapping("api/feedback/{feedbackId}")
     public ResponseEntity<?> deleteFeedbackById(@PathVariable long feedbackId){
         try {
@@ -59,6 +66,8 @@ public class FeedbackController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
+
+    @PreAuthorize("hasRole('CLIENT')")
     @GetMapping("api/feedback/user/{userId}")
     public ResponseEntity<?> getFeedbackByUserId(@PathVariable long userId){
         try {

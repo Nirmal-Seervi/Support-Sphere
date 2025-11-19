@@ -1,13 +1,21 @@
 package com.examly.springapp.model;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Lob;
+import jakarta.persistence.OneToMany;
 
 
 
@@ -29,7 +37,6 @@ public class SupportAgent {
     private String experience ;
 
 
-
     @Column(nullable = false)
     private String status;
     private LocalDate addedDate;
@@ -39,6 +46,19 @@ public class SupportAgent {
     private String profile;
     private String shiftTiming;
     private String remarks;
+
+
+    
+    @OneToMany(mappedBy = "supportAgent")
+    @JsonIgnore
+   private List<Ticket> tickets = new ArrayList<>();
+
+   
+    @OneToMany(mappedBy = "supportAgent", cascade = CascadeType.ALL)
+    @JsonIgnore
+    private List<Feedback> feedbacks = new ArrayList<>();
+
+    
     public long getAgentId() {
         return agentId;
     }
@@ -107,20 +127,19 @@ public class SupportAgent {
     }
     public SupportAgent() {
     }
-    public SupportAgent(long agentId, String name, String email, String phone, String expertise, String experience,
-            String status, LocalDate addedDate, String profile, String shiftTiming, String remarks) {
-        this.agentId = agentId;
-        this.name = name;
-        this.email = email;
-        this.phone = phone;
-        this.expertise = expertise;
-        this.experience = experience;
-        this.status = status;
-        this.addedDate = addedDate;
-        this.profile = profile;
-        this.shiftTiming = shiftTiming;
-        this.remarks = remarks;
+    public List<Ticket> getTickets() {
+        return tickets;
     }
+    public void setTickets(List<Ticket> tickets) {
+        this.tickets = tickets;
+    }
+    public List<Feedback> getFeedbacks() {
+        return feedbacks;
+    }
+    public void setFeedbacks(List<Feedback> feedbacks) {
+        this.feedbacks = feedbacks;
+    }
+    
 
 
 
