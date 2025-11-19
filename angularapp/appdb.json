@@ -1,0 +1,74 @@
+{
+  "tickets": [
+    {
+      "ticketId": 1,
+      "title": "Demo Connectivity Issue",
+      "description": "Unable to connect to the server",
+      "priority": "Low",
+      "status": "Open",
+      "createdDate": "2025-01-23",
+      "resolutionDate": null,
+      "issueCategory": "Connectivity",
+      "resolutionSummary": null,
+      "userId": 101,
+      "agentId": 0,
+      "satisfied": null
+    },
+    {
+      "ticketId": 2,
+      "title": "Platform Bug",
+      "description": "Error while loading dashboard",
+      "priority": "High",
+      "status": "Resolved",
+      "createdDate": "2025-01-23",
+      "resolutionDate": "2025-01-24",
+      "issueCategory": "Platform Bug",
+      "resolutionSummary": "Bug fixed and deployed",
+      "userId": 102,
+      "agentId": 201,
+      "satisfied": true
+    },
+    {
+      "ticketId": 3,
+      "title": "Content Issue",
+      "description": "Incorrect content displayed on homepage",
+      "priority": "Medium",
+      "status": "Closed",
+      "createdDate": "2025-01-23",
+      "resolutionDate": "2025-01-25",
+      "issueCategory": "Content Issue",
+      "resolutionSummary": "Content updated successfully",
+      "userId": 103,
+      "agentId": 202,
+      "satisfied": true
+    },
+    {
+      "ticketId": 4,
+      "title": "Tech Stack Error",
+      "description": "Compatibility issue with new framework",
+      "priority": "High",
+      "status": "Open",
+      "createdDate": "2025-01-23",
+      "resolutionDate": null,
+      "issueCategory": "Tech Stacks",
+      "resolutionSummary": null,
+      "userId": 104,
+      "agentId": 0,
+      "satisfied": null
+    },
+    {
+      "ticketId": 5,
+      "title": "Content Question Issue",
+      "description": "FAQ section not loading properly",
+      "priority": "Medium",
+      "status": "Open",
+      "createdDate": "2025-01-23",
+      "resolutionDate": null,
+      "issueCategory": "Content Issue",
+      "resolutionSummary": null,
+      "userId": 105,
+      "agentId": 0,
+      "satisfied": null
+    }
+  ]
+}

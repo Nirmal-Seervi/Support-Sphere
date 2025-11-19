@@ -60,9 +60,10 @@ export class ClientViewTicketsComponent implements OnInit{
         if(confirm('Are you sure you want to delete this ticket?')) {
           this.service.deleteTicket(ticketId).subscribe(()=>{
             alert('Ticket deleted successfully!');
-            this.loadTickets()
+            
           })
         }
+        this.loadTickets()
       }
 
 

@@ -1,7 +1,11 @@
-<div class="ticket-container">
+
+  
+  
+  <div class="ticket-container">
     <h2>Your Tickets</h2>
   
-    <!-- Search and Filter -->
+  <!-- Search and Filter -->
+    
     <div class="filter-section">
       <div>
         <label>Search by:</label>
@@ -14,9 +18,9 @@
         </select>
       </div>
     </div>
-  
+    
     <!-- Tickets Table -->
-    <table  border="1"   class="ticket-table">
+    <table class="ticket-table">
       <thead>
         <tr>
           <th>S.NO</th>
@@ -26,27 +30,27 @@
           <th>CREATED DATE</th>
           <th>TICKET STATUS</th>
           <th>RESOLUTION DATE</th>
-          <th>ACTION</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let ticket of filteredTickets; let i = index">
-          <td>{{ i + 1 }}</td>
-          <td>{{ ticket.title }}</td>
-          <td>{{ ticket.issueCategory }}</td>
-          <td>{{ ticket.priority }}</td>
-          <td>{{ ticket.createdDate }}</td>
-          <td>{{ ticket.status }}</td>
-          <td>{{ ticket.resolutionDate ? ticket.resolutionDate : 'Not Resolved' }}</td>
-          <td>
-            <button class="btn-edit" (click)="editTicket(ticket.ticketId)">Edit</button>
-            <button class="btn-delete" (click)="deleteTicket(ticket.ticketId)">Delete</button>
-            <button class="btn-view" *ngIf="ticket.supportAgent" (click)="viewAgent(ticket.supportAgent.agentId)">View Agent</button>
-          </td>
-        </tr>
-        <tr *ngIf="filteredTickets.length === 0">
-          <td colspan="8">Oops! No records found</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+        <th>ACTION</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let ticket of filteredTickets; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ ticket.title }}</td>
+        <td>{{ ticket.issueCategory }}</td>
+        <td>{{ ticket.priority }}</td>
+        <td>{{ ticket.createdDate | date:'yyyy-MM-dd' }}</td>
+        <td>{{ ticket.status }}</td>
+        <td>{{ ticket.resolutionDate ? (ticket.resolutionDate | date:'yyyy-MM-dd') : 'Not Resolved' }}</td>
+        <td>
+          <button (click)="editTicket(ticket.ticketId)">Edit</button>
+          <button (click)="deleteTicket(ticket.ticketId)">Delete</button>
+          <button *ngIf="ticket.agentId && ticket.agentId !== 0" (click)="viewAgent(ticket.agentId)">View Agent</button>
+        </td>
+      </tr>
+      <tr *ngIf="filteredTickets.length === 0">
+        <td colspan="8">Oops! No records found</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
