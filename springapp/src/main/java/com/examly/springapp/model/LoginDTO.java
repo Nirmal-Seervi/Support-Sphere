@@ -1,9 +1,6 @@
 package com.examly.springapp.model;
-<<<<<<< HEAD
-=======
 
 
->>>>>>> 468191c823afad2ecde018748aa25c54410b08e2
 public class LoginDTO {
 
    private String token;

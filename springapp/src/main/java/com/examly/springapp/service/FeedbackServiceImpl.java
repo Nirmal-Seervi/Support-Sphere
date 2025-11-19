@@ -74,15 +74,11 @@ public class FeedbackServiceImpl implements FeedbackService{
 
     @Override
     public List<Feedback> getFeedbacksByUserId(Long userId) {
-<<<<<<< HEAD
-        return feedbackRepo.findByUser_UserId(userId);
-=======
         User user = userRepo.findById(userId).orElse(null);
         if(user!=null){
             return user.getFeedbacks();
         }
         return  null;
->>>>>>> 468191c823afad2ecde018748aa25c54410b08e2
     }
 
 }

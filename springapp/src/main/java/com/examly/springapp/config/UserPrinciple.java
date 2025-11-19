@@ -1,8 +1,4 @@
 package com.examly.springapp.config;
-<<<<<<< HEAD
-=======
-
->>>>>>> 468191c823afad2ecde018748aa25c54410b08e2
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -46,8 +42,4 @@ public class UserPrinciple implements UserDetails {
     public boolean isEnabled() {
         return true;
     }
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 468191c823afad2ecde018748aa25c54410b08e2
