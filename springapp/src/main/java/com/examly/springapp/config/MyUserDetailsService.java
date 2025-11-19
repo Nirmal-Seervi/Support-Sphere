@@ -22,15 +22,13 @@ public class MyUserDetailsService implements UserDetailsService {
     
         @Override
         public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+            User u = userRepo.findByEmail(email);
             
-           
-                User u = userRepo.findByEmail(email);
-            return new org.springframework.security.core.userdetails.User(
-            u.getEmail(),
-            u.getPassword(),
-            List.of(new SimpleGrantedAuthority(u.getUserRole()))
-            );
+            if(u == null) {
+                throw new UsernameNotFoundException("Invalid email");
+            }
+
+            return new UserPrinciple(u);
         }
-   
 
 }
