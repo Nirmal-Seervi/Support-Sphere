@@ -1,5 +1,6 @@
-import { Component} from '@angular/core';
+import { Component, OnInit} from '@angular/core';
 import { NgForm } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Ticket } from 'src/app/models/ticket.model';
 import { TicketService } from 'src/app/services/ticket.service';
 
@@ -8,11 +9,16 @@ import { TicketService } from 'src/app/services/ticket.service';
   templateUrl: './ticket-management.component.html',
   styleUrls: ['./ticket-management.component.css']
 })
-export class TicketManagementComponent {
+export class TicketManagementComponent implements OnInit{
 
-  constructor(private ticketService:TicketService){
+  constructor(private ticketService:TicketService,private route : ActivatedRoute,private router:Router){
 
   }
+
+  id!:number;
+  success:boolean = false;
+  isEditMode : boolean = false;
+
 
   ticket:Ticket = {
     title: '',
@@ -25,23 +31,54 @@ export class TicketManagementComponent {
     agentId: 0
   }
 
+
+  ngOnInit(): void {
+
+    if(this.route.snapshot.params['id'] != null)
+    {
+      this.id = +this.route.snapshot.params['id']
+      this.ticketService.getTicketById(this.id).subscribe(data=>this.ticket=data)
+      this.isEditMode = true;
+    }
+
+  }
+
+
   priorityList:string[] =["High","Medium","Low"]
   issueCategoryList:string[] = ["Hardware","Software","Network","Account"]
 
-  addTicket(form:NgForm)
+  addOrEditTicket(form:NgForm)
   {
-    if(form.valid)
+    if(!form.valid)
     {
+      return
+    }
+
+    if(this.isEditMode)
+    {
+      this.success = true;
+      this.ticketService.updateTicket(this.id,this.ticket).subscribe(data=>console.log(data))
+    }
+    else
+    {
+      this.success = true;
       this.ticketService.addTicket(this.ticket).subscribe(data=>{
         console.log(data);
         this.ticket=data;
+        this.success = false;
       })
     }
   }
 
   formRest(form:NgForm)
   {
-    form.reset();
+    form.resetForm();
+    this.success=false
+  }
+
+  viewTickets()
+  {
+    this.router.navigate(['/view-client-tickets'])
   }
 
 
