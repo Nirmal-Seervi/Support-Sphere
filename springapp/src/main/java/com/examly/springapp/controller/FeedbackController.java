@@ -21,7 +21,7 @@ public class FeedbackController {
     @Autowired
     FeedbackService feedbackService;
 
-    @PreAuthorize("hasRole('Client')")
+    @PreAuthorize("hasRole('CLIENT')")
     @PostMapping("api/feedback")
     public ResponseEntity<?> addFeedback(@RequestBody Feedback feedback){
         try {
@@ -35,6 +35,7 @@ public class FeedbackController {
 
     
     @GetMapping("api/feedback")
+    @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     public ResponseEntity<?> getAllFeedbacks(){
         try {
             return new ResponseEntity<>(feedbackService.getAllFeedbacks(),HttpStatusCode.valueOf(200));
@@ -44,7 +45,7 @@ public class FeedbackController {
         }
     }
 
-    @PreAuthorize("hasAnyRole('Client','Manager')")
+    @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     @GetMapping("api/feedback/{feedbackId}")
     public ResponseEntity<?> getFeedbackById(@PathVariable long feedbackId){
         try {
@@ -55,7 +56,7 @@ public class FeedbackController {
         }
     }
 
-    @PreAuthorize("hasRole('Client')")
+    @PreAuthorize("hasRole('CLIENT')")
     @DeleteMapping("api/feedback/{feedbackId}")
     public ResponseEntity<?> deleteFeedbackById(@PathVariable long feedbackId){
         try {
@@ -66,7 +67,7 @@ public class FeedbackController {
         }
     }
 
-    @PreAuthorize("hasRole('Client')")
+    @PreAuthorize("hasRole('CLIENT')")
     @GetMapping("api/feedback/user/{userId}")
     public ResponseEntity<?> getFeedbackByUserId(@PathVariable long userId){
         try {

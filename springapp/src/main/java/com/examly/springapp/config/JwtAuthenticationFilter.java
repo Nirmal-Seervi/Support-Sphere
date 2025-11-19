@@ -68,7 +68,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             }
     
             // Proceed only if we have a username and no existing authentication
-            if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+            if (username != null ) {
                 UserDetails userDetails = userDetailService.loadUserByUsername(username);
     
                 // Validate token (signature, expiry, subject/email match)
@@ -76,7 +76,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     
                     // ✅ Read ROLE from JWT and use it as authorities
                     // e.g., "ROLE_MANAGER"
-                    String role = jwtUtil.extractAllClaims(token).get("role", String.class);
+                    // String role = jwtUtil.extractAllClaims(token).get("role", String.class);
     
                     // You can also support multiple roles if you store an array claim:
                     // List<String> roles = jwtUtil.extractAllClaims(token).get("roles", List.class);
@@ -84,11 +84,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     //     .map(SimpleGrantedAuthority::new)
                     //     .collect(Collectors.toList());
     
-                    var authorities = List.of(new org.springframework.security.core.authority.SimpleGrantedAuthority(role));
+                    // var authorities = List.of(new org.springframework.security.core.authority.SimpleGrantedAuthority(role));
     
                     // Build Authentication with JWT authorities
                     UsernamePasswordAuthenticationToken authenticationToken =
-                            new UsernamePasswordAuthenticationToken(userDetails, null, authorities);
+                            new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
     
                     authenticationToken.setDetails(new org.springframework.security.web.authentication.WebAuthenticationDetailsSource().buildDetails(request));
                     SecurityContextHolder.getContext().setAuthentication(authenticationToken);
