@@ -7,5 +7,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.examly.springapp.model.Feedback;
 
 public interface FeedbackRepo extends JpaRepository<Feedback,Long>{
-    List<Feedback> findByUserId(Long userId);
+    List<Feedback> findByUser_UserId(Long userId);
 }

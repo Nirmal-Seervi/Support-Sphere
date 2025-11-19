@@ -6,5 +6,5 @@ import { Component } from '@angular/core';
   styleUrls: ['./support-agent-management.component.css']
 })
 export class SupportAgentManagementComponent {
-
+  
 }
