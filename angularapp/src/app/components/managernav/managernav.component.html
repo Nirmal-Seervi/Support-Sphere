@@ -1,7 +1,10 @@
 <nav>
             <a routerLink="">Home</a>
             <a routerLink="">DashBoard</a>
-            <a routerLink="">Support Agents</a>
+            <select name="supportAgent" id="supportAgent" (change)="navigate($event)">
+                <option [value]="">Create Support Agent</option>
+                <option [value]="'/viewAgents'">View Support Agent</option>
+            </select>
             <a routerLink="">Tickets</a>
             <a routerLink="">Feedbacks</a>
             <button>LogOut</button>

@@ -8,6 +8,13 @@ import { Router } from '@angular/router';
   styleUrls: ['./managernav.component.css']
 })
 export class ManagernavComponent{
+  constructor(private route:Router){}
+  navigate(event:any){
+    let router=event.target.value;
+    this.route.navigate([router])
+    
+
+  }
 
   // username :  string = '';
   // role : string = '';

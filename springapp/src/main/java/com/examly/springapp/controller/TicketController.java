@@ -2,7 +2,9 @@ package com.examly.springapp.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatusCode;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -19,23 +21,30 @@ public class TicketController {
 
     @Autowired
     TicketService ticketService;
-
-    @PostMapping("api/ticket")
-    public ResponseEntity<?> addTicket(@RequestBody Ticket ticket){
+    
+    @PreAuthorize("hasRole('CLIENT')")
+    @PostMapping(path = "api/ticket",consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Ticket> addTicket(@RequestBody Ticket ticket){
         try {
-            return new ResponseEntity<>( ticketService.addTicket(ticket), HttpStatusCode.valueOf(201));
+            System.out.println("check");
+            return new ResponseEntity<>(ticketService.addTicket(ticket),HttpStatusCode.valueOf(201));
         } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatusCode.valueOf(409));
+            e.printStackTrace();
+            return new ResponseEntity<>(HttpStatusCode.valueOf(400));
+            
         }
     }
     @GetMapping("api/ticket")
     public ResponseEntity<?> getAllTickets(){
         try {
+            
             return new ResponseEntity<>( ticketService.getAllTickets(), HttpStatusCode.valueOf(200));
+            
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatusCode.valueOf(400));
         }
     }
+    @PreAuthorize("hasRole('CLIENT')")
     @GetMapping("api/ticket/{ticketId}")
     public ResponseEntity<?> getTicketById(@PathVariable long ticketId){
         try {
@@ -44,6 +53,7 @@ public class TicketController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
+    @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     @PutMapping("api/ticket/{ticketId}")
     public ResponseEntity<?> updateTicket(@PathVariable long ticketId,@RequestBody Ticket ticket){
         try {
@@ -52,7 +62,7 @@ public class TicketController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
-
+    @PreAuthorize("hasRole('CLIENT')")
     @DeleteMapping("api/ticket/{ticketId}")
     public ResponseEntity<?> deleteTicket(@PathVariable long ticketId){
         try {
@@ -61,7 +71,7 @@ public class TicketController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
-
+    @PreAuthorize("hasRole('CLIENT')")
     @GetMapping("api/ticket/user/{userId}")
     public ResponseEntity<?> getTicketsUserId(@PathVariable long userId){
         try {
@@ -70,8 +80,8 @@ public class TicketController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
-
-    @GetMapping("api/ticket/user/{agentId}")
+    @PreAuthorize("hasRole('CLIENT')")
+    @GetMapping("api/ticket/agent/{agentId}")
     public ResponseEntity<?> getTicketsAgentId(@PathVariable long agentId){
         try {
             return new ResponseEntity<>( ticketService.getTicketsByAgentId(agentId),HttpStatusCode.valueOf(200));

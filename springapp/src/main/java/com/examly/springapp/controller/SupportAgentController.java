@@ -3,6 +3,7 @@ package com.examly.springapp.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -21,7 +22,8 @@ public class SupportAgentController {
 
     @Autowired
     SupportAgentService supportAgentService;
-    
+
+    @PreAuthorize("hasRole('MANAGER')")
     @PostMapping("api/supportAgent")
     public ResponseEntity<?> addSupportAgent(@RequestBody SupportAgent supportAgent){
         try {
@@ -32,6 +34,7 @@ public class SupportAgentController {
         }
     }
 
+    @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     @GetMapping("api/supportAgent/{agentId}")
     public ResponseEntity<SupportAgent> getSupportAgentById(@PathVariable long agentId){
         try {
@@ -42,6 +45,7 @@ public class SupportAgentController {
         }
     }
 
+    @PreAuthorize("hasRole('MANAGER')")
     @GetMapping("api/supportAgent")
     public ResponseEntity<?> getAllSupportAgent(){
         try {
@@ -52,6 +56,7 @@ public class SupportAgentController {
         }
     }
 
+    @PreAuthorize("hasRole('MANAGER')")
     @PutMapping("api/supportAgent/{agentId}")
     public ResponseEntity<?> updateSupportAgent(@PathVariable long agentId,@RequestBody SupportAgent supportAgent){
         try {
@@ -61,6 +66,8 @@ public class SupportAgentController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
+
+    @PreAuthorize("hasRole('MANAGER')")
     @DeleteMapping("api/supportAgent/{agentId}")
     public ResponseEntity<?> deleteSupportAgent(@PathVariable long agentId){
         try {
