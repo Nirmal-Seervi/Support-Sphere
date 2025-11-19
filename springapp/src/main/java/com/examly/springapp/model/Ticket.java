@@ -39,7 +39,6 @@ public class Ticket {
     private User user;
     
     
-    @JsonBackReference
     @ManyToOne
     @JoinColumn(name="agent_id",nullable = false)
     private SupportAgent supportAgent;

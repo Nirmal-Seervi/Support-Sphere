@@ -25,7 +25,8 @@ public class User {
     private String userRole;   //Manager/Client
 
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    @JsonIgnore
     private List<Feedback> feedbacks = new ArrayList<>();
 
     
