@@ -34,6 +34,7 @@ public class SupportAgentServiceImpl  implements SupportAgentService{
 
     @Override
     public SupportAgent updateSupportAgent(Long agentId, SupportAgent supportAgent) {
+        
        SupportAgent oldagent = supportAgentRepo.findById(agentId).orElse(null);
        if(oldagent != null)
        {
@@ -47,7 +48,8 @@ public class SupportAgentServiceImpl  implements SupportAgentService{
             oldagent.setProfile(supportAgent.getProfile());
             oldagent.setShiftTiming(supportAgent.getShiftTiming());
             oldagent.setRemarks(supportAgent.getRemarks());
-
+            oldagent.setTickets(supportAgent.getTickets());
+            oldagent.setFeedbacks(supportAgent.getFeedbacks());
             return supportAgentRepo.save(oldagent);
        } 
        return null;

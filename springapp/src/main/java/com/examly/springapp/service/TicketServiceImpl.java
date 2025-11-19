@@ -64,7 +64,7 @@ public class TicketServiceImpl implements TicketService{
         oldTicket.setSatisfied(ticket.isSatisfied());
         oldTicket.setUser(ticket.getUser());
         oldTicket.setSupportAgent(ticket.getSupportAgent());
-
+        oldTicket.setFeedbacks(ticket.getFeedbacks());
         return ticketRepo.save(oldTicket);
         
        }

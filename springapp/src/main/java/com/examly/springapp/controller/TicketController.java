@@ -77,7 +77,7 @@ public class TicketController {
         }
     }
 
-    @GetMapping("api/ticket/user/{agentId}")
+    @GetMapping("api/ticket/agent/{agentId}")
     public ResponseEntity<?> getTicketsAgentId(@PathVariable long agentId){
         try {
             return new ResponseEntity<>( ticketService.getTicketsByAgentId(agentId),HttpStatusCode.valueOf(200));
