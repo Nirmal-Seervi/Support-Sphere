@@ -7,7 +7,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
-
     @Override
     public void commence(HttpServletRequest request, HttpServletResponse response,
             AuthenticationException authException) throws IOException, ServletException {
@@ -34,3 +33,13 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
 
 
 
+=======
+
+    @Override
+    public void commence(HttpServletRequest request, HttpServletResponse response,
+            AuthenticationException authException) throws IOException, ServletException {
+        response.sendError(401, "User 404");
+    }
+
+}
+>>>>>>> 468191c823afad2ecde018748aa25c54410b08e2

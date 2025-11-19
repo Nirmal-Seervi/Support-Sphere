@@ -8,7 +8,7 @@ public interface SupportAgentService {
 
     public SupportAgent addSupportAgent(SupportAgent supportAgent);
     public SupportAgent getSupportAgentById(Long agentId);
-    public List<SupportAgent> getAllSupportAgent();
+    public List<SupportAgent> getAllSupportAgents();
     public SupportAgent updateSupportAgent(Long agentId,SupportAgent supportAgent);
     public SupportAgent deleteSupportAgent(Long agentId);
 
