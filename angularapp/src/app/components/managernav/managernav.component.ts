@@ -7,28 +7,28 @@ import { Router } from '@angular/router';
   templateUrl: './managernav.component.html',
   styleUrls: ['./managernav.component.css']
 })
-export class ManagernavComponent implements OnInit {
+export class ManagernavComponent{
 
-  username :  string = '';
-  role : string = '';
+  // username :  string = '';
+  // role : string = '';
 
-  constructor(private router:Router)
-  {
+  // constructor(private router:Router)
+  // {
 
-  }
-  ngOnInit(): void {
+  // }
+  // ngOnInit(): void {
 
-    const userData = JSON.parse(localStorage.getItem('manager') || '{}');
-    this.username = userData.username;
-    this.role = userData.role;
+  //   const userData = JSON.parse(localStorage.getItem('manager') || '{}');
+  //   this.username = userData.username;
+  //   this.role = userData.role;
 
-  }
+  // }
 
-  logout() : void
-  {
-    localStorage.clear();
-    this.router.navigate(['/login']);
-  }
+  // logout() : void
+  // {
+  //   localStorage.clear();
+  //   this.router.navigate(['/login']);
+  // }
 
 
 
