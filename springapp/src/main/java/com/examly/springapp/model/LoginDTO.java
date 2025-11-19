@@ -1,8 +1,8 @@
 package com.examly.springapp.model;
 
 
-public class LoginDTO {
 
+public class LoginDTO {
    private String token;
    private String username;
    private String email;

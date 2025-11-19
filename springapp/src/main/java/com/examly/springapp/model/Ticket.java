@@ -4,9 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -19,8 +17,6 @@ import jakarta.persistence.OneToMany;
 
 @Entity
 public class Ticket {
-
-
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     private long ticketId;
@@ -175,9 +171,6 @@ public class Ticket {
         this.supportAgent = supportAgent;
         this.feedbacks = feedbacks;
     }
-    
-
-    
 
 
     

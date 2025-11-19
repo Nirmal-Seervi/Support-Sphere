@@ -1,0 +1,27 @@
+{
+  "SupportAgent": 
+    [
+      {
+        "name": "Alice Johnson",
+        "email": "alice.johnson@example.com",
+        "phone": "9876543210",
+        "expertise": "Technical Support",
+        "experience": "3 years",
+        "status": "Active",
+        "profile": "Senior Agent",
+        "shiftTiming": "Morning",
+        "remarks": "Excellent problem solver"
+      },
+      {
+        "name": "Bob Smith",
+        "email": "bob.smith@example.com",
+        "phone": "9123456780",
+        "expertise": "Billing Support",
+        "experience": "2 years",
+        "status": "Active",
+        "profile": "Agent",
+        "shiftTiming": "Night",
+        "remarks": "Good communication skills"
+      }
+    ]
+}
