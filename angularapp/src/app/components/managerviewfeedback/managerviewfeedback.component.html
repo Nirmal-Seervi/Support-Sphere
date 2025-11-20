@@ -1,1 +1,4 @@
-<p>managerviewfeedback works!</p>
+Filter By: <select [(ngModel)]="selectedFilter">
+    <option *ngFor="let item of category" [value]="item">{{item}}</option>
+</select>
+

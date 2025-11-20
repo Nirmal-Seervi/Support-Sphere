@@ -1,1 +1,29 @@
-<p>manager-view-tickets works!</p>
+Search By:<input type="text" name="search" id="search" (input)="searchByTitleOrIssue()" placeholder="Ticket Title or Issue Category" [(ngModel)]="search">
+<table>
+    <thead>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Issue Category</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Agent Assigned</th>
+        <th>Action</th>
+    </thead>
+        <tbody>
+            <tr *ngFor="let a of filteredTicket">
+            <td>{{a.title}}</td>
+            <td>{{a.description}}</td>
+            <td>{{a.issueCategory}}</td>
+            <td>{{a.priority}}</td>
+            <td>{{a.status}}</td>
+            <td></td>
+            <td><button routerLink="">Edit</button>
+            <button routerLink="">Delete</button>
+        <button routerLink=""></button>
+    <button routerLink="">Delete</button>
+</td>
+
+
+        </tr>
+        </tbody>
+</table>

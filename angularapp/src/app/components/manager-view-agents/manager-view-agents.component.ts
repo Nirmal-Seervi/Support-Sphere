@@ -11,6 +11,8 @@ export class ManagerViewAgentsComponent implements OnInit {
   filteredAgents:SupportAgent[]=[]
   agents:SupportAgent[]=[]
   search:string
+  selectedStatus:string="All"
+  Status=['Available','Unavailable','All']
   constructor(private service:SupportAgentService){}
   ngOnInit(): void {
     this.service.getAllAgents().subscribe(data=>{
@@ -21,5 +23,14 @@ export class ManagerViewAgentsComponent implements OnInit {
 
   searchByNameOrExpertise(){
     this.filteredAgents=this.agents.filter(p=>p.name.toLowerCase().includes(this.search.toLowerCase())||p.expertise.toLowerCase().includes(this.search.toLowerCase()))
+  }
+  filterByStatus(){
+    if(this.selectedStatus==="All")
+    this.filteredAgents=[...this.agents]
+    else{
+      this.filteredAgents=this.agents.filter(a=>a.status===this.selectedStatus)
+    }
+
+
   }
 }
