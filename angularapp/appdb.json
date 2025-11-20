@@ -1,0 +1,44 @@
+{
+  "users": [
+    {
+      "userId": 1,
+      "email": "john.doe@example.com",
+      "password": "Password@123",
+      "username": "john_doe",
+      "mobileNumber": "9876543210",
+      "userRole": "ADMIN"
+    },
+    {
+      "userId": 2,
+      "email": "jane.smith@example.com",
+      "password": "JanePass@456",
+      "username": "jane_smith",
+      "mobileNumber": "9123456780",
+      "userRole": "USER"
+    },
+    {
+      "userId": 3,
+      "email": "mike.ross@example.com",
+      "password": "MikeSecure@789",
+      "username": "mike_ross",
+      "mobileNumber": "9988776655",
+      "userRole": "MODERATOR"
+    },
+    {
+      "userId": 4,
+      "email": "sara.connor@example.com",
+      "password": "SaraStrong@321",
+      "username": "sara_connor",
+      "mobileNumber": "9090909090",
+      "userRole": "USER"
+    },
+    {
+      "userId": 5,
+      "email": "admin@example.com",
+      "password": "Admin@999",
+      "username": "super_admin",
+      "mobileNumber": "9000000000",
+      "userRole": "Manager"
+    }
+  ]
+}
