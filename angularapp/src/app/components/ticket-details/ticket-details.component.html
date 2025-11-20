@@ -1,1 +1,25 @@
-<p>ticket-details works!</p>
+<h1>Ticket Details</h1>
+<button (click)="back()">Back</button>
+<div class="ticket-box">
+    <div class="ticket-details">
+    <h1>Ticket Num:{{ticket.ticketId}}</h1>
+    <h2>{{ticket.title}}</h2>
+    <h4>Description:</h4><p>{{ticket.description}}</p>
+    <h4>Issue Category:</h4><p>{{ticket.issueCategory}}</p>
+    <h4>Priority:</h4><p>{{ticket.priority}}</p>
+    <h4>Status:</h4><p>{{ticket.status}}</p>
+    <h4>Created Date:</h4><p>{{ticket.createdDate}}</p>
+    <h4>Resolution Date:</h4><p>{{ticket.resolutionDate}}</p>
+    </div>
+    <button [disabled]="ticket.status === 'open'" (click)="summary()">Provide Summary</button>
+    <button [disabled]="ticket.status === 'open'" (click)="resolved()">Mark as Resolved</button>
+</div>
+
+<div class="agent-details">
+    <h1>Assigned Agent</h1>
+    <h4>Name:</h4><p>{{agent.name}}</p>
+    <h4>Email:</h4><p>{{agent.email}}</p>
+    <h4>Phone:</h4><p>{{agent.phone}}</p>
+    <h4>Expertise:</h4><p>{{agent.expertise}}</p>
+    <h4>Status:</h4><p>{{agent.status}}</p>
+</div>
