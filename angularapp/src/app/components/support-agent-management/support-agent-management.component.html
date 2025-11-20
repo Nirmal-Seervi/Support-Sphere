@@ -4,37 +4,6 @@
   (ngSubmit)="id ? updateSupportAgents() : addSupportAgents()"
   novalidate
 >
-
-
-  <div class="form-header">
-    <h2>{{ id ? 'Edit Support Agent' : 'Add Support Agent' }}</h2>
-
-    <div class="avatar-wrapper">
-
-      <img
-        [src]="profileImagePreview || 'media/profile pic.jpg'"
-        alt="Agent Profile"
-        class="avatar"
-        (click)="fileInput.click()"
-      />
-
-      <input
-        #fileInput
-        hidden
-        type="file"
-        accept="image/*"
-        (change)="onFileSelected($event)"
-      />
-
-
-      <small class="error" 
-             *ngIf="supportAgentForm.get('profile')?.touched && supportAgentForm.get('profile')?.invalid">
-        Profile picture is required
-      </small>
-    </div>
-  </div>
-
-
   <div class="form-field">
     <label for="name">Name</label>
     <input id="name" type="text" formControlName="name" placeholder="Enter full name" />
@@ -115,7 +84,7 @@
     </small>
   </div>
 
-  <!-- Buttons -->
+
   <div class="actions">
     <button type="submit" [disabled]="supportAgentForm.invalid">
       {{ id ? 'Update Agent' : 'Add Agent' }}

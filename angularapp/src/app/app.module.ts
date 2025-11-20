@@ -20,8 +20,8 @@ import { SupportAgentManagementComponent } from './components/support-agent-mana
 import { SupportedAgentsComponent } from './components/supported-agents/supported-agents.component';
 import { TicketDetailsComponent } from './components/ticket-details/ticket-details.component';
 import { TicketManagementComponent } from './components/ticket-management/ticket-management.component';
-import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -51,7 +51,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     HttpClientModule,
     FormsModule,
     ReactiveFormsModule,
-    FormsModule
+    
   ],
   providers: [],
   bootstrap: [AppComponent]

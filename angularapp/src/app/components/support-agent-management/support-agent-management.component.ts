@@ -13,8 +13,7 @@ export class SupportAgentManagementComponent implements OnInit {
 
   id: number;
   supportAgentForm: FormGroup;
-  profileImagePreview: string | ArrayBuffer | null = null;
-
+  
   constructor(
     private service: SupportAgentService,
     private active: ActivatedRoute,
@@ -28,8 +27,7 @@ export class SupportAgentManagementComponent implements OnInit {
       expertise: ['', Validators.required],
       experience: ['', Validators.required],
       status: ['', Validators.required],
-      addedDate: ['', Validators.required],
-      profile: ['', Validators.required],       
+      addedDate: ['', Validators.required], 
       shiftTiming: ['', Validators.required],
       remarks: ['', [Validators.required, Validators.maxLength(500)]]
     });
@@ -49,58 +47,19 @@ export class SupportAgentManagementComponent implements OnInit {
           status: data.status,
           addedDate: data.addedDate,
           shiftTiming: data.shiftTiming,
-          remarks: data.remarks,
-          profile: data.profile 
+          remarks: data.remarks, 
         });
-
-        
-        if (data.profile) {
-          this.profileImagePreview = data.profile.startsWith('data:image')
-            ? data.profile
-            : 'data:image/jpeg;base64,' + data.profile;
-        }
       });
     }
   }
 
- 
-  triggerFileInput(): void {
-    const fileInput = document.getElementById('profileUpload') as HTMLElement;
-    fileInput.click();
-  }
-
- 
-  onFileSelected(event: any): void {
-    const file: File = event.target.files[0];
-    if (file) {
-      
-      if (!file.type.match('image.*')) {
-        alert('Please upload a valid image file');
-        return;
-      }
-      if (file.size > 2 * 1024 * 1024) {
-        alert('Image size should be less than 2MB');
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = (e: any) => {
-        this.profileImagePreview = e.target.result;
-        this.supportAgentForm.patchValue({
-          profile: e.target.result 
-        });
-        this.supportAgentForm.get('profile')?.markAsTouched();
-      };
-      reader.readAsDataURL(file);
-    }
-  }
 
   addSupportAgents() {
     if (this.supportAgentForm.invalid) {
-      this.supportAgentForm.markAllAsTouched();
       return;
     }
-    this.service.addAgent(this.supportAgentForm.value).subscribe(() => {
+    this.service.addAgent(this.supportAgentForm.value).subscribe(data => {
+      console.log(data);
       this.route.navigateByUrl('');
     });
   }
