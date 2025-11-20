@@ -25,7 +25,7 @@ public class SupportAgentController {
     @Autowired
     SupportAgentService supportAgentService;
 
-    @PreAuthorize("hasRole('MANAGER')")
+    // @PreAuthorize("hasRole('MANAGER')")
     @PostMapping
     public ResponseEntity<?> addSupportAgent(@RequestBody SupportAgent supportAgent) {
         try {
@@ -35,7 +35,7 @@ public class SupportAgentController {
         }
     }
 
-    @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
+    // @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     @GetMapping("/{agentId}")
     public ResponseEntity<SupportAgent> getSupportAgentById(@PathVariable long agentId) {
         try {
@@ -45,7 +45,7 @@ public class SupportAgentController {
         }
     }
 
-    @PreAuthorize("hasRole('MANAGER')")
+    // @PreAuthorize("hasRole('MANAGER')")
     @GetMapping
     public ResponseEntity<?> getAllSupportAgent() {
         try {
@@ -55,7 +55,7 @@ public class SupportAgentController {
         }
     }
 
-    @PreAuthorize("hasRole('MANAGER')")
+    // @PreAuthorize("hasRole('MANAGER')")
     @PutMapping("/{agentId}")
     public ResponseEntity<?> updateSupportAgent(@PathVariable long agentId, @RequestBody SupportAgent supportAgent) {
         try {
@@ -65,7 +65,7 @@ public class SupportAgentController {
         }
     }
 
-    @PreAuthorize("hasRole('MANAGER')")
+    // @PreAuthorize("hasRole('MANAGER')")
     @DeleteMapping("/{agentId}")
     public ResponseEntity<?> deleteSupportAgent(@PathVariable long agentId) {
         try {
