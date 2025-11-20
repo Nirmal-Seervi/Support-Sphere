@@ -1,1 +1,43 @@
-<p>clientviewfeedback works!</p>
+<div class="feedback-container">
+    <h2>My Feedback</h2>
+  
+    <table class="feedback-table">
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Feedback</th>
+          <th>Rating</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Loading state -->
+        <tr *ngIf="isLoading">
+          <td colspan="4" class="text-center">Loading feedback...</td>
+        </tr>
+  
+        <!-- No data state -->
+        <tr *ngIf="!isLoading && feedbackList.length === 0">
+          <td colspan="4" class="no-data text-center">No Feedback Found</td>
+        </tr>
+  
+        <!-- Feedback rows -->
+        <tr *ngFor="let fb of feedbackList; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ fb.feedbackText }}</td>
+          <td>{{ fb.rating }} ★</td>
+          <td class="actions">
+            <button class="btn green" (click)="viewAgent(fb.feedbackId)">
+              View Agent Info
+            </button>
+            <button class="btn blue" (click)="viewTicket(fb.feedbackId)">
+              View Ticket Info
+            </button>
+            <button (click)="deleteFeedback(fb.feedbackId)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>

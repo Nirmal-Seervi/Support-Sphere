@@ -1,1 +1,20 @@
-<p>cliennav works!</p>
+<nav class="navbar">
+  <!-- Logo -->
+  <div class="logo">SupportSphere</div>
+
+  <!-- User Info -->
+  <div class="user-info">
+    <span class="user-badge">{{ clientName }} / {{ role }}</span>
+  </div>
+
+  <!-- Navigation Links -->
+  <ul class="nav-links">
+    <li><a routerLink="/client/home">Home</a></li>
+    <li><a routerLink="/client/view-tickets">Tickets</a></li>
+    <li><a routerLink="/client/view-agents">View Agents</a></li>
+    <li><a routerLink="/client/feedbacks">Feedbacks</a></li>
+  </ul>
+
+  <!-- Logout Button -->
+  <button class="logout-btn" (click)="logout()">Logout</button>
+</nav>
