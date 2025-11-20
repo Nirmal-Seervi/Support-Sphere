@@ -20,9 +20,10 @@ import { SupportAgentManagementComponent } from './components/support-agent-mana
 import { SupportedAgentsComponent } from './components/supported-agents/supported-agents.component';
 import { TicketDetailsComponent } from './components/ticket-details/ticket-details.component';
 import { TicketManagementComponent } from './components/ticket-management/ticket-management.component';
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { JwtInterceptor } from './interceptors/jwt.interceptor';
 
 
 @NgModule({
@@ -56,7 +57,13 @@ import { CommonModule } from '@angular/common';
     CommonModule,
     ReactiveFormsModule
   ],
-  providers: [],
+  providers: [
+    {
+      provide : HTTP_INTERCEPTORS,
+      useClass : JwtInterceptor,
+      multi : true
+    }
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

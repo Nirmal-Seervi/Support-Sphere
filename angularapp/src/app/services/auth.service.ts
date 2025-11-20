@@ -10,17 +10,39 @@ import { Login } from '../models/login.model';
 export class AuthService {
 
 
-  apiUrl="";
+  apiUrl="https://8080-aedefacaaffaebfdceacdebbafcfdecbeccfa.premiumproject.examly.io";
 
   constructor(private httpClient:HttpClient) { }
 
   register(user:User):Observable<any>{
-    return this.httpClient.post(this.apiUrl,user);
+    console.log(user);
+    return this.httpClient.post(this.apiUrl+"/api/register",user);
   }
 
 
   login(login:Login):Observable<any>{
-    return this.httpClient.post(this.apiUrl,login)
+    console.log(login);
+    return this.httpClient.post(this.apiUrl+"/api/login",login)
+  }
+  
+  // Check if logged in
+  public isLoggedIn(): boolean {
+    return !!localStorage.getItem('token');
+  }
 
+  // Logout user
+  public logout(): void {
+    localStorage.removeItem('token');
+    localStorage.removeItem('role');
+  }
+
+  public setUserSession(response:any):void{
+    localStorage.setItem('token',response.jwtToken);
+    localStorage.setItem('role',response.role);
+    localStorage.setItem('username',response.username);
+  }
+
+  public getToken():string|null{
+    return localStorage.getItem('token');
   }
 }
