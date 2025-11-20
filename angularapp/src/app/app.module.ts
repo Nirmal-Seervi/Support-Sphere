@@ -21,7 +21,7 @@ import { SupportedAgentsComponent } from './components/supported-agents/supporte
 import { TicketDetailsComponent } from './components/ticket-details/ticket-details.component';
 import { TicketManagementComponent } from './components/ticket-management/ticket-management.component';
 import { HttpClientModule } from '@angular/common/http';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -41,17 +41,16 @@ import { FormsModule } from '@angular/forms';
     ManagerviewfeedbackComponent,
     SignupComponent,
     SupportAgentManagementComponent,
-    SupportAgentManagementComponent,
     SupportedAgentsComponent,
     TicketDetailsComponent,
     TicketManagementComponent
-
-
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     HttpClientModule,
+    FormsModule,
+    ReactiveFormsModule,
     FormsModule
   ],
   providers: [],

@@ -57,6 +57,18 @@ public class FeedbackController {
     }
 
     @PreAuthorize("hasRole('CLIENT')")
+    @GetMapping("api/feedback/user/{userId}")
+    public ResponseEntity<?> getFeedbackByUserId(@PathVariable long userId){
+        try {
+            return new ResponseEntity<>(feedbackService.getFeedbacksByUserId(userId),HttpStatusCode.valueOf(200));
+           
+        } catch (Exception e) {
+            return new ResponseEntity<>(HttpStatusCode.valueOf(404));
+        }
+    }
+ 
+
+    @PreAuthorize("hasRole('CLIENT')")
     @DeleteMapping("api/feedback/{feedbackId}")
     public ResponseEntity<?> deleteFeedbackById(@PathVariable long feedbackId){
         try {
