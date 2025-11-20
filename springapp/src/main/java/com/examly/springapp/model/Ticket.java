@@ -172,11 +172,4 @@ public class Ticket {
         this.feedbacks = feedbacks;
     }
 
-
-    
-
-
-    
-
-
 }

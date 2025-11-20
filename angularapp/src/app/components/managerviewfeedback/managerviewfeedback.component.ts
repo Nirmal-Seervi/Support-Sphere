@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Feedback } from 'src/app/models/feedback.model';
 import { FeedbackService } from 'src/app/services/feedback.service';
 
@@ -12,17 +13,27 @@ export class ManagerviewfeedbackComponent implements OnInit {
   filteredFeedBacks:Feedback[]=[]
   selectedFilter:string='All'
   category=['All','Product','Service','Support']
-  constructor(private service:FeedbackService){}
+  constructor(private service:FeedbackService,private route:ActivatedRoute){}
   ngOnInit(): void {
     this.service.getFeedbacks().subscribe(data=>{
       this.filteredFeedBacks=data
-      
-
+      this.feedBacks=data
     })
   }
+  // getUserName(id:number){
+  //   let Uid=this.route.snapshot.params['id']
+  //   if(Uid){
+  //     this.
+  //   }
+  // }
 
 
   filterByCategory(){
+    if(this.selectedFilter=='All')
+    this.filteredFeedBacks=this.feedBacks
+    else{
+      this.filteredFeedBacks=this.feedBacks.filter(p=>p.category===this.selectedFilter)
+  }
 
   }
 

@@ -18,68 +18,6 @@ import com.examly.springapp.model.SupportAgent;
 
 import com.examly.springapp.service.SupportAgentService;
 
-// @RestController
-// public class SupportAgentController {
-
-//     @Autowired
-//     SupportAgentService supportAgentService;
-
-//     @PreAuthorize("hasRole('MANAGER')")
-//     @PostMapping("api/supportAgent")
-//     public ResponseEntity<?> addSupportAgent(@RequestBody SupportAgent supportAgent){
-//         try {
-//             return new ResponseEntity<>(supportAgentService.addSupportAgent(supportAgent),HttpStatusCode.valueOf(201));
-            
-//         } catch (Exception e) {
-//             return new ResponseEntity<>(HttpStatusCode.valueOf(409));
-//         }
-//     }
-
-//     @PreAuthorize("hasAnyRole('Client','MANAGER')")
-//     @GetMapping("api/supportAgent/{agentId}")
-//     public ResponseEntity<SupportAgent> getSupportAgentById(@PathVariable long agentId){
-//         try {
-//             return new ResponseEntity<>(supportAgentService.getSupportAgentById(agentId),HttpStatusCode.valueOf(200));
-            
-//         } catch (Exception e) {
-//             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
-//         }
-//     }
-
-//     @PreAuthorize("hasRole('MANAGER')")
-//     @GetMapping("api/supportAgent")
-//     public ResponseEntity<?> getAllSupportAgent(){
-//         try {
-//             return new ResponseEntity<>(supportAgentService.getAllSupportAgents(),HttpStatusCode.valueOf(200));
-            
-//         } catch (Exception e) {
-//             return new ResponseEntity<>(HttpStatusCode.valueOf(400));
-//         }
-//     }
-
-//     @PreAuthorize("hasRole('MANAGER')")
-//     @PutMapping("api/supportAgent/{agentId}")
-//     public ResponseEntity<?> updateSupportAgent(@PathVariable long agentId,@RequestBody SupportAgent supportAgent){
-//         try {
-//             return new ResponseEntity<>(supportAgentService.updateSupportAgent(agentId,supportAgent),HttpStatusCode.valueOf(200));
-            
-//         } catch (Exception e) {
-//             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
-//         }
-//     }
-
-//     @PreAuthorize("hasRole('MANAGER')")
-//     @DeleteMapping("api/supportAgent/{agentId}")
-//     public ResponseEntity<?> deleteSupportAgent(@PathVariable long agentId){
-//         try {
-//             return new ResponseEntity<>(supportAgentService.deleteSupportAgent(agentId),HttpStatusCode.valueOf(200));
-            
-//         } catch (Exception e) {
-//             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
-//         }
-//     }
-// }
-
 @RestController
 @RequestMapping("/api/supportAgent") // optional common base
 public class SupportAgentController {
@@ -87,7 +25,7 @@ public class SupportAgentController {
     @Autowired
     SupportAgentService supportAgentService;
 
-    @PreAuthorize("hasRole('MANAGER')")
+    // @PreAuthorize("hasRole('MANAGER')")
     @PostMapping
     public ResponseEntity<?> addSupportAgent(@RequestBody SupportAgent supportAgent) {
         try {
@@ -97,7 +35,7 @@ public class SupportAgentController {
         }
     }
 
-    @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
+    // @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     @GetMapping("/{agentId}")
     public ResponseEntity<SupportAgent> getSupportAgentById(@PathVariable long agentId) {
         try {
@@ -107,7 +45,7 @@ public class SupportAgentController {
         }
     }
 
-    @PreAuthorize("hasRole('MANAGER')")
+    // @PreAuthorize("hasRole('MANAGER')")
     @GetMapping
     public ResponseEntity<?> getAllSupportAgent() {
         try {
@@ -117,7 +55,7 @@ public class SupportAgentController {
         }
     }
 
-    @PreAuthorize("hasRole('MANAGER')")
+    // @PreAuthorize("hasRole('MANAGER')")
     @PutMapping("/{agentId}")
     public ResponseEntity<?> updateSupportAgent(@PathVariable long agentId, @RequestBody SupportAgent supportAgent) {
         try {
@@ -127,7 +65,7 @@ public class SupportAgentController {
         }
     }
 
-    @PreAuthorize("hasRole('MANAGER')")
+    // @PreAuthorize("hasRole('MANAGER')")
     @DeleteMapping("/{agentId}")
     public ResponseEntity<?> deleteSupportAgent(@PathVariable long agentId) {
         try {
