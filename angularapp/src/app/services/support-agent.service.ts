@@ -10,12 +10,12 @@ import { Feedback } from '../models/feedback.model';
 export class SupportAgentService {
 
 
-  apiUrl=""
+  apiUrl="https://8080-aedefacaaffaebfdceacdebbafcfdecbeccfa.premiumproject.examly.io";
 
   constructor(private httpClient:HttpClient) { }
 
   getAllAgents():Observable<SupportAgent[]>{
-    return this.httpClient.get<SupportAgent[]>(this.apiUrl);
+    return this.httpClient.get<SupportAgent[]>(this.apiUrl+"/api/supportAgent");
   }
 
   getAgentById(agentId:number):Observable<SupportAgent>{
@@ -24,7 +24,8 @@ export class SupportAgentService {
 
 
   addAgent(agent:SupportAgent):Observable<SupportAgent>{
-    return this.httpClient.post<SupportAgent>(this.apiUrl,agent);
+    console.log(agent)
+    return this.httpClient.post<SupportAgent>(this.apiUrl+"/api/supportAgent",agent);
   }
 
 

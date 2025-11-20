@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { AuthguardComponent } from './components/authguard/authguard.component';
 import { ClientViewTicketsComponent } from './components/client-view-tickets/client-view-tickets.component';
 import { CliennavComponent } from './components/cliennav/cliennav.component';
 import { ClientpostfeedbackComponent } from './components/clientpostfeedback/clientpostfeedback.component';
@@ -29,9 +28,8 @@ import { JwtInterceptor } from './interceptors/jwt.interceptor';
 @NgModule({
   declarations: [
     AppComponent,
-    AuthguardComponent,
-    CliennavComponent,
     ClientViewTicketsComponent,
+    CliennavComponent,
     ClientpostfeedbackComponent,
     ClientviewfeedbackComponent,
     ErrorComponent,
@@ -53,9 +51,9 @@ import { JwtInterceptor } from './interceptors/jwt.interceptor';
     AppRoutingModule,
     HttpClientModule,
     FormsModule,
-    HttpClientModule,
-    CommonModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    CommonModule
+
   ],
   providers: [
     {

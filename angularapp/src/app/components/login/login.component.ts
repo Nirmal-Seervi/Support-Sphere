@@ -36,10 +36,9 @@ login(form: NgForm) {
     next: (response) => {
       this.loading = false;
       this.showSuccessToast = true;
-      this.authService.setUserSession(response);
       console.log(response.token)
       setTimeout(() => (this.showSuccessToast = false), 2000);
-      this.router.navigateByUrl("/home")
+      this.router.navigateByUrl('/addSupportAgent')
       // TODO: navigate to dashboard, store token, etc.
     },
     error: (err) => {
