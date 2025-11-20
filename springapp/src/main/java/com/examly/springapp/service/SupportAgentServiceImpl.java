@@ -6,7 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.examly.springapp.model.SupportAgent;
+import com.examly.springapp.model.User;
 import com.examly.springapp.repository.SupportAgentRepo;
+import com.examly.springapp.repository.UserRepo;
 
 @Service
 public class SupportAgentServiceImpl  implements SupportAgentService{
@@ -19,7 +21,7 @@ public class SupportAgentServiceImpl  implements SupportAgentService{
 
         return supportAgentRepo.save(supportAgent); 
     }
-
+    
     @Override
     public SupportAgent getSupportAgentById(Long agentId) {
         return supportAgentRepo.findById(agentId).orElse(null);
@@ -32,6 +34,7 @@ public class SupportAgentServiceImpl  implements SupportAgentService{
 
     @Override
     public SupportAgent updateSupportAgent(Long agentId, SupportAgent supportAgent) {
+        
        SupportAgent oldagent = supportAgentRepo.findById(agentId).orElse(null);
        if(oldagent != null)
        {
@@ -45,7 +48,8 @@ public class SupportAgentServiceImpl  implements SupportAgentService{
             oldagent.setProfile(supportAgent.getProfile());
             oldagent.setShiftTiming(supportAgent.getShiftTiming());
             oldagent.setRemarks(supportAgent.getRemarks());
-
+            oldagent.setTickets(supportAgent.getTickets());
+            oldagent.setFeedbacks(supportAgent.getFeedbacks());
             return supportAgentRepo.save(oldagent);
        } 
        return null;

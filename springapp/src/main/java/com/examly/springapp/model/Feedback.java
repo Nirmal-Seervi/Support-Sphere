@@ -2,6 +2,9 @@ package com.examly.springapp.model;
 
 import java.time.LocalDate;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -31,8 +34,10 @@ public class Feedback {
     @ManyToOne
     @JoinColumn(name="ticket_Id",nullable = false)
     private Ticket ticket;
+
     private String category;
     private int rating;
+
     public long getFeedbackId() {
         return feedbackId;
     }
