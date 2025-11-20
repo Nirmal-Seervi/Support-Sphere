@@ -172,18 +172,5 @@ public class Ticket {
         this.supportAgent = supportAgent;
         this.feedbacks = feedbacks;
     }
-<<<<<<<<< Temporary merge branch 1
-=========
-    
 
-    
-
-
-    
-
-
-    
-
-
->>>>>>>>> Temporary merge branch 2
 }
