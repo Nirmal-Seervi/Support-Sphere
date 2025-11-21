@@ -38,7 +38,14 @@ login(form: NgForm) {
       this.showSuccessToast = true;
       console.log(response.token)
       setTimeout(() => (this.showSuccessToast = false), 2000);
-      this.router.navigateByUrl('/addSupportAgent')
+      if(this.authService.isManager){
+        console.log("cccc")
+        this.router.navigateByUrl('/managerNav')
+      }
+      else if(this.authService.isClient){
+        this.router.navigateByUrl('/clientNav')
+      }
+      
       // TODO: navigate to dashboard, store token, etc.
     },
     error: (err) => {

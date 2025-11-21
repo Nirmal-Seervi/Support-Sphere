@@ -5,13 +5,18 @@ import { LoginComponent } from './components/login/login.component';
 import { SignupComponent } from './components/signup/signup.component';
 import { SupportAgentManagementComponent } from './components/support-agent-management/support-agent-management.component';
 import { SupportedAgentsComponent } from './components/supported-agents/supported-agents.component';
+import { ManagernavComponent } from './components/managernav/managernav.component';
+import { CliennavComponent } from './components/cliennav/cliennav.component';
+import { ManagerViewAgentsComponent } from './components/manager-view-agents/manager-view-agents.component';
 
 const routes: Routes = [
   {path:'',component:HomePageComponent},
   {path:'login',component:LoginComponent},
   {path:'register',component:SignupComponent},
-  {path:'addSupportAgent',component:SupportAgentManagementComponent},
-  {path:'viewSupportAgent',component:SupportedAgentsComponent}
+  {path:'viewSupportAgent',component:ManagerViewAgentsComponent},
+  {path:'managerNav',component:ManagernavComponent},
+  {path:'clientNav',component:CliennavComponent},
+  {path:'addSupportAgent',component:SupportAgentManagementComponent}
 
 
 ];
