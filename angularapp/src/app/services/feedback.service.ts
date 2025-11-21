@@ -8,7 +8,7 @@ import { Feedback } from '../models/feedback.model';
 })
 export class FeedbackService {
 
-  apiUrl="https://8080-ebebdfaffaebfdceacdebbafcfdecbeccfa.premiumproject.examly.io/"
+  apiUrl="https://8080-fadbaefcebfcaffaebfdceacdebbafcfdecbeccfa.premiumproject.examly.io"
 
   constructor(private httpClient:HttpClient) { }
 

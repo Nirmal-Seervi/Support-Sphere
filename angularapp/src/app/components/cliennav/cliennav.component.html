@@ -1,1 +1,30 @@
+<nav class="client-navbar">
+  <div class="navbar-logo">
+    SupportSphere
+  </div>
+  <div class="navbar-center">
+    <span class="client-name">{{clientName}} / {{role}}</span>
+    <a class="nav-link" href="#" (click)="navigateToHome()">Home</a>
+    <div class="nav-dropdown" (mouseenter)="ticketsDropdown=true" (mouseleave)="ticketsDropdown=false">
+      <a class="nav-link" href="#" (click)="navigateToTickets()">Tickets</a>
+      <div class="dropdown-menu" *ngIf="ticketsDropdown">
+        <a class="dropdown-item" href="#">Add Ticket</a>
+        <a class="dropdown-item" href="#">View Tickets</a>
+      </div>
+    </div>
+    <a class="nav-link" href="#" (click)="navigateToAgents()">View Agents</a>
+    <div class="nav-dropdown" (mouseenter)="feedbackDropdown=true" (mouseleave)="feedbackDropdown=false">
+      <a class="nav-link" href="#" (click)="navigateToFeedback()">Feedbacks</a>
+      <div class="dropdown-menu" *ngIf="feedbackDropdown">
+        <a class="dropdown-item" href="#">My Feedbacks</a>
+      </div>
+    </div>
+  </div>
+  <button class="logout-btn">Logout</button>
+</nav>
+
+
+
+
+
 

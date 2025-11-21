@@ -22,7 +22,7 @@ public class TicketController {
     @Autowired
     TicketService ticketService;
     
-    // @PreAuthorize("hasRole('CLIENT')")
+    @PreAuthorize("hasRole('CLIENT')")
     @PostMapping(path = "api/ticket",consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Ticket> addTicket(@RequestBody Ticket ticket){
         try {
@@ -54,7 +54,7 @@ public class TicketController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
-    //@PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
+    @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     @PutMapping("api/ticket/{ticketId}")
     public ResponseEntity<?> updateTicket(@PathVariable long ticketId,@RequestBody Ticket ticket){
         try {
