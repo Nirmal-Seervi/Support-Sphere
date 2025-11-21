@@ -1,5 +1,5 @@
 export class User {
-    userId?:number;
+    userId ?: number;
     email:string;
     password:string;
     username:string;

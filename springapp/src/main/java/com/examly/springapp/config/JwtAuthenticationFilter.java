@@ -23,35 +23,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Autowired
     private UserDetailsService userDetailService;
 
-    // @Override
-    // protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
-    //         throws ServletException, IOException {
-    //     String authHeader = request.getHeader("Authorization");
-    //     String token = null;
-    //     String username = null;
-    //     if (authHeader != null && authHeader.startsWith("Bearer")) {
-    //         token = authHeader.substring(7);
-    //         username = jwtUtil.extractemail(token);
-    //     }
-    //     System.out.println("Request Path: " + request.getServletPath());
-    //     if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-    //         UserDetails userDetails = userDetailService.loadUserByUsername(username);
-    //         if (jwtUtil.validateToken(token, userDetails.getUsername())) {
-    //             UsernamePasswordAuthenticationToken authenticationToken =
-    //                     new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
-
-    //             authenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-    //             SecurityContextHolder.getContext().setAuthentication(authenticationToken);
-    //         } else {
-    //             response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Invalid JWT token");
-
-    //             return;
-
-    //         }
-    //     }
-    //     filterChain.doFilter(request, response);
-    // }
-
     @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
@@ -73,20 +44,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     
                 // Validate token (signature, expiry, subject/email match)
                 if (jwtUtil.validateToken(token, userDetails.getUsername())) {
-    
-                    // ✅ Read ROLE from JWT and use it as authorities
-                    // e.g., "ROLE_MANAGER"
-                    // String role = jwtUtil.extractAllClaims(token).get("role", String.class);
-    
-                    // You can also support multiple roles if you store an array claim:
-                    // List<String> roles = jwtUtil.extractAllClaims(token).get("roles", List.class);
-                    // var authorities = roles.stream()
-                    //     .map(SimpleGrantedAuthority::new)
-                    //     .collect(Collectors.toList());
-    
-                    // var authorities = List.of(new org.springframework.security.core.authority.SimpleGrantedAuthority(role));
-    
-                    // Build Authentication with JWT authorities
                     UsernamePasswordAuthenticationToken authenticationToken =
                             new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
     

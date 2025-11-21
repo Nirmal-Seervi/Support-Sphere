@@ -10,7 +10,7 @@ import { Login } from '../models/login.model';
 export class AuthService {
 
 
-  apiUrl="";
+  apiUrl="https://8080-fadbaefcebfcaffaebfdceacdebbafcfdecbeccfa.premiumproject.examly.io/";
 
   constructor(private httpClient:HttpClient) { }
 

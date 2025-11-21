@@ -43,8 +43,6 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Excepti
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .authorizeHttpRequests(auth -> auth
                     .requestMatchers("/api/login", "/api/register").permitAll()
-                    // .requestMatchers(HttpMethod.POST, "/api/supportAgent").hasRole("MANAGER")
-                    // .requestMatchers("/api/ticket", "/api/supportAgent", "/api/feedback").authenticated()
                     .anyRequest().authenticated()
             )
             .exceptionHandling(e -> e
