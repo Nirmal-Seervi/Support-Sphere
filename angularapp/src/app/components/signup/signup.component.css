@@ -1,0 +1,60 @@
+/* register.component.css */
+
+/* Toast positioning */
+.toast-container {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 9999;
+}
+
+/* Toast box */
+.toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 280px;
+  max-width: 360px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  color: #fff;
+  overflow: hidden;
+  animation: slideIn 250ms ease-out;
+}
+
+/* Success & Error variants */
+.toast-success {
+  background: #198754; /* success green */
+}
+.toast-error {
+  background: #dc3545; /* danger red */
+}
+
+/* Toast content */
+.toast-body {
+  padding: 12px 16px;
+  font-size: 0.95rem;
+}
+
+.toast-close {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 1.25rem;
+  padding: 0 12px;
+  cursor: pointer;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+.toast-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Form container size (optional) */
+.container {
+  max-width: 540px;
+}
+
+@keyframes slideIn {
+  from { transform: translateY(-8px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}

@@ -10,12 +10,12 @@ import { Feedback } from '../models/feedback.model';
 export class SupportAgentService {
 
 
-  apiUrl="https://ide-cdaecdfcccaffaebfdceacdebbafcfdecbeccfa.premiumproject.examly.io/proxy/8080/supportAgents";
+  apiUrl="https://8080-cdaecdfcccaffaebfdceacdebbafcfdecbeccfa.premiumproject.examly.io";
 
   constructor(private httpClient:HttpClient) { }
 
   getAllAgents():Observable<SupportAgent[]>{
-    return this.httpClient.get<SupportAgent[]>(this.apiUrl);
+    return this.httpClient.get<SupportAgent[]>(this.apiUrl+"/api/supportAgent");
   }
 
   getAgentById(agentId:number):Observable<SupportAgent>{
@@ -24,17 +24,18 @@ export class SupportAgentService {
 
 
   addAgent(agent:SupportAgent):Observable<SupportAgent>{
-    return this.httpClient.post<SupportAgent>(this.apiUrl,agent);
+    console.log(agent)
+    return this.httpClient.post<SupportAgent>(this.apiUrl+"/api/supportAgent",agent);
   }
 
 
   updateAgent(agentId:number,agent:SupportAgent):Observable<SupportAgent>{
-    return this.httpClient.put<SupportAgent>(this.apiUrl+"/"+agentId,agent);
+    return this.httpClient.put<SupportAgent>(this.apiUrl+"/api/supportAgent/"+agentId,agent);
   }
 
 
   deleteAgent(agentId:number):Observable<void>{
-    return this.httpClient.delete<void>(this.apiUrl+"/"+agentId);
+    return this.httpClient.delete<void>(this.apiUrl+"/api/supportAgent/"+agentId);
   }
 
 

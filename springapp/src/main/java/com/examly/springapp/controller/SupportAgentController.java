@@ -25,17 +25,18 @@ public class SupportAgentController {
     @Autowired
     SupportAgentService supportAgentService;
 
-    // @PreAuthorize("hasRole('MANAGER')")
+    @PreAuthorize("hasRole('MANAGER')")
     @PostMapping
     public ResponseEntity<?> addSupportAgent(@RequestBody SupportAgent supportAgent) {
         try {
+            System.out.println("check");
             return new ResponseEntity<>(supportAgentService.addSupportAgent(supportAgent), HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.CONFLICT);
         }
     }
 
-    // @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
+    @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     @GetMapping("/{agentId}")
     public ResponseEntity<SupportAgent> getSupportAgentById(@PathVariable long agentId) {
         try {
@@ -45,7 +46,7 @@ public class SupportAgentController {
         }
     }
 
-    // @PreAuthorize("hasRole('MANAGER')")
+    @PreAuthorize("hasRole('MANAGER')")
     @GetMapping
     public ResponseEntity<?> getAllSupportAgent() {
         try {
@@ -55,17 +56,18 @@ public class SupportAgentController {
         }
     }
 
-    // @PreAuthorize("hasRole('MANAGER')")
+    @PreAuthorize("hasRole('MANAGER')")
     @PutMapping("/{agentId}")
     public ResponseEntity<?> updateSupportAgent(@PathVariable long agentId, @RequestBody SupportAgent supportAgent) {
         try {
+            System.out.println(2);
             return new ResponseEntity<>(supportAgentService.updateSupportAgent(agentId, supportAgent), HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
     }
 
-    // @PreAuthorize("hasRole('MANAGER')")
+    @PreAuthorize("hasRole('MANAGER')")
     @DeleteMapping("/{agentId}")
     public ResponseEntity<?> deleteSupportAgent(@PathVariable long agentId) {
         try {
