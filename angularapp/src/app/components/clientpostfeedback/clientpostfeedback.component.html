@@ -1,1 +1,61 @@
-<p>clientpostfeedback works!</p>
+<div class="feedback-container">
+    <h2>Add Feedback</h2>
+    <hr />
+  
+    <form #feedbackForm="ngForm" (ngSubmit)="onSubmit(feedbackForm)" class="feedback-form">
+      <!-- Feedback Text -->
+      <div class="form-group">
+        <label for="feedback">Feedback *</label>
+        <textarea
+          id="feedback"
+          name="feedback"
+          [(ngModel)]="feedbackText"
+          placeholder="Write your feedback here..."
+          required
+          #feedbackField="ngModel"
+        ></textarea>
+        <div class="error" *ngIf="feedbackField.invalid && feedbackForm.submitted">
+          Feedback is required
+        </div>
+      </div>
+  
+      <!-- Category Dropdown -->
+      <div class="form-group">
+        <label for="category">Category *</label>
+        <select
+          id="category"
+          name="category"
+          [(ngModel)]="category"
+          required
+          #categoryField="ngModel"
+        >
+          <option value="" disabled selected>Choose Category</option>
+          <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+        </select>
+        <div class="error" *ngIf="categoryField.invalid && feedbackForm.submitted">
+          Category is required
+        </div>
+      </div>
+  
+      <!-- Rating Dropdown -->
+      <div class="form-group">
+        <label for="rating">Rating *</label>
+        <select
+          id="rating"
+          name="rating"
+          [(ngModel)]="rating"
+          required
+          #ratingField="ngModel"
+        >
+          <option value="" disabled selected>Choose Rating</option>
+          <option *ngFor="let r of ratings" [value]="r">{{ r }}</option>
+        </select>
+        <div class="error" *ngIf="ratingField.invalid && feedbackForm.submitted">
+          Rating is required
+        </div>
+      </div>
+  
+      <!-- Submit Button -->
+      <button type="submit">Submit</button>
+    </form>
+  </div>

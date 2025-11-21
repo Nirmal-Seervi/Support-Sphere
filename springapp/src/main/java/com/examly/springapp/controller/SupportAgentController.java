@@ -36,7 +36,7 @@ public class SupportAgentController {
         }
     }
 
-    @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
+   @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     @GetMapping("/{agentId}")
     public ResponseEntity<SupportAgent> getSupportAgentById(@PathVariable long agentId) {
         try {

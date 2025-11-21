@@ -1,0 +1,48 @@
+.feedback-container {
+    width: 80%;
+    margin: 20px auto;
+    text-align: center;
+  }
+  
+  h2 {
+    margin-bottom: 20px;
+    color: #333;
+  }
+  
+  .feedback-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .feedback-table th, .feedback-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+  }
+  
+  .feedback-table th {
+    background-color: #004080;
+    color: white;
+  }
+  
+  .no-data {
+    color: #888;
+    font-style: italic;
+  }
+  
+  .btn {
+    padding: 6px 12px;
+    margin: 2px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    border-radius: 4px;
+  }
+  
+  .green { background-color: #28a745; }
+  .blue { background-color: #007bff; }
+  .btn.red {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  

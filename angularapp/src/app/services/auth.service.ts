@@ -22,7 +22,8 @@ export class AuthenticationBean {
 export class AuthService {
 
 
-  apiUrl="https://8080-aedefacaaffaebfdceacdebbafcfdecbeccfa.premiumproject.examly.io";
+  apiUrl="https://8080-ebebdfaffaebfdceacdebbafcfdecbeccfa.premiumproject.examly.io";
+  
 
   private isLoggedInSubject = new BehaviorSubject <boolean> (this.hasToken());
   public isLoggedIn$ = this.isLoggedInSubject.asObservable();
