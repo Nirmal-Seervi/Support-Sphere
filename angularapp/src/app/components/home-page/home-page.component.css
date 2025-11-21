@@ -1,0 +1,80 @@
+.arc-nav {
+    position: fixed;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 64px;
+    height: 64px;
+    z-index: 1100;
+  }
+  
+  .arc-toggle,
+  .arc-item {
+    position: absolute;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--white);
+    text-decoration: none;
+    border: 2px solid var(--blue-300);
+    background: linear-gradient(135deg, var(--aero), var(--baby-blue));
+    box-shadow: 0 10px 22px rgba(124, 185, 232, 0.35);
+    transition: transform 0.25s cubic-bezier(.2,.7,.2,1), opacity 0.25s ease, box-shadow 0.25s ease;
+  }
+  
+  /* Toggle sits at the center */
+  .arc-toggle {
+    left: 0;
+    top: 0;
+  }
+  
+  /* Initially hidden arc items */
+  .arc-item {
+    opacity: 0;
+    pointer-events: none;
+    left: 0;
+    top: 0;
+  }
+  
+  /* On hover/focus of nav, spread items along a 120° arc */
+  .arc-nav:hover .arc-item,
+  .arc-nav:focus-within .arc-item {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  
+  /* Position each item using index --i */
+  .arc-nav:hover .arc-item,
+  .arc-nav:focus-within .arc-item {
+    /* radius and angles */
+    --radius: 110px;
+    --start: -60deg; /* arc starts upward-left, adjust as you like */
+    --step: 45deg;   /* spacing between items */
+  
+    /* compute angle: start + i*step */
+    transform:
+      translateX(calc(cos((var(--start) + var(--i) * var(--step))) * var(--radius)))
+      translateY(calc(sin((var(--start) + var(--i) * var(--step))) * var(--radius)));
+  }
+  
+  /* Icon size */
+  .arc-item, .arc-toggle .nav-icon { font-size: 22px; }
+  
+  /* Hover lift */
+  .arc-item:hover {
+    box-shadow: 0 14px 30px rgba(124, 185, 232, 0.45);
+    transform: translateX(calc(cos((var(--start) + var(--i) * var(--step))) * var(--radius) + 6px))
+               translateY(calc(sin((var(--start) + var(--i) * var(--step))) * var(--radius)));
+  }
+  
+  /* Small screens reduce radius */
+  @media (max-width: 520px) {
+    .arc-nav:hover .arc-item,
+    .arc-nav:focus-within .arc-item {
+      --radius: 90px;
+      --step: 40deg;
+    }
+  }
+  

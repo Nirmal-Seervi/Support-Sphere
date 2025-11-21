@@ -12,32 +12,11 @@ export class ManagernavComponent{
   navigate(event:any){
     let router=event.target.value;
     this.route.navigate([router])
-    
-
   }
 
-  // username :  string = '';
-  // role : string = '';
-
-  // constructor(private router:Router)
-  // {
-
-  // }
-  // ngOnInit(): void {
-
-  //   const userData = JSON.parse(localStorage.getItem('manager') || '{}');
-  //   this.username = userData.username;
-  //   this.role = userData.role;
-
-  // }
-
-  // logout() : void
-  // {
-  //   localStorage.clear();
-  //   this.router.navigate(['/login']);
-  // }
-
-
+  logout(): void {
+    this.route.navigate(['/login']);
+  }
 
   
 

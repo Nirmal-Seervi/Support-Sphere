@@ -1,39 +1,29 @@
 <!-- login.component.html -->
 
-<!-- Success Toast -->
-<div class="toast-container" *ngIf="showSuccessToast">
+<div class="container">
+  <!-- Toasts -->
+  <div class="toast-container" *ngIf="showSuccessToast">
     <div class="toast toast-success" role="status" aria-live="polite" aria-atomic="true">
       <div class="toast-body">✅ Logged in successfully!</div>
-      <button
-        type="button"
-        class="toast-close"
-        aria-label="Close"
-        (click)="showSuccessToast = false"
-      >
+      <button type="button" class="toast-close" aria-label="Close" (click)="showSuccessToast = false">
         &times;
       </button>
     </div>
   </div>
-  
-  <!-- Error Toast -->
+
   <div class="toast-container" *ngIf="showErrorToast">
     <div class="toast toast-error" role="status" aria-live="polite" aria-atomic="true">
       <div class="toast-body">❌ {{ errorMessage }}</div>
-      <button
-        type="button"
-        class="toast-close"
-        aria-label="Close"
-        (click)="showErrorToast = false"
-      >
+      <button type="button" class="toast-close" aria-label="Close" (click)="showErrorToast = false">
         &times;
       </button>
     </div>
   </div>
-  
+
   <!-- Login Form -->
-  <form #f="ngForm" (ngSubmit)="login(f)" novalidate class="container mt-4" autocomplete="off">
+  <form #f="ngForm" (ngSubmit)="login(f)" novalidate autocomplete="off">
     <h2 class="mb-3">Login</h2>
-  
+
     <!-- Email -->
     <div class="mb-3">
       <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
@@ -53,7 +43,7 @@
         <span *ngIf="email.errors?.['email']">Enter a valid email address.</span>
       </div>
     </div>
-  
+
     <!-- Password -->
     <div class="mb-3">
       <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
@@ -73,7 +63,7 @@
         <span *ngIf="password.errors?.['minlength']">Minimum 8 characters.</span>
       </div>
     </div>
-  
+
     <!-- Actions -->
     <div class="d-flex align-items-center gap-2">
       <button type="submit" class="btn btn-primary" [disabled]="f.invalid || loading">
@@ -83,4 +73,4 @@
       </button>
     </div>
   </form>
-  
+</div>

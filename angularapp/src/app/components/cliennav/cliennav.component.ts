@@ -12,7 +12,6 @@ export class CliennavComponent {
 
 
   ticketsDropdown = false;
-  feedbackDropdown = false;
 
 
   clientName: string = " ";
@@ -21,45 +20,20 @@ export class CliennavComponent {
   constructor(private router: Router) {}
 
   ngOnInit(): void {
-    // Fetch client name and role from localStorage (set during login)
-    this.clientName = localStorage.getItem('clientName') || 'Clientname';
-    this.role = localStorage.getItem('role') || 'Client';
   }
 
   logout(): void {
-    // Clear session and redirect to login
-    localStorage.clear();
     this.router.navigate(['/login']);
   }
 
   navigateToHome(){
     this.router.navigateByUrl('')
   }
+  navigateToFeedback() {
 
-
-  navigateToTickets() {
-    this.router.navigateByUrl('client/ticketsview')
-    }
-
-
-
-    navigateToAgents() {
-      this.router.navigateByUrl('client/agentsview');
-      }
-
-
-
-      navigateToFeedback() {
-
-        this.router.navigateByUrl('client/feedbacks');
+    this.router.navigateByUrl('client/feedbacks');
         
-        }
-      
-
-
-
-  
-
+  }
 }
 
 
