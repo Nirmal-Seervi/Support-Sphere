@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { AuthguardComponent } from './components/authguard/authguard.component';
 import { ClientViewTicketsComponent } from './components/client-view-tickets/client-view-tickets.component';
 import { CliennavComponent } from './components/cliennav/cliennav.component';
 import { ClientpostfeedbackComponent } from './components/clientpostfeedback/clientpostfeedback.component';
@@ -20,15 +19,15 @@ import { SupportAgentManagementComponent } from './components/support-agent-mana
 import { SupportedAgentsComponent } from './components/supported-agents/supported-agents.component';
 import { TicketDetailsComponent } from './components/ticket-details/ticket-details.component';
 import { TicketManagementComponent } from './components/ticket-management/ticket-management.component';
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { JwtInterceptor } from './interceptors/jwt.interceptor';
 
 
 @NgModule({
   declarations: [
     AppComponent,
-    AuthguardComponent,
     ClientViewTicketsComponent,
     CliennavComponent,
     ClientpostfeedbackComponent,
@@ -53,9 +52,16 @@ import { CommonModule } from '@angular/common';
     HttpClientModule,
     FormsModule,
     ReactiveFormsModule,
-    
+    CommonModule
+
   ],
-  providers: [],
+  providers: [
+    {
+      provide : HTTP_INTERCEPTORS,
+      useClass : JwtInterceptor,
+      multi : true
+    }
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

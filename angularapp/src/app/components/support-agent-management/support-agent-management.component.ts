@@ -60,7 +60,7 @@ export class SupportAgentManagementComponent implements OnInit {
     }
     this.service.addAgent(this.supportAgentForm.value).subscribe(data => {
       console.log(data);
-      this.route.navigateByUrl('');
+      this.route.navigateByUrl('/viewSupportAgent');
     });
   }
 
