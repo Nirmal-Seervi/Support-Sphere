@@ -1,1 +1,30 @@
-<p>manager-view-agents works!</p>
+Search By:<input type="text" name="search" id="search" (input)="searchByNameOrExpertise()" placeholder="Name Or Expertise" [(ngModel)]="search">
+Filter By:<select [(ngModel)]="selectedStatus" (change)="filterByStatus()">
+    <option *ngFor="let item of Status" [value]="item">{{item}}</option>
+</select>
+<table>
+    <thead>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Expertise</th>
+        <th>Status</th>
+        <th>Action</th>
+    </thead>
+        <tbody>
+            <tr *ngFor="let a of filteredAgents">
+            <td>{{a.name}}</td>
+            <td>{{a.email}}</td>
+            <td>{{a.phone}}</td>
+            <td>{{a.expertise}}</td>
+            <td>{{a.status}}</td>
+            <td><button routerLink="">Edit</button>
+            <button routerLink="">Delete</button>
+        <button routerLink=""></button>
+    <button routerLink="">Delete</button>
+</td>
+
+
+        </tr>
+        </tbody>
+</table>

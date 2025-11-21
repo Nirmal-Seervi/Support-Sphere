@@ -1,100 +1,92 @@
-
+/* Navbar */
 .client-navbar {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  background: linear-gradient(90deg, #e45f36 0%, #b67b48 100%);
-  padding: 0 24px;
-  height: 56px;
+  align-items: center;
+  background-color: #5072A7; /* Primary Blue */
+  padding: 12px 24px;
   font-family: 'Segoe UI', Arial, sans-serif;
-  position: relative;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
+/* Logo */
 .navbar-logo {
+  font-size: 1.6rem;
   font-weight: bold;
-  font-size: 1.4rem;
-  color: #fff;
-  letter-spacing: 1px;
+  color: #FFFFFF; /* White for contrast */
 }
 
+/* Center links */
 .navbar-center {
   display: flex;
   align-items: center;
+  gap: 20px;
 }
 
 .client-name {
-  background: rgba(255,255,255,0.1);
-  border-radius: 20px;
-  padding: 5px 16px;
-  margin-right: 18px;
-  color: #fff;
-  font-size: 1rem;
   font-weight: 500;
+  color: #FFFFFF;
+  margin-right: 15px;
 }
 
+/* Links */
 .nav-link {
-  color: #fff;
   text-decoration: none;
-  font-size: 1rem;
-  margin: 0 10px;
-  cursor: pointer;
-  position: relative;
+  color: #FFFFFF;
+  font-weight: 500;
   padding: 6px 10px;
-  border-radius: 3px;
-  transition: background 0.2s;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .nav-link:hover {
-  background: rgba(255,255,255,0.17);
+  background-color: #A7C7E7; /* Pastel Blue Hover */
+  border-radius: 4px;
+  color: #1F3B4D; /* Dark Blue Text on hover */
 }
 
+/* Dropdown */
 .nav-dropdown {
   position: relative;
-  margin: 0 10px;
 }
 
 .dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #E3F2FD; /* Very Light Blue */
+  border: 1px solid #A7C7E7;
+  border-radius: 4px;
+  padding: 8px 0;
   display: flex;
   flex-direction: column;
-  position: absolute;
-  background: #fff;
-  color: #333;
-  top: 38px;
-  left: 0;
-  min-width: 140px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.09), 0 1.5px 3px rgba(0,0,0,0.06);
-  border-radius: 4px;
-  z-index: 20;
-  padding: 6px 0;
+  min-width: 150px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .dropdown-item {
-  padding: 8px 20px;
-  color: #333;
+  padding: 8px 12px;
+  color: #1F3B4D;
   text-decoration: none;
-  font-size: 0.97rem;
-  cursor: pointer;
-  transition: background 0.16s;
-  white-space: nowrap;
+  transition: background-color 0.3s ease;
 }
 
 .dropdown-item:hover {
-  background: #f1f1f1;
+  background-color: #BBDEFB;
 }
 
+/* Logout Button */
 .logout-btn {
-  background: #e04536;
-  color: #fff;
+  background-color: #A7C7E7; /* Pastel Blue */
+  color: #1F3B4D;
   border: none;
+  padding: 8px 16px;
   border-radius: 4px;
-  font-size: 1rem;
-  padding: 7px 22px;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.17s;
-  margin-left: 16px;
+  transition: background-color 0.3s ease;
 }
 
 .logout-btn:hover {
-  background: #c12c22;
+  background-color: #3B5C85; /* Darker Blue */
+  color: #FFFFFF;
 }

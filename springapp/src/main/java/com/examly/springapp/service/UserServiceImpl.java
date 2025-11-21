@@ -1,6 +1,5 @@
 package com.examly.springapp.service;
 
-import java.nio.file.attribute.UserPrincipal;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;

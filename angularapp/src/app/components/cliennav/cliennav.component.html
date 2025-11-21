@@ -4,7 +4,7 @@
   </div>
   <div class="navbar-center">
     <span class="client-name">{{clientName}} / {{role}}</span>
-    <a class="nav-link" href="#" (click)="navigateToHome()">Home</a>
+    <a class="nav-link"  (click)="navigateToHome()">Home</a>
     <div class="nav-dropdown" (mouseenter)="ticketsDropdown=true" (mouseleave)="ticketsDropdown=false">
       <a class="nav-link" href="#" (click)="navigateToTickets()">Tickets</a>
       <div class="dropdown-menu" *ngIf="ticketsDropdown">
@@ -13,6 +13,7 @@
       </div>
     </div>
     <a class="nav-link" href="#" (click)="navigateToAgents()">View Agents</a>
+    
     <div class="nav-dropdown" (mouseenter)="feedbackDropdown=true" (mouseleave)="feedbackDropdown=false">
       <a class="nav-link" href="#" (click)="navigateToFeedback()">Feedbacks</a>
       <div class="dropdown-menu" *ngIf="feedbackDropdown">

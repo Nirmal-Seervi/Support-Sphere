@@ -39,7 +39,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             }
     
             // Proceed only if we have a username and no existing authentication
-            if (username != null ) {
+            if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                 UserDetails userDetails = userDetailService.loadUserByUsername(username);
     
                 // Validate token (signature, expiry, subject/email match)

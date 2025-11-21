@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { Router } from '@angular/router';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-cliennav',
@@ -7,8 +8,7 @@ import { Router } from '@angular/router';
   styleUrls: ['./cliennav.component.css']
 })
 export class CliennavComponent {
-
-
+  
   ticketsDropdown = false;
   feedbackDropdown = false;
 
@@ -16,12 +16,12 @@ export class CliennavComponent {
   clientName: string = " ";
   role: string = " ";
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private service : AuthService) {}
 
   ngOnInit(): void {
     // Fetch client name and role from localStorage (set during login)
-    this.clientName = localStorage.getItem('clientName') || 'Clientname';
-    this.role = localStorage.getItem('role') || 'Client';
+    this.clientName = this.service.getUsername();
+    this.role = localStorage.getItem('role');
   }
 
   logout(): void {
@@ -53,11 +53,6 @@ export class CliennavComponent {
         
         }
       
-
-
-
-  
-
 }
 
 
