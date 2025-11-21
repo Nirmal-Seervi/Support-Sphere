@@ -1,6 +1,6 @@
-Filter By: <select [(ngModel)]="selectedFilter">
+<!-- Filter By: <select [(ngModel)]="selectedFilter">
     <option *ngFor="let item of category" [value]="item">{{item}}</option>
-</select>
+</select> -->
 <table>
     <thead>
         <th>UserName</th>
@@ -12,6 +12,13 @@ Filter By: <select [(ngModel)]="selectedFilter">
     <tbody>
         <tr *ngFor="let f of filteredFeedBacks">
             <td>{{f.userId}}</td>
+            <td>{{f.feedbackText}}</td>
+            <td>{{f.rating}}</td>
+            <td>{{f.date}}</td>
+            <td><button>Show User</button>
+            <button>Show Ticket</button>
+            <button>Show Agent</button>
+        </td>
         </tr>
     </tbody>
 </table>

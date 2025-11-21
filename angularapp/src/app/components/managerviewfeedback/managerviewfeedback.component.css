@@ -1,0 +1,258 @@
+/* =========================
+   Theme Tokens (Blue/Aero vibe)
+   ========================= */
+   :root {
+    --surface: #ffffff;
+    --bg: #f5f7fb;
+    --text: #111827;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+  
+    /* Blue palette */
+    --blue-50: #eef2ff;
+    --blue-400: #60a5fa;
+    --blue-500: #3b82f6;
+    --blue-600: #2563eb;
+    --blue-700: #1d4ed8;
+  
+    --ring: rgba(37, 99, 235, 0.25);
+    --shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+    --radius-lg: 14px;
+    --radius-md: 10px;
+    --radius-sm: 8px;
+    --radius-xs: 6px;
+  }
+  
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface: #0f172a;
+      --bg: #0b1220;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --border: #1f2937;
+  
+      --blue-50: rgba(96, 165, 250, 0.14);
+      --blue-400: #93c5fd;
+      --blue-500: #60a5fa;
+      --blue-600: #60a5fa;
+      --blue-700: #3b82f6;
+  
+      --ring: rgba(96, 165, 250, 0.35);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+  }
+  
+  /* =========================
+     Page baseline (optional)
+     ========================= */
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Tahoma, sans-serif;
+  }
+  
+  /* =========================
+     Filter Select
+     ========================= */
+  select[ngmodel], /* Angular may not reflect attributes; keep main selector below */
+  select {
+    appearance: none;
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    margin: 12px 0 10px 8px; /* slight space after 'Filter By:' label */
+    min-width: 220px;
+    box-shadow: var(--shadow);
+    outline: none;
+    cursor: pointer;
+    transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+  }
+  
+  /* Caret indicator using CSS only */
+  select {
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+      linear-gradient(135deg, var(--muted) 50%, transparent 50%),
+      linear-gradient(to right, transparent, transparent);
+    background-position:
+      calc(100% - 18px) calc(50% - 5px),
+      calc(100% - 13px) calc(50% - 5px),
+      calc(100% - 2.5em) 50%;
+    background-size: 6px 6px, 6px 6px, 1px 2.5em;
+    background-repeat: no-repeat;
+    padding-right: 2.5em;
+  }
+  
+  select:hover {
+    border-color: var(--blue-500);
+  }
+  
+  select:focus-visible {
+    border-color: var(--blue-600);
+    box-shadow: 0 0 0 4px var(--ring);
+  }
+  
+  /* =========================
+     Table
+     ========================= */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-top: 8px;
+  }
+  
+  /* Header: blue headings with soft background */
+  thead {
+    background: var(--blue-50);
+  }
+  
+  thead th {
+    text-align: left;
+    padding: 14px 16px;
+    font-weight: 700;
+    letter-spacing: 0.25px;
+    color: var(--blue-600);  /* headings in blue */
+    border-bottom: 2px solid var(--border);
+  }
+  
+  /* Body rows & cells */
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background-color 120ms ease;
+  }
+  
+  tbody tr:hover {
+    background-color: rgba(59, 130, 246, 0.08); /* subtle blue hover */
+  }
+  
+  td {
+    padding: 12px 16px;
+    vertical-align: middle;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+    color: var(--text);
+  }
+  
+  /* Zebra striping for readability */
+  tbody tr:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.03);
+  }
+  @media (prefers-color-scheme: dark) {
+    tbody tr:nth-child(even) {
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+  }
+  
+  /* Clamp very long feedback text on larger screens */
+  td:nth-child(2) {
+    /* 'FeedBack' column is 2nd */
+    max-width: 520px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  @media (max-width: 768px) {
+    td:nth-child(2) {
+      white-space: normal;
+      max-width: unset;
+    }
+  }
+  
+  /* =========================
+     Action Cell (three buttons layout)
+     ========================= */
+  td:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  
+  /* =========================
+     Buttons — visible, opaque blue
+     ========================= */
+  button,
+  td button {
+    appearance: none;
+    background: var(--blue-600);     /* solid opaque blue */
+    color:black    ;              /* high-contrast text */
+    border: 2px solid var(--blue-700);
+    border-radius: var(--radius-sm);
+    padding: 9px 14px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    transition: transform 80ms ease, background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+  }
+  
+  button:hover,
+  td button:hover {
+    background: var(--blue-500);
+    border-color: var(--blue-700);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.30);
+    transform: translateY(-1px);
+  }
+  
+  button:active,
+  td button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+  }
+  
+  button:focus-visible,
+  td button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--ring), 0 4px 10px rgba(37, 99, 235, 0.30);
+    border-color: var(--blue-700);
+  }
+  
+  button:disabled,
+  td button:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+  }
+  
+  /* =========================
+     Responsive Tweaks
+     ========================= */
+  @media (max-width: 640px) {
+    table {
+      font-size: 0.92rem;
+    }
+    thead th,
+    td {
+      padding: 10px 12px;
+    }
+    td:last-child {
+      gap: 8px;
+    }
+  }
+  
+  /* =========================
+     Accessibility Helpers
+     ========================= */
+  tbody tr:focus-within {
+    outline: 2px solid var(--blue-600);
+    outline-offset: -2px;
+  }
+  
+  /* Respect reduced motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    tbody tr,
+    button,
+    td button,
+    select {
+      transition: none;
+    }
+  }
+  

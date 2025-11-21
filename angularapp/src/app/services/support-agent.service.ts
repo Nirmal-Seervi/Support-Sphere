@@ -30,12 +30,12 @@ export class SupportAgentService {
 
 
   updateAgent(agentId:number,agent:SupportAgent):Observable<SupportAgent>{
-    return this.httpClient.put<SupportAgent>(this.apiUrl+"/"+agentId,agent);
+    return this.httpClient.put<SupportAgent>(this.apiUrl+"/api/supportAgent/"+agentId,agent);
   }
 
 
   deleteAgent(agentId:number):Observable<void>{
-    return this.httpClient.delete<void>(this.apiUrl+"/"+agentId);
+    return this.httpClient.delete<void>(this.apiUrl+"/api/supportAgent/"+agentId);
   }
 
 

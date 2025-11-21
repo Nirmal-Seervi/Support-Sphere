@@ -1,100 +1,249 @@
-
-.client-navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: linear-gradient(90deg, #e45f36 0%, #b67b48 100%);
-  padding: 0 24px;
-  height: 56px;
-  font-family: 'Segoe UI', Arial, sans-serif;
-  position: relative;
-}
-
-.navbar-logo {
-  font-weight: bold;
-  font-size: 1.4rem;
-  color: #fff;
-  letter-spacing: 1px;
-}
-
-.navbar-center {
-  display: flex;
-  align-items: center;
-}
-
-.client-name {
-  background: rgba(255,255,255,0.1);
-  border-radius: 20px;
-  padding: 5px 16px;
-  margin-right: 18px;
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-.nav-link {
-  color: #fff;
-  text-decoration: none;
-  font-size: 1rem;
-  margin: 0 10px;
-  cursor: pointer;
-  position: relative;
-  padding: 6px 10px;
-  border-radius: 3px;
-  transition: background 0.2s;
-}
-
-.nav-link:hover {
-  background: rgba(255,255,255,0.17);
-}
-
-.nav-dropdown {
-  position: relative;
-  margin: 0 10px;
-}
-
-.dropdown-menu {
-  display: flex;
-  flex-direction: column;
-  position: absolute;
-  background: #fff;
-  color: #333;
-  top: 38px;
-  left: 0;
-  min-width: 140px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.09), 0 1.5px 3px rgba(0,0,0,0.06);
-  border-radius: 4px;
-  z-index: 20;
-  padding: 6px 0;
-}
-
-.dropdown-item {
-  padding: 8px 20px;
-  color: #333;
-  text-decoration: none;
-  font-size: 0.97rem;
-  cursor: pointer;
-  transition: background 0.16s;
-  white-space: nowrap;
-}
-
-.dropdown-item:hover {
-  background: #f1f1f1;
-}
-
-.logout-btn {
-  background: #e04536;
-  color: #fff;
-  border: none;
-  border-radius: 4px;
-  font-size: 1rem;
-  padding: 7px 22px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.17s;
-  margin-left: 16px;
-}
-
-.logout-btn:hover {
-  background: #c12c22;
-}
+/* =========================
+   Theme Tokens (Aero Blue)
+   ========================= */
+   :root {
+    --nav-bg: #0f172a;         /* deep slate default */
+    --nav-surface: #111827;
+    --text: #e5e7eb;           /* light text for dark navbar */
+    --muted: #cbd5e1;
+    --border: #1f2937;
+  
+    --aero: #7CB9E8;           /* primary accent */
+    --aero-strong: #5FA9E3;    /* hover accent */
+    --aero-deep: #2B7FC6;      /* deeper accent for borders/focus */
+    --aero-soft: rgba(124, 185, 232, 0.18); /* subtle hover bg */
+  
+    --shadow: 0 10px 28px rgba(2, 6, 23, 0.35);
+    --ring: rgba(124, 185, 232, 0.45);
+    --radius: 14px;
+    --radius-sm: 10px;
+    --radius-xs: 8px;
+  }
+  
+  @media (prefers-color-scheme: light) {
+    :root {
+      --nav-bg: #ffffff;
+      --nav-surface: #ffffff;
+      --text: #0f172a;         /* dark text for light navbar */
+      --muted: #475569;
+      --border: #e5e7eb;
+  
+      --aero: #2B7FC6;
+      --aero-strong: #1e6fb5;
+      --aero-deep: #155995;
+      --aero-soft: rgba(43, 127, 198, 0.14);
+  
+      --shadow: 0 10px 28px rgba(16, 24, 40, 0.12);
+      --ring: rgba(43, 127, 198, 0.25);
+    }
+  }
+  
+  /* =========================
+     Navbar Container
+     ========================= */
+  .client-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  
+    display: grid;
+    grid-template-columns: auto 1fr auto; /* logo | center | logout */
+    align-items: center;
+    gap: 16px;
+  
+    background: var(--nav-bg);
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 12px 18px;
+  }
+  
+  /* Reduce motion if user prefers */
+  @media (prefers-reduced-motion: reduce) {
+    .client-navbar * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+  
+  /* =========================
+     Left: Brand / Logo
+     ========================= */
+  .navbar-logo {
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    color: var(--aero); /* accent */
+    font-size: 1.15rem;
+    padding: 6px 8px;
+    border-radius: var(--radius-xs);
+  }
+  
+  /* =========================
+     Center: Client name, links, dropdown
+     ========================= */
+  .navbar-center {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  
+  /* Client name (heading-ish text) — NOT white */
+  .client-name {
+    color: var(--text);        /* use main text color, not white */
+    font-weight: 700;
+    padding: 6px 8px;
+    border-radius: var(--radius-xs);
+    background: transparent;
+  }
+  
+  /* Common nav link styles — NOT white on hover */
+  .nav-link {
+    color: var(--aero);        /* aero accent */
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    padding: 8px 10px;
+    border-radius: var(--radius-xs);
+    transition: color 120ms ease, background-color 120ms ease, transform 80ms ease, box-shadow 120ms ease;
+  }
+  
+  .nav-link:hover {
+    color: var(--aero-deep);   /* deeper aero, not white */
+    background: var(--aero-soft);
+    transform: translateY(-1px);
+  }
+  
+  .nav-link:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--ring);
+  }
+  
+  /* =========================
+     Dropdown for Tickets
+     ========================= */
+  .nav-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  
+  /* Dropdown panel */
+  .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 220px;
+  
+    background: var(--nav-surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    padding: 8px;
+    display: grid;
+    gap: 6px;
+  
+    transform-origin: top left;
+    animation: dropdownIn 160ms ease-out;
+  }
+  
+  @keyframes dropdownIn {
+    from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  
+  /* Dropdown items — NOT white on hover */
+  .dropdown-item {
+    display: block;
+    padding: 8px 10px;
+    border-radius: var(--radius-xs);
+    color: var(--text);             /* inherit readable text color */
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 120ms ease, color 120ms ease, transform 80ms ease, box-shadow 120ms ease;
+  }
+  
+  .dropdown-item:hover {
+    background: var(--aero-soft);
+    color: var(--aero-deep);        /* deeper aero on hover, not white */
+    transform: translateY(-1px);
+  }
+  
+  .dropdown-item:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--ring);
+  }
+  
+  /* =========================
+     Right: Logout Button (opaque)
+     ========================= */
+  .logout-btn {
+    appearance: none;
+    background: var(--aero);         /* fully opaque aero blue */
+    color: black;                  /* high contrast text */
+    border: 2px solid var(--aero-deep);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-weight: 800;
+    letter-spacing: 0.25px;
+    cursor: pointer;
+    transition: transform 80ms ease, background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+    box-shadow: 0 2px 6px rgba(43, 127, 198, 0.25);
+  }
+  
+  .logout-btn:hover {
+    background: var(--aero-strong);
+    border-color: var(--aero-deep);
+    box-shadow: 0 4px 10px rgba(43, 127, 198, 0.30);
+    transform: translateY(-1px);
+  }
+  
+  .logout-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--ring), 0 4px 10px rgba(43, 127, 198, 0.30);
+    border-color: var(--aero-deep);
+  }
+  
+  .logout-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(43, 127, 198, 0.25);
+  }
+  
+  .logout-btn:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+  }
+  
+  /* =========================
+     Responsive Tweaks
+     ========================= */
+  @media (max-width: 768px) {
+    .client-navbar {
+      grid-template-columns: 1fr auto; /* logo + logout; center wraps below */
+      row-gap: 10px;
+    }
+    .navbar-logo {
+      order: 1;
+    }
+    .navbar-center {
+      order: 3;
+      width: 100%;
+      justify-content: flex-start;
+      gap: 10px;
+    }
+    .logout-btn {
+      order: 2;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .navbar-center {
+      gap: 8px;
+    }
+    .nav-link,
+    .dropdown-item {
+      padding: 8px 9px;
+    }
+  }
+  

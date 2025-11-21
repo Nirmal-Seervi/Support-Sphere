@@ -1,7 +1,7 @@
 <form
   class="agent-form"
   [formGroup]="supportAgentForm"
-  (ngSubmit)="id ? updateSupportAgents() : addSupportAgents()"
+  (ngSubmit)="id? updateSupportAgents() : addSupportAgents()"
   novalidate
 >
   <div class="form-field">
@@ -90,8 +90,8 @@
       {{ id ? 'Update Agent' : 'Add Agent' }}
     </button>
 
-    <button type="button" class="danger" (click)="deleteSupportAgents()" *ngIf="id">
+    <!-- <button type="button" class="danger" (click)="deleteSupportAgents()" *ngIf="id">
       Delete Agent
-    </button>
+    </button> -->
   </div>
 </form>

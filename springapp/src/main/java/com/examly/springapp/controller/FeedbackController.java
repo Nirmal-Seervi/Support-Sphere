@@ -20,7 +20,7 @@ public class FeedbackController {
     @Autowired
     FeedbackService feedbackService;
 
-   @PreAuthorize("hasRole('CLIENT')")
+    @PreAuthorize("hasRole('CLIENT')")
     @PostMapping("api/feedback")
     public ResponseEntity<?> addFeedback(@RequestBody Feedback feedback){
         try {
@@ -64,6 +64,7 @@ public class FeedbackController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
+
     @PreAuthorize("hasRole('CLIENT')")
     @GetMapping("api/feedback/user/{userId}")
     public ResponseEntity<?> getFeedbackByUserId(@PathVariable long userId){

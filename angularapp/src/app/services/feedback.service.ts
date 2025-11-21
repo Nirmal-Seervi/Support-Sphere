@@ -14,22 +14,17 @@ export class FeedbackService {
 
 
   sendFeedback(feedback:Feedback):Observable<Feedback>{
-    return this.httpClient.post<Feedback>(this.apiUrl,feedback);
+    return this.httpClient.post<Feedback>(this.apiUrl+"/api/feedback",feedback);
   }
 
   getAllFeedbacksByUserId(userId:number):Observable<Feedback[]>{
-    return this.httpClient.get<Feedback[]>(this.apiUrl+"/"+userId);
+    return this.httpClient.get<Feedback[]>(this.apiUrl+"/api/feedback"+"/"+userId);
   }
-
-
   deleteFeedback(feedbackId:number):Observable<void>{
-    return this.httpClient.delete<void>(this.apiUrl+"/"+feedbackId);
+    return this.httpClient.delete<void>(this.apiUrl+"/api/feedback"+"/"+feedbackId);
   }
-
-
-
   getFeedbacks():Observable<Feedback[]>{
-    return this.httpClient.get<Feedback[]>(this.apiUrl);
+    return this.httpClient.get<Feedback[]>(this.apiUrl+"/api/feedback");
   }
 
 

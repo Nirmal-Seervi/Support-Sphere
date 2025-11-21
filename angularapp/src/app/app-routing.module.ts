@@ -30,8 +30,10 @@ const routes: Routes = [
   {path:'clientNav',component:CliennavComponent},
   {path:'client/ticketsview',component:ClientViewTicketsComponent},
   {path:'client/addTicket',component:TicketManagementComponent},
-  {path:'client/feedbacks',component:ClientviewfeedbackComponent}
+  {path:'client/feedbacks',component:ClientviewfeedbackComponent},
 
+  {path:'support-agent',component:SupportAgentManagementComponent},
+  {path: 'support-agent/:id', component: SupportAgentManagementComponent}
   
   
   

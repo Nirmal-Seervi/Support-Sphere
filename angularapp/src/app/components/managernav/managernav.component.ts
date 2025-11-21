@@ -8,6 +8,8 @@ import { Router } from '@angular/router';
   styleUrls: ['./managernav.component.css']
 })
 export class ManagernavComponent{
+  AgentsDropdown = false;
+
   constructor(private route:Router){}
   navigate(event:any){
     let router=event.target.value;

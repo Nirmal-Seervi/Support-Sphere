@@ -1,0 +1,213 @@
+/* =========
+   Theme Tokens
+   ========= */
+   :root {
+    --nav-bg: #0f172a;         /* Deep slate (dark default) */
+    --nav-text: #e5e7eb;       /* Light text */
+    --nav-muted: #cbd5e1;      /* Muted text */
+    --nav-border: #1f2937;     /* Subtle border */
+    --link: #93c5fd;           /* Link color */
+    --link-hover: #bfdbfe;     /* Link hover color */
+    --primary: #2563eb;        /* Focus/accent */
+    --danger: #ef4444;         /* Logout hover accent */
+    --surface: #111827;        /* Dropdown surface (dark) */
+    --surface-border: #1f2937; /* Dropdown border */
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-xs: 6px;
+    --shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
+    --ring: rgba(37, 99, 235, 0.35);
+  }
+  
+  @media (prefers-color-scheme: light) {
+    :root {
+      --nav-bg: #ffffff;
+      --nav-text: #0f172a;
+      --nav-muted: #475569;
+      --nav-border: #e5e7eb;
+      --link: #2563eb;
+      --link-hover: #1d4ed8;
+      --surface: #ffffff;
+      --surface-border: #e5e7eb;
+      --shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+      --ring: rgba(37, 99, 235, 0.25);
+    }
+  }
+  
+  /* =========
+     Nav Container
+     ========= */
+  nav {
+    position: sticky;      /* sticks to top when scrolling */
+    top: 0;
+    z-index: 1000;
+    background: var(--nav-bg);
+    color: var(--nav-text);
+    border-bottom: 1px solid var(--nav-border);
+    box-shadow: var(--shadow);
+    padding: 10px 16px;
+  
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;         /* better on small screens */
+  }
+  
+  /* =========
+     Links
+     ========= */
+  nav a {
+    color: var(--link);
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    transition: color 0.12s ease, background-color 0.12s ease, transform 0.08s ease;
+  }
+  
+  nav a:hover {
+    color: var(--link-hover);
+    background: rgba(148, 163, 184, 0.15); /* subtle hover bg */
+    transform: translateY(-1px);
+  }
+  
+  nav a:focus-visible,
+  .nav-link:focus-visible,
+  .dropdown-item:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--ring);
+  }
+  
+  /* Specific link used as dropdown trigger */
+  .nav-link {
+    color: var(--link);
+    cursor: default; /* it's a label/trigger in your HTML */
+  }
+  
+  /* =========
+     Dropdown Wrapper
+     ========= */
+  .nav-dropdown {
+    position: relative;  /* anchor for absolute dropdown */
+    display: inline-block;
+  }
+  
+  /* Dropdown menu panel */
+  .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 240px;
+    background: var(--surface);
+    color: var(--nav-text);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    padding: 8px;
+    display: grid;
+    gap: 4px;
+  
+    /* motion */
+    transform-origin: top left;
+    animation: dropdownIn 160ms ease-out;
+  }
+  
+  /* Dropdown animation */
+  @keyframes dropdownIn {
+    from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  
+  /* Dropdown items */
+  .dropdown-item {
+    display: block;
+    padding: 8px 10px;
+    border-radius: var(--radius-xs);
+    color: var(--nav-text);
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.12s ease, color 0.12s ease, transform 0.08s ease;
+  }
+  
+  .dropdown-item:hover {
+    background: rgba(148, 163, 184, 0.15);
+    color: var(--link-hover);
+  }
+  
+  /* Optional: slight divider effect between items (if desired) */
+  /*
+  .dropdown-item + .dropdown-item {
+    border-top: 1px dashed var(--surface-border);
+  }
+  */
+  
+  /* =========
+     Logout Button
+     ========= */
+  nav button {
+    appearance: none;
+    border: 1px solid var(--nav-border);
+    background: linear-gradient(0deg, rgba(255,255,255,0.06), rgba(255,255,255,0.06));
+    color: var(--nav-text);
+    border-radius: var(--radius-sm);
+    padding: 8px 14px;
+    font-weight: 700;
+    letter-spacing: 0.25px;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease, box-shadow 0.12s ease;
+  }
+  
+ /* Fix: subtle, accessible hover without making it fade into the nav */
+nav button:hover {
+    background: rgba(255, 255, 255, 0.08);  /* gentle tint */
+    color: var(--nav-text);
+    border-color: var(--nav-border);
+    transform: translateY(-1px);            /* keep tiny lift, optional */
+  }
+  
+  
+  nav button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--ring);
+    border-color: var(--primary);
+  }
+  
+  nav button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  /* =========
+     Layout & Responsive
+     ========= */
+  @media (max-width: 640px) {
+    nav {
+      gap: 10px;
+      padding: 10px;
+    }
+    nav a,
+    nav button {
+      padding: 8px 10px;
+    }
+  
+    /* Keep dropdown readable on small screens */
+    .dropdown-menu {
+      min-width: 200px;
+    }
+  }
+  
+  /* =========
+     Reduced Motion
+     ========= */
+  @media (prefers-reduced-motion: reduce) {
+    .dropdown-menu {
+      animation: none;
+    }
+    nav a,
+    nav button,
+    .dropdown-item {
+      transition: none;
+    }
+  }
+  

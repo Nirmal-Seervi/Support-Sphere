@@ -16,6 +16,7 @@ export class ManagerviewfeedbackComponent implements OnInit {
   constructor(private service:FeedbackService,private route:ActivatedRoute){}
   ngOnInit(): void {
     this.service.getFeedbacks().subscribe(data=>{
+      console.log(data)
       this.filteredFeedBacks=data
       this.feedBacks=data
     })
@@ -29,7 +30,7 @@ export class ManagerviewfeedbackComponent implements OnInit {
 
 
   filterByCategory(){
-    if(this.selectedFilter=='All')
+    if(this.selectedFilter==='All')
     this.filteredFeedBacks=this.feedBacks
     else{
       this.filteredFeedBacks=this.feedBacks.filter(p=>p.category===this.selectedFilter)
