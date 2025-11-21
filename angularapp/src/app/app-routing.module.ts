@@ -1,10 +1,7 @@
-import { NgModule } from '@angular/core';
+import { Component, NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { TicketDetailsComponent } from './components/ticket-details/ticket-details.component';
 
-const routes: Routes = [
-  {path: 'tickets/:id', component: TicketDetailsComponent}
-];
+const routes: Routes = [];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

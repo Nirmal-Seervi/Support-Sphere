@@ -1,1 +1,18 @@
-<p>managerviewfeedback works!</p>
+Filter By: <select [(ngModel)]="selectedFilter">
+    <option *ngFor="let item of category" [value]="item">{{item}}</option>
+</select>
+<table>
+    <thead>
+        <th>UserName</th>
+        <th>FeedBack</th>
+        <th>Rating</th>
+        <th>Posted Date</th>
+        <th>Action</th>
+    </thead>
+    <tbody>
+        <tr *ngFor="let f of filteredFeedBacks">
+            <td>{{f.userId}}</td>
+        </tr>
+    </tbody>
+</table>
+

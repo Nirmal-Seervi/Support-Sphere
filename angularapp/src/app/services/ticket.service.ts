@@ -8,6 +8,7 @@ import { Observable } from 'rxjs';
 })
 export class TicketService {
   // apiUrl="https://8080-fadbaefcebfcaffaebfdceacdebbafcfdecbeccfa.premiumproject.examly.io/"
+  apiUrl="https://ide-fcaabbeabcdaffaebfdceacdebbafcfdecbeccfa.premiumproject.examly.io/proxy/8080/tickets"
 
   apiUrl="https://ide-fadbaefcebfcaffaebfdceacdebbafcfdecbeccfa.premiumproject.examly.io/proxy/8080/tickets"
   

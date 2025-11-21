@@ -10,6 +10,7 @@ import { AuthService } from 'src/app/services/auth.service';
   styleUrls: ['./signup.component.css']
 })
 export class SignupComponent  {
+
   user: User = {
     email: '',
     password: '',
@@ -18,22 +19,41 @@ export class SignupComponent  {
     userRole: ''
   };
 
-  roles = ['Client', 'Manager'];
+  roles = ['Client','Manager']; 
 
+  loading = false;
+  showSuccessToast = false;
+  showErrorToast = false;
+  errorMessage = 'Registration failed. Please try again.';
 
-  constructor(private authService :AuthService, private router:Router){}
+  constructor(private service: AuthService) {}
 
   register(form: NgForm) {
-    if(form.invalid){
-      return
-    }
-    else{
-      this.user = form.value
-    this.authService.register(this.user).subscribe(data=>{
-      console.log(data);
-    })
+    if (form.invalid) return;
+
+    this.loading = true;
+    this.showSuccessToast = false;
+    this.showErrorToast = false;
+
+    // Call API
+    this.service.register(this.user).subscribe({
+      next: (res) => {
+        this.loading = false;
+        this.showSuccessToast = true;
+        setTimeout(() => (this.showSuccessToast = false), 3000);
+        // Optional: reset or navigate
+        // form.resetForm();
+        // this.router.navigate(['/login']);
+      },
+      error: (err) => {
+        this.loading = false;
+        this.errorMessage = err?.error?.message || 'Registration failed. Please check your details.';
+        this.showErrorToast = true;
+        setTimeout(() => (this.showErrorToast = false), 4000);
+      }
+    });
   }
-  }
+
  
 
 

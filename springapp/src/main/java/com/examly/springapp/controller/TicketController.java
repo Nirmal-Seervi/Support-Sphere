@@ -22,7 +22,7 @@ public class TicketController {
     @Autowired
     TicketService ticketService;
     
-   // @PreAuthorize("hasRole('CLIENT')")
+    // @PreAuthorize("hasRole('CLIENT')")
     @PostMapping(path = "api/ticket",consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Ticket> addTicket(@RequestBody Ticket ticket){
         try {
@@ -35,7 +35,7 @@ public class TicketController {
         }
     }
     @GetMapping("api/ticket")
-   // @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
+    @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     public ResponseEntity<?> getAllTickets(){
         try {
             
@@ -45,7 +45,7 @@ public class TicketController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(400));
         }
     }
-   // @PreAuthorize("hasRole('CLIENT')")
+    @PreAuthorize("hasRole('CLIENT')")
     @GetMapping("api/ticket/{ticketId}")
     public ResponseEntity<?> getTicketById(@PathVariable long ticketId){
         try {
@@ -63,7 +63,7 @@ public class TicketController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
-    //@PreAuthorize("hasRole('CLIENT')")
+    @PreAuthorize("hasRole('CLIENT')")
     @DeleteMapping("api/ticket/{ticketId}")
     public ResponseEntity<?> deleteTicket(@PathVariable long ticketId){
         try {
@@ -72,7 +72,7 @@ public class TicketController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
-   // @PreAuthorize("hasRole('CLIENT')")
+    @PreAuthorize("hasRole('CLIENT')")
     @GetMapping("api/ticket/user/{userId}")
     public ResponseEntity<?> getTicketsUserId(@PathVariable long userId){
         try {
@@ -81,7 +81,7 @@ public class TicketController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
-    //@PreAuthorize("hasRole('CLIENT')")
+    @PreAuthorize("hasRole('CLIENT')")
     @GetMapping("api/ticket/agent/{agentId}")
     public ResponseEntity<?> getTicketsAgentId(@PathVariable long agentId){
         try {

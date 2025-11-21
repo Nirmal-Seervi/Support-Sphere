@@ -1,7 +1,7 @@
-import { Component, OnInit} from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { Ticket } from 'src/app/models/ticket.model';
 import { TicketService } from 'src/app/services/ticket.service';
-
 
 @Component({
   selector: 'app-client-view-tickets',
@@ -9,25 +9,69 @@ import { TicketService } from 'src/app/services/ticket.service';
   styleUrls: ['./client-view-tickets.component.css']
 })
 export class ClientViewTicketsComponent implements OnInit{
-  
-  constructor(private ticketService:TicketService)
-  {
+
+  tickets:Ticket[]=[];
+  filteredTickets:Ticket[]=[]
+  searchText:string='';
+  selectedPriority:string ='All Priorities';
+  priorities=['All Priorities','High','Medium','Low'];
+
+
+  constructor(private service:TicketService,private router:Router){
+
 
   }
-
-  tickets:Ticket[] = [];
-
   ngOnInit(): void {
-    this.loadTickets();
-    
-  }
+    this.loadTickets()
+     }
 
-  loadTickets()
-  {
-    this.ticketService.getAllTickets().subscribe(data=>{
-      this.tickets=data
-    })
-  }
+
+      loadTickets(){
+        this.service.getAllTickets().subscribe(data=>{
+          this.tickets=data
+          this.filteredTickets=data}); 
+      }
+
+
+
+      getfilteredTickets(){
+        this.filteredTickets=this.tickets.filter(p=>p.issueCategory.toLowerCase().includes(this.searchText.toLowerCase())||p.title.toLowerCase().includes(this.searchText.toLowerCase()))      
+      }
+
+      getTicketsByPriority(){
+        if(this.selectedPriority==='All Priorities'){
+          this.filteredTickets=[...this.tickets];
+        }
+        else{
+          this.filteredTickets=this.tickets.filter(t=>t.priority==this.selectedPriority)
+        }
+        
+      }
+
+
+      editTicket(ticketId: number){
+
+        this.router.navigate(['/ticket-management',ticketId]);
+        
+      }
+
+
+      deleteTicket(ticketId: number){
+        if(confirm('Are you sure you want to delete this ticket?')) {
+          this.service.deleteTicket(ticketId).subscribe(()=>{
+            alert('Ticket deleted successfully!');
+            
+          })
+        }
+        this.loadTickets()
+      }
+
+
+      
+ viewAgent(agentId: number) {
+  this.router.navigate(['/ticket-details', agentId]);
+}
+
 
  
 }

@@ -4,9 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -36,7 +34,8 @@ public class Ticket {
     @ManyToOne
     @JoinColumn(name="user_id",nullable = false)
     private User user;
-
+    
+    
     @ManyToOne
     @JoinColumn(name="agent_id",nullable = false)
     private SupportAgent supportAgent;
@@ -173,4 +172,5 @@ public class Ticket {
         this.supportAgent = supportAgent;
         this.feedbacks = feedbacks;
     }
+
 }

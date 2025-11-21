@@ -29,6 +29,7 @@ public class SupportAgentController {
     @PostMapping
     public ResponseEntity<?> addSupportAgent(@RequestBody SupportAgent supportAgent) {
         try {
+            System.out.println("check");
             return new ResponseEntity<>(supportAgentService.addSupportAgent(supportAgent), HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.CONFLICT);
