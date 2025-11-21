@@ -6,5 +6,4 @@ import { Component } from '@angular/core';
   styleUrls: ['./supported-agents.component.css']
 })
 export class SupportedAgentsComponent {
-
 }

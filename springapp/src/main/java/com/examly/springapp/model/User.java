@@ -3,9 +3,7 @@ package com.examly.springapp.model;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -27,8 +25,7 @@ public class User {
     private String userRole;   //Manager/Client
 
 
-    @OneToMany(mappedBy = "user")
-    // @JsonBackReference
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     @JsonIgnore
     private List<Feedback> feedbacks = new ArrayList<>();
 

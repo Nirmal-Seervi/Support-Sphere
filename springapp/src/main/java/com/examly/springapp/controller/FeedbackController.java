@@ -58,13 +58,14 @@ public class FeedbackController {
     @DeleteMapping("api/feedback/{feedbackId}")
     public ResponseEntity<?> deleteFeedbackById(@PathVariable long feedbackId){
         try {
-            return new ResponseEntity<>(feedbackService.deleteFeedback(feedbackId),HttpStatusCode.valueOf(200));
             
+            return new ResponseEntity<>(feedbackService.deleteFeedback(feedbackId),HttpStatusCode.valueOf(200));
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
-
+    
+    
     // @PreAuthorize("hasRole('CLIENT')")
     @GetMapping("api/feedback/user/{userId}")
     public ResponseEntity<?> getFeedbackByUserId(@PathVariable long userId){
@@ -74,6 +75,7 @@ public class FeedbackController {
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
-    }
+    
 
+}
 }
