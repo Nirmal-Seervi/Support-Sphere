@@ -8,15 +8,27 @@ import { SupportedAgentsComponent } from './components/supported-agents/supporte
 import { ManagernavComponent } from './components/managernav/managernav.component';
 import { CliennavComponent } from './components/cliennav/cliennav.component';
 import { ManagerViewAgentsComponent } from './components/manager-view-agents/manager-view-agents.component';
+import { ClientViewTicketsComponent } from './components/client-view-tickets/client-view-tickets.component';
+import { ManagerDashboardComponent } from './components/manager-dashboard/manager-dashboard.component';
+import { ManagerViewTicketsComponent } from './components/manager-view-tickets/manager-view-tickets.component';
+import { ManagerviewfeedbackComponent } from './components/managerviewfeedback/managerviewfeedback.component';
 
 const routes: Routes = [
   {path:'',component:HomePageComponent},
   {path:'login',component:LoginComponent},
   {path:'register',component:SignupComponent},
-  {path:'viewSupportAgent',component:ManagerViewAgentsComponent},
+
   {path:'managerNav',component:ManagernavComponent},
+  {path:'manager/viewSupportAgent',component:ManagerViewAgentsComponent},
+  {path:'manager/dashboard',component:ManagerDashboardComponent},
+  {path:'manager/addSupportAgent',component:SupportAgentManagementComponent},
+  {path:'manager/viewTicket', component:ManagerViewTicketsComponent},
+  {path:'manager/viewFeedbacks',component:ManagerviewfeedbackComponent},
+
   {path:'clientNav',component:CliennavComponent},
-  {path:'addSupportAgent',component:SupportAgentManagementComponent}
+  {path:'client/ticketsview',component:ClientViewTicketsComponent},
+  {path:''}
+  
 
 
 ];
