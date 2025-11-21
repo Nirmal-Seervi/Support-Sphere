@@ -54,7 +54,7 @@ public class TicketController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
-    @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
+    // @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     @PutMapping("api/ticket/{ticketId}")
     public ResponseEntity<?> updateTicket(@PathVariable long ticketId,@RequestBody Ticket ticket){
         try {

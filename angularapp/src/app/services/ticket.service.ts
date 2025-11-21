@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class TicketService {
-  apiUrl="https://ide-fcaabbeabcdaffaebfdceacdebbafcfdecbeccfa.premiumproject.examly.io/proxy/8080/tickets"
+  apiUrl="https://ide-cdaecdfcccaffaebfdceacdebbafcfdecbeccfa.premiumproject.examly.io/proxy/8080"
 
   constructor(private http:HttpClient) { }
   
@@ -28,6 +28,7 @@ export class TicketService {
     return this.http.delete<void>(this.apiUrl+"/"+ticketId)
   }
   getTicketsByAgentId(agentId:number):Observable<Ticket[]>{
+    console.log(agentId)
     return this.http.get<Ticket[]>(this.apiUrl+"/"+agentId)
   }
   getTicketsByUserId(userId:number):Observable<Ticket[]>{
