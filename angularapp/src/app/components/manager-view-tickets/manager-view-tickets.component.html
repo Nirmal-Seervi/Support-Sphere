@@ -1,4 +1,4 @@
-Search By:<input type="text" name="search" id="search" (input)="searchByTitleOrIssue()" placeholder="Ticket Title or Issue Category" [(ngModel)]="search">
+Search By:<input type="text" name="search" id="search" (input)="searchByTitleOrIssue()" placeholder="Ticket Title or Issue Category"  [(ngModel)]="search">
 <table>
     <thead>
         <th>Title</th>
@@ -17,13 +17,14 @@ Search By:<input type="text" name="search" id="search" (input)="searchByTitleOrI
             <td>{{a.priority}}</td>
             <td>{{a.status}}</td>
             <td></td>
-            <td><button routerLink="">Edit</button>
-            <button routerLink="">Delete</button>
-        <button routerLink=""></button>
-    <button routerLink="">Delete</button>
+            <td><button routerLink="/createAgent">Edit</button>
+            <button routerLink="/createAgent">Delete</button>
+        <button routerLink="/createAgent"></button>
+    <button routerLink="createAgent">Delete</button>
 </td>
-
-
+ 
+ 
         </tr>
         </tbody>
 </table>
+ 

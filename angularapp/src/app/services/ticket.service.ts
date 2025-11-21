@@ -29,6 +29,7 @@ export class TicketService {
     return this.http.delete<void>(this.apiUrl+"/"+ticketId)
   }
   getTicketsByAgentId(agentId:number):Observable<Ticket[]>{
+    console.log(agentId)
     return this.http.get<Ticket[]>(this.apiUrl+"/"+agentId)
   }
   getTicketsByUserId(userId:number):Observable<Ticket[]>{

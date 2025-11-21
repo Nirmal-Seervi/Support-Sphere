@@ -3,17 +3,19 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { SupportAgent } from 'src/app/models/support-agent.model';
 import { SupportAgentService } from 'src/app/services/support-agent.service';
-
+ 
 @Component({
   selector: 'app-support-agent-management',
   templateUrl: './support-agent-management.component.html',
   styleUrls: ['./support-agent-management.component.css']
 })
 export class SupportAgentManagementComponent implements OnInit {
-
+ 
   id: number;
   supportAgentForm: FormGroup;
-  
+ 
+ 
+ 
   constructor(
     private service: SupportAgentService,
     private active: ActivatedRoute,
@@ -27,59 +29,42 @@ export class SupportAgentManagementComponent implements OnInit {
       expertise: ['', Validators.required],
       experience: ['', Validators.required],
       status: ['', Validators.required],
-      addedDate: ['', Validators.required], 
+      addedDate: ['', Validators.required],
       shiftTiming: ['', Validators.required],
       remarks: ['', [Validators.required, Validators.maxLength(500)]]
     });
   }
-
+ 
   ngOnInit(): void {
     const idParam = this.active.snapshot.params['id'];
     if (idParam != null) {
       this.id = +idParam;
       this.service.getAgentById(this.id).subscribe((data: SupportAgent) => {
-        this.supportAgentForm.patchValue({
-          name: data.name,
-          email: data.email,
-          phone: data.phone,
-          expertise: data.expertise,
-          experience: data.experience,
-          status: data.status,
-          addedDate: data.addedDate,
-          shiftTiming: data.shiftTiming,
-          remarks: data.remarks, 
-        });
+        this.updateSupportAgents();
       });
     }
   }
-
-
+ 
+ 
   addSupportAgents() {
     if (this.supportAgentForm.invalid) {
       return;
     }
     this.service.addAgent(this.supportAgentForm.value).subscribe(data => {
       console.log(data);
-      this.route.navigateByUrl('/viewSupportAgent');
+      this.route.navigateByUrl('viewSupportAgent');
     });
   }
-
+ 
   updateSupportAgents() {
     if (!this.id || this.supportAgentForm.invalid) {
       this.supportAgentForm.markAllAsTouched();
       return;
     }
     this.service.updateAgent(this.id, this.supportAgentForm.value).subscribe(() => {
-      this.route.navigateByUrl('');
+      this.route.navigateByUrl('viewSupportAgent');
     });
   }
-
-  deleteSupportAgents() {
-    if (!this.id) return;
-    if (confirm('Are you sure you want to delete this agent?')) {
-      this.service.deleteAgent(this.id).subscribe(() => {
-        this.route.navigateByUrl('');
-      });
-    }
-  }
+ 
+ 
 }

@@ -11,7 +11,6 @@ import { HomePageComponent } from './components/home-page/home-page.component';
 import { LoginComponent } from './components/login/login.component';
 import { ManagerDashboardComponent } from './components/manager-dashboard/manager-dashboard.component';
 import { ManagerViewAgentsComponent } from './components/manager-view-agents/manager-view-agents.component';
-import { ManagerViewTicketsComponent } from './components/manager-view-tickets/manager-view-tickets.component';
 import { ManagernavComponent } from './components/managernav/managernav.component';
 import { ManagerviewfeedbackComponent } from './components/managerviewfeedback/managerviewfeedback.component';
 import { SignupComponent } from './components/signup/signup.component';
@@ -37,7 +36,7 @@ import { JwtInterceptor } from './interceptors/jwt.interceptor';
     LoginComponent,
     ManagerDashboardComponent,
     ManagerViewAgentsComponent,
-    ManagerViewTicketsComponent,
+    ManagerViewAgentsComponent,
     ManagernavComponent,
     ManagerviewfeedbackComponent,
     SignupComponent,
