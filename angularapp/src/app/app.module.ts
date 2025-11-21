@@ -42,6 +42,7 @@ import { JwtInterceptor } from './interceptors/jwt.interceptor';
     ManagerviewfeedbackComponent,
     SignupComponent,
     SupportAgentManagementComponent,
+    SupportAgentManagementComponent,
     SupportedAgentsComponent,
     TicketDetailsComponent,
     TicketManagementComponent

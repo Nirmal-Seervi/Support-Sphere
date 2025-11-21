@@ -20,7 +20,7 @@ public class FeedbackController {
     @Autowired
     FeedbackService feedbackService;
 
-    @PreAuthorize("hasRole('CLIENT')")
+   @PreAuthorize("hasRole('CLIENT')")
     @PostMapping("api/feedback")
     public ResponseEntity<?> addFeedback(@RequestBody Feedback feedback){
         try {
