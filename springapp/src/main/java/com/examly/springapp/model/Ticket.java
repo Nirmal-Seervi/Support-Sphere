@@ -18,8 +18,6 @@ import jakarta.persistence.OneToMany;
 
 @Entity
 public class Ticket {
-
-
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     private long ticketId;
@@ -175,15 +173,4 @@ public class Ticket {
         this.supportAgent = supportAgent;
         this.feedbacks = feedbacks;
     }
-    
-
-    
-
-
-    
-
-
-    
-
-
 }

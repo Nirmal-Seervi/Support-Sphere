@@ -10,7 +10,7 @@ import { Feedback } from '../models/feedback.model';
 export class SupportAgentService {
 
 
-  apiUrl=""
+  apiUrl="https://8080-fcaabbeabcdaffaebfdceacdebbafcfdecbeccfa.premiumproject.examly.io/"
 
   constructor(private httpClient:HttpClient) { }
 

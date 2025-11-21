@@ -8,8 +8,13 @@ import { Router } from '@angular/router';
 })
 export class CliennavComponent {
 
-  clientName: string = '';
-  role: string = '';
+
+  ticketsDropdown = false;
+  feedbackDropdown = false;
+
+
+  clientName: string = " ";
+  role: string = " ";
 
   constructor(private router: Router) {}
 
@@ -24,6 +29,32 @@ export class CliennavComponent {
     localStorage.clear();
     this.router.navigate(['/login']);
   }
+
+  navigateToHome(){
+    this.router.navigateByUrl('client/home')
+  }
+
+
+  navigateToTickets() {
+    this.router.navigateByUrl('client/ticketsview')
+    }
+
+
+
+    navigateToAgents() {
+      this.router.navigateByUrl('client/agentsview');
+      }
+
+
+
+      navigateToFeedback() {
+
+        this.router.navigateByUrl('client/feedbacks');
+        
+        }
+      
+
+
 
   
 
