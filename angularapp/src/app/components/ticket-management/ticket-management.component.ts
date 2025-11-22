@@ -2,6 +2,7 @@ import { Component, OnInit} from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Ticket } from 'src/app/models/ticket.model';
+import { AuthService } from 'src/app/services/auth.service';
 import { TicketService } from 'src/app/services/ticket.service';
 
 @Component({
@@ -11,7 +12,7 @@ import { TicketService } from 'src/app/services/ticket.service';
 })
 export class TicketManagementComponent implements OnInit{
 
-  constructor(private ticketService:TicketService,private route : ActivatedRoute,private router:Router){
+  constructor(private ticketService:TicketService,private route : ActivatedRoute,private router:Router, private authService :AuthService){
 
   }
 
@@ -62,7 +63,7 @@ export class TicketManagementComponent implements OnInit{
     else
     {
       this.success = true;
-      this.ticketService.addTicket(this.ticket).subscribe(data=>{
+      this.ticketService.addTicket(this.ticket,this.authService.getAuthenticatedUserId()).subscribe(data=>{
         console.log(data);
         this.ticket=data;
         this.success = false;
@@ -78,7 +79,7 @@ export class TicketManagementComponent implements OnInit{
 
   viewTickets()
   {
-    this.router.navigate(['/view-client-tickets'])
+    this.router.navigate(['/view-client-tickets',this.id])
   }
 
 

@@ -38,10 +38,10 @@ login(form: NgForm) {
       this.showSuccessToast = true;
       console.log(response.token)
       setTimeout(() => (this.showSuccessToast = false), 2000);
-      if(this.authService.isManager){
+      if(this.authService.isManager()){
         this.router.navigateByUrl('/managerNav')
       }
-      if(this.authService.isClient){
+      if(this.authService.isClient()){
         this.router.navigateByUrl('/clientNav')
       }
       
