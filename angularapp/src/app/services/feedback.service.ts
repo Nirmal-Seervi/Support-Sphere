@@ -23,7 +23,8 @@ export class FeedbackService {
   }
 
   getAllFeedbacksByUserId(userId: number): Observable<FeedbackResponse[]> {
-    return this.httpClient.get<FeedbackResponse[]>(`${this.apiUrl}/my?userId=${userId}`);
+    console.log("jiii")
+    return this.httpClient.get<FeedbackResponse[]>(`${this.apiUrl}/api/feedback?userId=${userId}`);
   }
 
   

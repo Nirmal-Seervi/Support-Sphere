@@ -22,16 +22,19 @@ export class ClientviewfeedbackComponent implements OnInit {
 
   ngOnInit(): void {
     const userId = this.route.snapshot.params['id'];
+    console.log(userId)
     if (userId) {
       this.feedbackService.getAllFeedbacksByUserId(+userId).subscribe(data => {
+        console.log(userId)
         this.feedbackList = data;
         this.isLoading = false;
       });
     } else {
-      this.feedbackService.getAllFeedbacks().subscribe(data => {
-        this.feedbackList = data;
-        this.isLoading = false;
-      });
+      // this.feedbackService.getAllFeedbacks().subscribe(data => {
+      //   this.feedbackList = data;
+      //   this.isLoading = false;
+      // });
+      this.isLoading = false;
     }
   }
 
