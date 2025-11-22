@@ -4,13 +4,20 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 import org.springframework.stereotype.Service;
+
+import io.github.cdimascio.dotenv.Dotenv;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm; 
 
 @Service
 public class JwtUtils {
-    private static final String SECRET_KEY = "1234567uikasfdmnqwertyuioasdfghjkzx4d5678u9esxdrcvtb"; 
+    private String secretKey;
+
+    public JwtUtils(){
+        Dotenv dotenv = Dotenv.load();
+        this.secretKey = dotenv.get("SECRET_KEY");
+    }
     
     public String generateToken(String email, String userRole, long userId) {
         Map<String, Object> claims = new HashMap<>();
@@ -22,12 +29,12 @@ public class JwtUtils {
                 .setSubject(email)
                 .setIssuedAt(new Date(System.currentTimeMillis()))
                 .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60)) 
-                .signWith(SignatureAlgorithm.HS256,SECRET_KEY)
+                .signWith(SignatureAlgorithm.HS256,secretKey)
                 .compact();
     }
     public Claims extractAllClaims(String token) {
         return Jwts.parser()
-                .setSigningKey(SECRET_KEY)
+                .setSigningKey(secretKey)
                 .parseClaimsJws(token)
                 .getBody();
     }

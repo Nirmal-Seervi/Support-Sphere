@@ -12,4 +12,4 @@ springapp/pom.xml
 springapp/mvnw
 springapp/mvnw.cmd
 springapp/target
- 
+springapp/.env

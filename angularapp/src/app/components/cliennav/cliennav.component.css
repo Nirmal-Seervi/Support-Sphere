@@ -1,0 +1,100 @@
+
+.client-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #e45f36 0%, #b67b48 100%);
+  padding: 0 24px;
+  height: 56px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  position: relative;
+}
+
+.navbar-logo {
+  font-weight: bold;
+  font-size: 1.4rem;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.navbar-center {
+  display: flex;
+  align-items: center;
+}
+
+.client-name {
+  background: rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 5px 16px;
+  margin-right: 18px;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.nav-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  margin: 0 10px;
+  cursor: pointer;
+  position: relative;
+  padding: 6px 10px;
+  border-radius: 3px;
+  transition: background 0.2s;
+}
+
+.nav-link:hover {
+  background: rgba(255,255,255,0.17);
+}
+
+.nav-dropdown {
+  position: relative;
+  margin: 0 10px;
+}
+
+.dropdown-menu {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  background: #fff;
+  color: #333;
+  top: 38px;
+  left: 0;
+  min-width: 140px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.09), 0 1.5px 3px rgba(0,0,0,0.06);
+  border-radius: 4px;
+  z-index: 20;
+  padding: 6px 0;
+}
+
+.dropdown-item {
+  padding: 8px 20px;
+  color: #333;
+  text-decoration: none;
+  font-size: 0.97rem;
+  cursor: pointer;
+  transition: background 0.16s;
+  white-space: nowrap;
+}
+
+.dropdown-item:hover {
+  background: #f1f1f1;
+}
+
+.logout-btn {
+  background: #e04536;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  padding: 7px 22px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.17s;
+  margin-left: 16px;
+}
+
+.logout-btn:hover {
+  background: #c12c22;
+}

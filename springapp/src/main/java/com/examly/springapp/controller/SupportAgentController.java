@@ -29,13 +29,14 @@ public class SupportAgentController {
     @PostMapping
     public ResponseEntity<?> addSupportAgent(@RequestBody SupportAgent supportAgent) {
         try {
+            System.out.println("check");
             return new ResponseEntity<>(supportAgentService.addSupportAgent(supportAgent), HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.CONFLICT);
         }
     }
 
-    @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
+   @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     @GetMapping("/{agentId}")
     public ResponseEntity<SupportAgent> getSupportAgentById(@PathVariable long agentId) {
         try {

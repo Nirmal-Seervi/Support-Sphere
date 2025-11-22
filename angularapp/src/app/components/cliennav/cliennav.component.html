@@ -1,1 +1,31 @@
-<p>cliennav works!</p>
+<nav class="client-navbar">
+  <div class="navbar-logo">
+    SupportSphere
+  </div>
+  <div class="navbar-center">
+    <span class="client-name">{{clientName}} / {{role}}</span>
+    <a class="nav-link" (click)="navigateToHome()">Home</a>
+    <div class="nav-dropdown" (mouseenter)="ticketsDropdown=true" (mouseleave)="ticketsDropdown=false">
+      <a class="nav-link" (click)="navigateToTickets()">Tickets</a>
+      <div class="dropdown-menu" *ngIf="ticketsDropdown">
+        <a class="dropdown-item" routerLink="/client/addTicket">Add Ticket</a>
+        <a class="dropdown-item">View Tickets</a>
+      </div>
+    </div>
+    <a class="nav-link" (click)="navigateToAgents()">View Agents</a>
+    
+    <div class="nav-dropdown" (mouseenter)="feedbackDropdown=true" (mouseleave)="feedbackDropdown=false">
+      <a class="nav-link" (click)="navigateToFeedback()">Feedbacks</a>
+      <div class="dropdown-menu" *ngIf="feedbackDropdown">
+        <a class="dropdown-item"  >My Feedbacks</a>
+      </div>
+    </div>
+  </div>
+  <button class="logout-btn"(click)=" logout()">Logout</button>
+</nav>
+
+
+
+
+
+

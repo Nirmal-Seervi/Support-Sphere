@@ -19,17 +19,13 @@ import jakarta.persistence.OneToMany;
 
 
 
-
-
-
-
 @Entity
 public class SupportAgent {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 
-    private long agentId;
+    private Long agentId;
     private String name;
     private String email;
     private String phone;
@@ -59,10 +55,10 @@ public class SupportAgent {
     private List<Feedback> feedbacks = new ArrayList<>();
 
     
-    public long getAgentId() {
+    public Long getAgentId() {
         return agentId;
     }
-    public void setAgentId(long agentId) {
+    public void setAgentId(Long agentId) {
         this.agentId = agentId;
     }
     public String getName() {

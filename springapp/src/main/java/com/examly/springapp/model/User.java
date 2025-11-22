@@ -3,9 +3,7 @@ package com.examly.springapp.model;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -19,7 +17,7 @@ public class User {
 
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
-    private long userId;
+    private Long userId;
     private String email;
     private String password;
     private String username;
@@ -27,8 +25,7 @@ public class User {
     private String userRole;   //Manager/Client
 
 
-    @OneToMany(mappedBy = "user")
-    // @JsonBackReference
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     @JsonIgnore
     private List<Feedback> feedbacks = new ArrayList<>();
 
@@ -46,10 +43,10 @@ public class User {
     public void setFeedbacks(List<Feedback> feedbacks) {
         this.feedbacks = feedbacks;
     }
-    public long getUserId() {
+    public Long getUserId() {
         return userId;
     }
-    public void setUserId(long userId) {
+    public void setUserId(Long userId) {
         this.userId = userId;
     }
     public String getEmail() {
@@ -85,7 +82,7 @@ public class User {
     public User() {
     }
     
-    public User(long userId, String email, String password, String username, String mobileNumber, String userRole,
+    public User(Long userId, String email, String password, String username, String mobileNumber, String userRole,
             List<Feedback> feedbacks, List<Ticket> tickets) {
         this.userId = userId;
         this.email = email;
