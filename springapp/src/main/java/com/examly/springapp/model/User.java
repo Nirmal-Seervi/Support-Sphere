@@ -17,7 +17,7 @@ public class User {
 
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
-    private long userId;
+    private Long userId;
     private String email;
     private String password;
     private String username;
@@ -43,10 +43,10 @@ public class User {
     public void setFeedbacks(List<Feedback> feedbacks) {
         this.feedbacks = feedbacks;
     }
-    public long getUserId() {
+    public Long getUserId() {
         return userId;
     }
-    public void setUserId(long userId) {
+    public void setUserId(Long userId) {
         this.userId = userId;
     }
     public String getEmail() {
@@ -82,7 +82,7 @@ public class User {
     public User() {
     }
     
-    public User(long userId, String email, String password, String username, String mobileNumber, String userRole,
+    public User(Long userId, String email, String password, String username, String mobileNumber, String userRole,
             List<Feedback> feedbacks, List<Ticket> tickets) {
         this.userId = userId;
         this.email = email;

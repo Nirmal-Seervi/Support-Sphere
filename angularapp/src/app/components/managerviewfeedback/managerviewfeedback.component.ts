@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { FeedbackResponse } from 'src/app/models/feedback-response';
 import { Feedback } from 'src/app/models/feedback.model';
 import { FeedbackService } from 'src/app/services/feedback.service';
 
@@ -9,8 +10,8 @@ import { FeedbackService } from 'src/app/services/feedback.service';
   styleUrls: ['./managerviewfeedback.component.css']
 })
 export class ManagerviewfeedbackComponent implements OnInit {
-  feedBacks:Feedback[]=[]
-  filteredFeedBacks:Feedback[]=[]
+  feedBacks:FeedbackResponse[]=[]
+  filteredFeedBacks:FeedbackResponse[]=[]
   selectedFilter:string='All'
   category=['All','Product','Service','Support']
   constructor(private service:FeedbackService,private route:ActivatedRoute){}

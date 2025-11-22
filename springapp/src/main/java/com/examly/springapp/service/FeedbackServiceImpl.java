@@ -1,11 +1,14 @@
 package com.examly.springapp.service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.examly.springapp.model.CreateFeedbackRequestDTO;
 import com.examly.springapp.model.Feedback;
+import com.examly.springapp.model.FeedbackResponseDto;
 import com.examly.springapp.model.SupportAgent;
 import com.examly.springapp.model.Ticket;
 import com.examly.springapp.model.User;
@@ -30,36 +33,39 @@ public class FeedbackServiceImpl implements FeedbackService{
     SupportAgentRepo supportAgentRepo;
 
     @Override
-    public Feedback createFeedback(Feedback feedback) {
+    public FeedbackResponseDto createFeedback(CreateFeedbackRequestDTO request, Long userId) {
+        User user = userRepo.findById(userId).orElse(null);
 
-        User user = userRepo.findById(feedback.getUser().getUserId()).orElse(null);
-        Ticket ticket = ticketRepo.findById(feedback.getTicket().getTicketId()).orElse(null);
-        SupportAgent agent = supportAgentRepo.findById(feedback.getSupportAgent().getAgentId()).orElse(null);
+        Ticket ticket = ticketRepo.findById(request.getTicketId()).orElse(null);
 
-        if(user!=null && ticket!=null && agent!=null){
-            user.getFeedbacks().add(feedback);
-            ticket.getFeedbacks().add(feedback);
-            agent.getFeedbacks().add(feedback);
-            userRepo.save(user);
-            ticketRepo.save(ticket);
-            supportAgentRepo.save(agent);
-            feedback.setUser(user);
-            feedback.setTicket(ticket);
+        Feedback feedback = new Feedback();
+        feedback.setFeedbackText(request.getFeedbackText());
+        feedback.setCategory(request.getCategory());
+        feedback.setRating(request.getRating());
+        feedback.setDate(LocalDate.now());
+        feedback.setUser(user);
+        feedback.setTicket(ticket);
+
+        if (request.getAgentId() != null) {
+            SupportAgent agent = supportAgentRepo.findById(request.getAgentId()).orElse(null);
             feedback.setSupportAgent(agent);
         }
-        return feedbackRepo.save(feedback);
 
-        
+        feedback = feedbackRepo.save(feedback);
+        return new FeedbackResponseDto(feedback);
+    }
+
+        @Override
+    public List<FeedbackResponseDto> getMyFeedbacks(Long userId) {
+        return feedbackRepo.findByUser_UserId(userId)
+                .stream()
+                .map(FeedbackResponseDto::new)
+                .toList();
     }
 
     @Override
     public Feedback getFeedbackById(Long feedbackId) {
-       return feedbackRepo.findById(feedbackId).orElse(null);
-    }
-
-    @Override
-    public List<Feedback> getAllFeedbacks() {
-        return feedbackRepo.findAll();
+        return feedbackRepo.findById(feedbackId).orElse(null);
     }
 
     @Override
@@ -80,5 +86,7 @@ public class FeedbackServiceImpl implements FeedbackService{
         }
         return  null;
     }
-
 }
+
+
+

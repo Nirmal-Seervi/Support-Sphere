@@ -14,7 +14,9 @@
     </div>
 
       <a class="nav-link" (click)="navigateToFeedback()">Feedbacks</a>
-
+      <div class="dropdown-menu" *ngIf="feedbackDropdown">
+        <a class="dropdown-item"  >My Feedbacks</a>
+      </div>
     </div>
   <button class="logout-btn" (click)="logout()" >Logout</button>
   

@@ -80,6 +80,9 @@ export class ClientViewTicketsComponent implements OnInit{
  viewAgent(agentId: number) {
   this.router.navigate(['/supportedagents', agentId]);
 }
+viewTicketDetails(ticketId:number){
+  this.router.navigate(['/view-client-tickets',ticketId]);
+}
 
 
  

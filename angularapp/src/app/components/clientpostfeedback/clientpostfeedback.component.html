@@ -1,61 +1,80 @@
 <div class="feedback-container">
-    <h2>Add Feedback</h2>
-    <hr />
-  
-    <form #feedbackForm="ngForm" (ngSubmit)="onSubmit(feedbackForm)" class="feedback-form">
-      <!-- Feedback Text -->
-      <div class="form-group">
-        <label for="feedback">Feedback *</label>
-        <textarea
-          id="feedback"
-          name="feedback"
-          [(ngModel)]="feedbackText"
-          placeholder="Write your feedback here..."
-          required
-          #feedbackField="ngModel"
-        ></textarea>
-        <div class="error" *ngIf="feedbackField.invalid && feedbackForm.submitted">
-          Feedback is required
-        </div>
-      </div>
-  
-      <!-- Category Dropdown -->
-      <div class="form-group">
-        <label for="category">Category *</label>
-        <select
-          id="category"
-          name="category"
-          [(ngModel)]="category"
-          required
-          #categoryField="ngModel"
-        >
-          <option value="" disabled selected>Choose Category</option>
-          <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
-        </select>
-        <div class="error" *ngIf="categoryField.invalid && feedbackForm.submitted">
-          Category is required
-        </div>
-      </div>
-  
-      <!-- Rating Dropdown -->
-      <div class="form-group">
-        <label for="rating">Rating *</label>
-        <select
-          id="rating"
-          name="rating"
-          [(ngModel)]="rating"
-          required
-          #ratingField="ngModel"
-        >
-          <option value="" disabled selected>Choose Rating</option>
-          <option *ngFor="let r of ratings" [value]="r">{{ r }}</option>
-        </select>
-        <div class="error" *ngIf="ratingField.invalid && feedbackForm.submitted">
-          Rating is required
-        </div>
-      </div>
-  
-      <!-- Submit Button -->
-      <button type="submit">Submit</button>
-    </form>
+  <h2>Submit Feedback for Ticket #{{ ticketId }}</h2>
+  <hr />
+
+  <!-- Success Message -->
+  <div class="success" *ngIf="success">
+    Thank you! Your feedback has been submitted.
   </div>
+
+  <!-- Error Message -->
+  <div class="error" *ngIf="error">{{ error }}</div>
+
+  <!-- Form -->
+  <form #feedbackForm="ngForm" (ngSubmit)="onSubmit(feedbackForm)" *ngIf="!success">
+
+    <!-- Feedback Text -->
+    <div class="form-group">
+      <label for="feedbackText">Your Feedback *</label>
+      <textarea
+        id="feedbackText"
+        name="feedbackText"
+        [(ngModel)]="feedbackText"
+        required
+        minlength="10"
+        rows="5"
+        #feedbackTextField="ngModel"
+        placeholder="Share your experience..."
+      ></textarea>
+      <div class="error-text" *ngIf="feedbackTextField.touched && feedbackTextField.invalid">
+        Feedback is required and must be at least 10 characters.
+      </div>
+    </div>
+
+    <!-- Category -->
+    <div class="form-group">
+      <label for="category">Category *</label>
+      <select
+        id="category"
+        name="category"
+        [(ngModel)]="category"
+        required
+        #categoryField="ngModel"
+      >
+        <option value="" disabled selected>Select category</option>
+        <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+      </select>
+      <div class="error-text" *ngIf="categoryField.touched && categoryField.invalid">
+        Please select a category
+      </div>
+    </div>
+
+    <!-- Rating -->
+    <div class="form-group">
+      <label for="rating">Rating *</label>
+      <select
+        id="rating"
+        name="rating"
+        [(ngModel)]="rating"
+        required
+        #ratingField="ngModel"
+      >
+        <option value="" disabled selected>Select rating</option>
+        <option *ngFor="let r of ratings" [value]="r">{{ r }} Star{{ r > 1 ? 's' : '' }}</option>
+      </select>
+      <div class="error-text" *ngIf="ratingField.touched && ratingField.invalid">
+        Please select a rating
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" [disabled]="feedbackForm.invalid || submitted">
+      <span *ngIf="submitted">Submitting...</span>
+      <span *ngIf="!submitted">Submit Feedback</span>
+    </button>
+
+    <button type="button" (click)="router.navigate([''])" style="margin-left: 10px;">
+      Cancel
+    </button>
+  </form>
+</div>

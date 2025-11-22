@@ -13,7 +13,9 @@ import { ManagerDashboardComponent } from './components/manager-dashboard/manage
 import { ManagerViewTicketsComponent } from './components/manager-view-tickets/manager-view-tickets.component';
 import { ManagerviewfeedbackComponent } from './components/managerviewfeedback/managerviewfeedback.component';
 import { TicketManagementComponent } from './components/ticket-management/ticket-management.component';
+import { ClientpostfeedbackComponent } from './components/clientpostfeedback/clientpostfeedback.component';
 import { ClientviewfeedbackComponent } from './components/clientviewfeedback/clientviewfeedback.component';
+import { TicketDetailsComponent } from './components/ticket-details/ticket-details.component';
 
 const routes: Routes = [
   {path:'',component:HomePageComponent},
@@ -33,8 +35,12 @@ const routes: Routes = [
   {path:'client/feedbacks',component:ClientviewfeedbackComponent},
 
   {path:'support-agent',component:SupportAgentManagementComponent},
-  {path: 'support-agent/:id', component: SupportAgentManagementComponent}
+  {path: 'support-agent/:id', component: SupportAgentManagementComponent},
   
+  {path: 'tickets/:id/feedback',component: ClientpostfeedbackComponent},
+  {path:'client/addTicket',component:TicketManagementComponent},
+  // {path:'client/feedbacks',component:ClientviewfeedbackComponent},
+  {path:'view-client-tickets/:id',component:TicketDetailsComponent}
   
   
 
