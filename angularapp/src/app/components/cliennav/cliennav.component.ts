@@ -31,7 +31,7 @@ export class CliennavComponent {
   }
 
   navigateToHome(){
-    this.router.navigateByUrl('client/home')
+    this.router.navigateByUrl('')
   }
 
 

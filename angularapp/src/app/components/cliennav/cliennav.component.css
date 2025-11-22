@@ -1,92 +1,97 @@
-/* Navbar */
+/* Navbar Container */
 .client-navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #5072A7; /* Primary Blue */
-  padding: 12px 24px;
-  font-family: 'Segoe UI', Arial, sans-serif;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  background-color: #7CB9E8; /* Aero */
+  padding: 10px 20px;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 /* Logo */
 .navbar-logo {
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   font-weight: bold;
-  color: #FFFFFF; /* White for contrast */
+  color: #fff;
 }
 
-/* Center links */
+/* Center Section */
 .navbar-center {
   display: flex;
   align-items: center;
   gap: 20px;
 }
 
+/* Client Name */
 .client-name {
-  font-weight: 500;
-  color: #FFFFFF;
+  font-weight: bold;
+  color: #fff;
   margin-right: 15px;
 }
 
-/* Links */
+/* Navigation Links */
 .nav-link {
+  color: #fff;
   text-decoration: none;
-  color: #FFFFFF;
   font-weight: 500;
-  padding: 6px 10px;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: background 0.3s ease;
 }
 
 .nav-link:hover {
-  background-color: #A7C7E7; /* Pastel Blue Hover */
-  border-radius: 4px;
-  color: #1F3B4D; /* Dark Blue Text on hover */
+  background-color: #89CFF0; /* Baby Blue hover */
+  color: #fff;
 }
 
-/* Dropdown */
+/* Dropdown Container */
 .nav-dropdown {
   position: relative;
 }
 
+/* Dropdown Menu */
 .dropdown-menu {
   position: absolute;
   top: 100%;
   left: 0;
-  background-color: #E3F2FD; /* Very Light Blue */
-  border: 1px solid #A7C7E7;
+  background-color: #FFFFFF; /* White */
+  border: 1px solid #7CB9E8;
   border-radius: 4px;
-  padding: 8px 0;
-  display: flex;
-  flex-direction: column;
-  min-width: 150px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  min-width: 150px;
+  z-index: 1000;
 }
 
 .dropdown-item {
-  padding: 8px 12px;
-  color: #1F3B4D;
+  display: block;
+  padding: 10px;
+  color: #7CB9E8; /* Aero text */
   text-decoration: none;
-  transition: background-color 0.3s ease;
+  font-weight: 500;
+  transition: background 0.3s ease;
 }
 
 .dropdown-item:hover {
-  background-color: #BBDEFB;
+  background-color: #89CFF0; /* Baby Blue hover */
+  color: #fff;
 }
 
 /* Logout Button */
 .logout-btn {
-  background-color: #A7C7E7; /* Pastel Blue */
-  color: #1F3B4D;
-  border: none;
+  background-color: #FFFFFF; /* White */
+  color: #7CB9E8; /* Aero text */
+  border: 2px solid #7CB9E8;
   padding: 8px 16px;
   border-radius: 4px;
-  font-weight: 500;
+  font-weight: bold;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .logout-btn:hover {
-  background-color: #3B5C85; /* Darker Blue */
-  color: #FFFFFF;
+  background-color: #89CFF0; /* Baby Blue hover */
+  color: #fff;
+  border-color: #89CFF0;
 }

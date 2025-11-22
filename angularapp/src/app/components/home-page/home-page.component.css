@@ -1,0 +1,160 @@
+/* Put this in styles.css or home.component.css */
+.hero-section {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0b2d5c 0%, #1e5799 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* THE QUEUE */
+.queue {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 60px;
+  align-items: flex-end;
+}
+
+/* Each person */
+.person {
+  width: 70px;
+  height: 165px;
+  background: #4a90e2;
+  border-radius: 35px 35px 10px 10px;
+  position: relative;
+  flex-shrink: 0;
+  animation: breathe 5s ease-in-out infinite;
+}
+
+/* Head */
+.person::before {
+  content: '';
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 54px;
+  height: 54px;
+  background: #ffe0b3;
+  border: 8px solid #4a90e2;
+  border-radius: 50%;
+}
+
+/* Arms */
+.person::after {
+  content: '';
+  position: absolute;
+  top: 68px;
+  left: -22px;
+  width: 114px;
+  height: 34px;
+  background: #4a90e2;
+  border-radius: 17px;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+/* MAIN 11-SECOND CYCLE - PERFECT FCFS */
+.queue > .person {
+  animation: 
+    breathe 5s ease-in-out infinite,
+    shiftForward 11s infinite;
+}
+
+/* Everyone shifts LEFT when front person leaves */
+@keyframes shiftForward {
+  0%    { transform: translateX(0); }
+  55%   { transform: translateX(0); }
+  73%   { transform: translateX(-130px); }   /* moves one spot forward */
+  100%  { transform: translateX(-130px); }
+}
+
+/* LEFTMOST PERSON (front of queue) - gets served and walks out to RIGHT */
+.queue > .person:nth-child(1) {
+  animation: 
+    breathe 5s ease-in-out infinite,
+    servedAndExit 11s infinite;
+}
+
+@keyframes servedAndExit {
+  0%    { transform: translateX(0); opacity: 1; }
+  50%   { transform: translateX(0); opacity: 1; }
+  60%   { transform: translateX(0) scale(1.15); opacity: 1; }    /* happy moment */
+  70%   { transform: translateX(380px); opacity: 0; }           /* walks right & fades */
+  100%  { transform: translateX(380px); opacity: 0; }
+}
+
+/* GREEN CHECKMARK - appears exactly when front person is served */
+.checkmark {
+  position: absolute;
+  bottom: 240px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 85px;
+  color: #28a745;
+  font-weight: bold;
+  opacity: 0;
+  animation: success 11s infinite;
+}
+
+@keyframes success {
+  0%, 58%, 100% { opacity: 0; transform: translateX(-50%) scale(0.4); }
+  62%, 68%      { opacity: 1; transform: translateX(-50%) scale(1.4); }
+}
+
+/* CONTENT */
+.content {
+  text-align: center;
+  z-index: 10;
+}
+.content h1 {
+  font-size: 5.5rem;
+  font-weight: 900;
+  margin: 0;
+  color: #4a90e2;
+}
+.content p {
+  font-size: 1.9rem;
+  margin: 20px 0 50px;
+  opacity: 0.95;
+}
+.actions {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn {
+  padding: 18px 55px;
+  border-radius: 50px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s;
+  min-width: 180px;
+}
+.btn {
+  background: transparent;
+  color: white;
+  border: 3px solid white;
+}
+.btn:hover { background: white; color: #0b2d5c; }
+.btn.primary { background: #4a90e2; border-color: #4a90e2; }
+.btn.primary:hover { background: #357abd; }
+
+/* Mobile */
+@media (max-width: 768px) {
+  .queue { gap: 35px; transform: translateX(-50%) scale(0.8); }
+  .content h1 { font-size: 3.5rem; }
+  .content p { font-size: 1.4rem; }
+}
