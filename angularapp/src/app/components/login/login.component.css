@@ -1,274 +1,239 @@
 /* login.component.css — IDENTICAL TO REGISTER (Soft Pastel Baby Blue + Aero) */
 
-:host {
-  min-height: 100vh;
+/* ===== Your existing toast CSS (unchanged) ===== */
+
+/* Toast positioning */
+.toast-container {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 9999;
+}
+
+/* Toast box */
+.toast {
   display: flex;
   align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 40%, #cffafe 100%);
-  font-family: 'Inter', 'Segoe UI', sans-serif;
+  justify-content: space-between;
+  min-width: 280px;
+  max-width: 360px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  color: #fff;
+  overflow: hidden;
+  animation: slideIn 250ms ease-out;
+}
+
+/* Success & Error variants */
+.toast-success {
+  background: #198754; /* Bootstrap success green */
+}
+
+.toast-error {
+  background: #dc3545; /* Bootstrap danger red */
+}
+
+/* Toast content */
+.toast-body {
+  padding: 12px 16px;
+  font-size: 0.95rem;
+}
+
+.toast-close {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 1.25rem;
+  padding: 0 12px;
+  cursor: pointer;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.toast-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Optional minor form spacing */
+.container {
+  max-width: 480px;
+}
+
+/* ===== Added styling (append-only) ===== */
+
+/* Design tokens for auth page */
+.auth-page {
+  --auth-bg: #0f172a;           /* slate-900 */
+  --auth-surface: #111827;      /* gray-900 */
+  --auth-surface-2: #1f2937;    /* gray-800 */
+  --auth-border: #2f3b4c;       /* subtle border */
+  --auth-text: #e5e7eb;         /* gray-200 */
+  --auth-muted: #9ca3af;        /* gray-400 */
+  --auth-primary: #3b82f6;      /* blue-500 */
+  --auth-primary-hover: #2563eb;/* blue-600 */
+  --auth-danger: #dc3545;       /* matches toast-error */
+  --auth-focus: #60a5fa;        /* focus ring */
+  --auth-radius: 14px;
+  --auth-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  --auth-gap: 14px;
+}
+
+/* Page background + centering */
+.auth-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: url('https://media.istockphoto.com/id/1473121061/vector/vector-illustration-with-blue-curves-overlapping-background-margins-and-gradient-waves-and.jpg?s=612x612&w=0&k=20&c=Mp7wTkbVW2opnPEA-UzZvt8yjYMKo12Bkv7LHApDXqY=');
+  background-size: cover;
+  color: var(--auth-text);
   padding: 20px;
   box-sizing: border-box;
-  position: relative;
-  overflow: hidden;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans";
 }
 
-/* Floating dreamy bubbles — same as register */
-:host::before,
-:host::after {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(147, 197, 253, 0.25), transparent 70%);
-  z-index: 0;
-  animation: float 24s infinite ease-in-out;
-}
-:host::before { width: 650px; height: 650px; top: -180px; left: -180px; }
-:host::after  { width: 850px; height: 850px; bottom: -220px; right: -180px; animation-direction: reverse; animation-delay: 8s; }
-
-@keyframes float {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(70px, -70px) scale(1.12); }
+/* Card container */
+.auth-card {
+  width: min(520px, 96vw);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)),
+              var(--auth-surface);
+  border: 1px solid var(--auth-border);
+  border-radius: var(--auth-radius);
+  box-shadow: var(--auth-shadow);
+  padding: 24px;
+  backdrop-filter: saturate(140%) blur(6px);
 }
 
-/* Center wrapper */
-.form-wrapper {
-  width: 100%;
-  max-width: 500px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
+/* Heading spacing */
+.auth-card h2 {
+  margin: 0 0 12px 0;
+  font-size: clamp(22px, 3.2vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #2563eb;
 }
 
-/* Glass Card — identical to register */
-.form-signup {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border-radius: 28px;
-  padding: 52px 44px;
-  box-shadow: 
-    0 24px 60px rgba(14, 165, 233, 0.22),
-    0 0 80px rgba(147, 197, 253, 0.15);
-  border: 1.5px solid rgba(186, 230, 253, 0.5);
-  animation: fadeInUp 0.9s ease-out;
-}
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(40px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* Title */
-h2 {
-  text-align: center;
-  font-size: 2.4rem;
-  font-weight: 800;
-  background: linear-gradient(to right, #2563eb, #60a5fa);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  margin: 0 0 40px 0;
-  letter-spacing: -0.5px;
-}
-
-/* Form Group */
-.form-group {
-  margin-bottom: 28px;
-}
+/* Bootstrap-like spacing enhancements (non-destructive) */
+.mt-4 { margin-top: 1.5rem; }
+.mb-3 { margin-bottom: 1rem; }
+.d-flex { display: flex; }
+.align-items-center { align-items: center; }
+.gap-2 { gap: 0.5rem; }
+.ms-1 { margin-left: 0.25rem; }
 
 /* Labels */
 .form-label {
   display: block;
-  color: #1e40af;
-  font-weight: 600;
-  font-size: 0.98rem;
-  margin-bottom: 10px;
+  font-size: 0.92rem;
+  color: var(--auth-text);
+  margin-bottom: 6px;
 }
 
-.text-danger { color: #dc2626 !important; }
-
-/* Inputs — EXACT SAME HEIGHT & STYLE AS REGISTER */
+/* Form controls */
 .form-control {
+  display: block;
   width: 100%;
-  height: 58px;
-  padding: 0 20px;
-  border: 2.2px solid #bae6fd;
-  border-radius: 16px;
-  background-color: white;
-  font-size: 1.02rem;
-  font-weight: 500;
-  line-height: 58px;
-  transition: all 0.35s ease;
-  box-shadow: 0 5px 15px rgba(14, 165, 233, 0.1);
+  height: 46px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  outline: none;
+  border: 1px solid var(--auth-border);
+  background: var(--auth-surface-2);
+  color: var(--auth-text);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
   box-sizing: border-box;
 }
 
-.form-control::placeholder {
-  color: #94a3b8;
-  font-weight: 500;
-}
-
+/* Focus state */
 .form-control:focus {
-  outline: none;
-  border-color: #60a5fa;
-  box-shadow: 0 0 0 5px rgba(96, 165, 250, 0.22);
-  transform: translateY(-3px);
-  background-color: #f8fdff;
+  border-color: var(--auth-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--auth-focus) 35%, transparent);
+  background: color-mix(in oklab, var(--auth-surface-2) 90%, white 10%);
 }
 
-.form-control.ng-touched.ng-invalid {
-  border-color: #fca5a5;
-  box-shadow: 0 0 0 5px rgba(252, 165, 165, 0.22);
+/* Angular invalid state */
+.form-control.ng-invalid.ng-touched {
+  border-color: var(--auth-danger);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--auth-danger) 30%, transparent);
 }
 
-/* Error Text */
-.error-text {
-  color: #dc2626;
-  font-size: 0.89rem;
-  font-weight: 500;
-  margin-top: 10px;
-  min-height: 28px;
-  line-height: 1.4;
+/* Helper / error text */
+.form-text {
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+.form-text.text-danger {
+  color: var(--auth-danger);
 }
 
-/* Submit Button — identical */
-.form-actions {
-  text-align: center;
-  margin-top: 36px;
-}
-
-.btn-submit {
-  background: linear-gradient(135deg, #3b82f6, #60a5fa);
-  color: white;
-  border: none;
-  border-radius: 16px;
-  padding: 16px 48px;
-  font-size: 1.15rem;
-  font-weight: 700;
-  cursor: pointer;
-  min-width: 240px;
-  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.38);
-  transition: all 0.4s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-submit:hover:not(:disabled) {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 45px rgba(96, 165, 250, 0.5);
-}
-
-.btn-submit:disabled {
-  background: #94a3b8;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.spinner {
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  border: 2.5px solid #ffffff50;
-  border-top-color: white;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin-right: 10px;
-  vertical-align: middle;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-/* Bottom Links */
-.bottom-links {
-  text-align: center;
-  margin-top: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.link {
-  color: #2563eb;
-  text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 500;
-}
-
-.link:hover {
-  text-decoration: underline;
-}
-
-.link.small {
-  font-size: 0.875rem;
-  color: #64748b;
-}
-
-/* Toasts — same as register */
-.toast-container {
-  position: fixed;
-  top: 24px;
-  right: 24px;
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.toast {
-  min-width: 360px;
-  padding: 18px 24px;
-  border-radius: 18px;
-  backdrop-filter: blur(14px);
-  box-shadow: 0 12px 35px rgba(0,0,0,0.15);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+/* Button primary */
+.btn.btn-primary {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 12px 16px;
   font-weight: 600;
-  animation: slideIn 0.5s ease-out;
-}
-
-.toast-success {
-  background: rgba(34, 197, 94, 0.18);
-  border-left: 6px solid #22c55e;
-  color: #166534;
-}
-
-.toast-error {
-  background: rgba(239, 68, 68, 0.18);
-  border-left: 6px solid #ef4444;
-  color: #991b1b;
-}
-
-.toast-close {
-  background: none;
-  border: none;
-  font-size: 1.9rem;
+  background: var(--auth-primary);
+  color: #fff;
+  width: 100%;
   cursor: pointer;
-  color: #64748b;
-  opacity: 0.8;
-  transition: all 0.3s;
+  transition: transform 120ms ease, box-shadow 150ms ease, background 120ms ease, filter 120ms ease;
+  box-shadow: 0 6px 18px color-mix(in oklab, var(--auth-primary) 35%, transparent);
 }
 
-.toast-close:hover {
-  opacity: 1;
-  transform: scale(1.25);
+/* Button hover/active/disabled */
+.btn.btn-primary:hover {
+  background: var(--auth-primary-hover);
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+.btn.btn-primary:active {
+  transform: translateY(0);
+}
+.btn.btn-primary[disabled],
+.btn.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
-@keyframes slideIn {
-  from { transform: translateX(120%); opacity: 0; }
-  to   { transform: translateX(0); opacity: 1; }
+/* Spinner sizing alignment */
+.spinner-border.spinner-border-sm {
+  width: 1rem;
+  height: 1rem;
+  border-width: 0.2em;
 }
 
-/* Mobile */
-@media (max-width: 480px) {
-  .form-signup {
-    padding: 44px 28px;
-    border-radius: 24px;
-    margin: 12px;
+/* Link color consistency if any appear */
+.text-danger { color: var(--auth-danger); }
+
+/* Small-screen tweaks */
+@media (max-width: 420px) {
+  .auth-card { padding: 18px; }
+  .auth-card h2 { font-size: 22px; }
+}
+
+/* Optional: light theme if user prefers */
+@media (prefers-color-scheme: light) {
+  .auth-page {
+    --auth-bg: #f7fafc;
+    --auth-surface: #ffffff;
+    --auth-surface-2: #f3f4f6;
+    --auth-border: #e5e7eb;
+    --auth-text: #111827;
+    --auth-muted: #6b7280;
+    --auth-shadow: 0 10px 30px rgba(0,0,0,0.08);
   }
-  h2 { font-size: 2.1rem; }
-  .btn-submit { width: 100%; min-width: auto; }
+  .btn.btn-primary {
+    box-shadow: 0 8px 16px rgba(59,130,246,0.25);
+  }
 }

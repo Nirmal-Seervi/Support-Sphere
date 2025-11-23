@@ -1,34 +1,34 @@
 <!-- register.component.html -->
 <div class="form-wrapper">
 
-  <!-- Success Toast -->
-  <div class="toast-container" *ngIf="showSuccessToast">
-    <div class="toast toast-success">
-      <div class="toast-body">Registration successful!</div>
-      <button type="button" class="toast-close" (click)="showSuccessToast = false" aria-label="Close">
-        ×
-      </button>
+<div class="auth-page">
+  <div class="auth-card">
+
+    <!-- Success Toast -->
+    <div class="toast-container" *ngIf="showSuccessToast">
+      <div class="toast toast-success" role="status" aria-live="polite" aria-atomic="true">
+        <div class="toast-body">Registration successful!</div>
+        <button type="button" class="toast-close" (click)="showSuccessToast = false" aria-label="Close">
+          &times;
+        </button>
+      </div>
     </div>
-  </div>
 
-  <!-- Error Toast -->
-  <div class="toast-container" *ngIf="showErrorToast">
-    <div class="toast toast-error">
-      <div class="toast-body">{{ errorMessage }}</div>
-      <button type="button" class="toast-close" (click)="showErrorToast = false" aria-label="Close">
-        ×
-      </button>
+    <!-- Error Toast -->
+    <div class="toast-container" *ngIf="showErrorToast">
+      <div class="toast toast-error" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-body">{{ errorMessage }}</div>
+        <button type="button" class="toast-close" (click)="showErrorToast = false" aria-label="Close">
+          &times;
+        </button>
+      </div>
     </div>
-  </div>
 
-  <!-- Main Signup Card -->
-  <div class="form-signup">
-    <form #f="ngForm" (ngSubmit)="register(f)" novalidate autocomplete="off">
-
-      <h2>Create Account</h2>
+    <form #f="ngForm" (ngSubmit)="register(f)" novalidate class="container mt-4" autocomplete="off">
+      <h2 class="mb-3">Create Account</h2>
 
       <!-- Email -->
-      <div class="form-group">
+      <div class="mb-3">
         <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
         <input
           type="email"
@@ -39,16 +39,15 @@
           required
           email
           #email="ngModel"
-          placeholder="you@example.com"
         />
-        <div class="error-text" *ngIf="email.touched && email.invalid">
+        <div class="form-text text-danger" *ngIf="email.touched && email.invalid">
           <span *ngIf="email.errors?.['required']">Email is required.</span>
-          <span *ngIf="email.errors?.['email']">Please enter a valid email address.</span>
+          <span *ngIf="email.errors?.['email']">Enter a valid email address.</span>
         </div>
       </div>
 
       <!-- Password -->
-      <div class="form-group">
+      <div class="mb-3">
         <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
         <input
           type="password"
@@ -61,15 +60,15 @@
           pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}"
           #password="ngModel"
         />
-        <div class="error-text" *ngIf="password.touched && password.invalid">
+        <div class="form-text text-danger" *ngIf="password.touched && password.invalid">
           <span *ngIf="password.errors?.['required']">Password is required.</span>
           <span *ngIf="password.errors?.['minlength']">Minimum 8 characters.</span>
-          <span *ngIf="password.errors?.['pattern']">Must contain uppercase, lowercase, and a number.</span>
+          <span *ngIf="password.errors?.['pattern']">Must include uppercase, lowercase, and a number.</span>
         </div>
       </div>
 
       <!-- Username -->
-      <div class="form-group">
+      <div class="mb-3">
         <label for="username" class="form-label">Username <span class="text-danger">*</span></label>
         <input
           type="text"
@@ -82,18 +81,17 @@
           maxlength="20"
           pattern="^[a-zA-Z0-9._-]{3,20}$"
           #username="ngModel"
-          placeholder="eg.John Doe"
         />
-        <div class="error-text" *ngIf="username.touched && username.invalid">
+        <div class="form-text text-danger" *ngIf="username.touched && username.invalid">
           <span *ngIf="username.errors?.['required']">Username is required.</span>
-          <span *ngIf="username.errors?.['minlength']">Min 3 characters.</span>
-          <span *ngIf="username.errors?.['maxlength']">Max 20 characters.</span>
-          <span *ngIf="username.errors?.['pattern']">Only letters, numbers, ., _, - allowed.</span>
+          <span *ngIf="username.errors?.['minlength']">Minimum 3 characters.</span>
+          <span *ngIf="username.errors?.['maxlength']">Maximum 20 characters.</span>
+          <span *ngIf="username.errors?.['pattern']">Only letters, numbers, dot, underscore, and hyphen.</span>
         </div>
       </div>
 
       <!-- Mobile Number -->
-      <div class="form-group">
+      <div class="mb-3">
         <label for="mobileNumber" class="form-label">Mobile Number <span class="text-danger">*</span></label>
         <input
           type="tel"
@@ -104,43 +102,43 @@
           required
           pattern="^[0-9]{10}$"
           #mobileNumber="ngModel"
-          placeholder="eg.6363918252"
         />
-        <div class="error-text" *ngIf="mobileNumber.touched && mobileNumber.invalid">
+        <div class="form-text text-danger" *ngIf="mobileNumber.touched && mobileNumber.invalid">
           <span *ngIf="mobileNumber.errors?.['required']">Mobile number is required.</span>
-          <span *ngIf="mobileNumber.errors?.['pattern']">Enter exactly 10 digits.</span>
+          <span *ngIf="mobileNumber.errors?.['pattern']">Must be exactly 10 digits.</span>
         </div>
       </div>
 
       <!-- Role -->
-      <div class="form-group">
+      <div class="mb-3">
         <label for="userRole" class="form-label">Role <span class="text-danger">*</span></label>
         <select
           id="userRole"
           name="userRole"
-          class="form-control"
+          class="form-select"
           [(ngModel)]="user.userRole"
           required
           #userRole="ngModel"
         >
-          <option value="" disabled selected>Select your role</option>
+          <option value="" disabled selected>Select role</option>
           <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
         </select>
-        <div class="error-text" *ngIf="userRole.touched && userRole.invalid">
-          Please select a role.
+        <div class="form-text text-danger" *ngIf="userRole.touched && userRole.invalid">
+          Role is required.
         </div>
       </div>
 
-      <!-- Submit Button -->
-      <div class="form-actions">
-        <button type="submit" class="btn-submit" [disabled]="f.invalid || loading">
-          <span *ngIf="!loading">Create Account</span>
-          <span *ngIf="loading">
-            <span class="spinner"></span> Submitting...
-          </span>
+      <!-- Actions -->
+      <div class="d-flex align-items-center gap-2">
+        <button type="submit" class="btn btn-primary" [disabled]="f.invalid || loading">
+          <span *ngIf="!loading">Register</span>
+          <span *ngIf="loading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+          <span *ngIf="loading" class="ms-1">Submitting...</span>
         </button>
+        <!-- Optional: link to login -->
+        <!-- <a routerLink="/login" class="btn btn-link">Already have an account?</a> -->
       </div>
-
     </form>
+
   </div>
 </div>

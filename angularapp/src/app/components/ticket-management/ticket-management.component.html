@@ -1,6 +1,6 @@
-<div *ngIf="isEditMode">
-    <button (click)="viewTickets()">Back</button>
-</div>
+
+    
+
 
 <h1>{{isEditMode ? 'Edit Ticket' : 'Create New Ticket'}}</h1>
 <form (ngSubmit)="addOrEditTicket(form)" #form="ngForm">
@@ -36,10 +36,13 @@
         <button (click)="formRest(form)">Ok</button>
     </div>
 
-    <div *ngIf="success">
+    
+    <!-- <div *ngIf="success">
         <h3>Ticket Updated Successfully!</h3>
         <button (click)="viewTickets()">Ok</button>
     </div>
+
+    <button (click)="viewTickets()">View Ticket</button> -->
 
 </form>
 

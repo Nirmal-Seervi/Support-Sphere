@@ -1,33 +1,49 @@
 <!-- login.component.html -->
 <div class="form-wrapper">
 
-  <!-- Success Toast -->
-  <div class="toast-container" *ngIf="showSuccessToast">
-    <div class="toast toast-success">
-      <div class="toast-body">Logged in successfully!</div>
-      <button type="button" class="toast-close" (click)="showSuccessToast = false">×</button>
+<div class="auth-page">
+  <div class="auth-card">
+
+    <!-- Success Toast -->
+    <div class="toast-container" *ngIf="showSuccessToast">
+      <div class="toast toast-success" role="status" aria-live="polite" aria-atomic="true">
+        <div class="toast-body">✅ Logged in successfully!</div>
+        <button
+          type="button"
+          class="toast-close"
+          aria-label="Close"
+          (click)="showSuccessToast = false"
+        >
+          &times;
+        </button>
+      </div>
     </div>
-  </div>
-
-  <!-- Error Toast -->
-  <div class="toast-container" *ngIf="showErrorToast">
-    <div class="toast toast-error">
-      <div class="toast-body">{{ errorMessage }}</div>
-      <button type="button" class="toast-close" (click)="showErrorToast = false">×</button>
+    
+    <!-- Error Toast -->
+    <div class="toast-container" *ngIf="showErrorToast">
+      <div class="toast toast-error" role="status" aria-live="polite" aria-atomic="true">
+        <div class="toast-body">❌ {{ errorMessage }}</div>
+        <button
+          type="button"
+          class="toast-close"
+          aria-label="Close"
+          (click)="showErrorToast = false"
+        >
+          &times;
+        </button>
+      </div>
     </div>
-  </div>
-
-  <!-- Login Card — Same as Register -->
-  <div class="form-signup">
-    <form #f="ngForm" (ngSubmit)="login(f)" novalidate autocomplete="off">
-
-      <h2>Welcome Back</h2>
-
+    
+    <!-- Login Form -->
+    <form #f="ngForm" (ngSubmit)="login(f)" novalidate class="container mt-4" autocomplete="off">
+      <h2 class="mb-3">Login</h2>
+    
       <!-- Email -->
-      <div class="form-group">
-        <label class="form-label">Email <span class="text-danger">*</span></label>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
         <input
           type="email"
+          id="email"
           name="email"
           class="form-control"
           [(ngModel)]="creds.email"
@@ -36,47 +52,41 @@
           #email="ngModel"
           placeholder="you@example.com"
         />
-        <div class="error-text" *ngIf="email.touched && email.invalid">
+        <div class="form-text text-danger" *ngIf="email.touched && email.invalid">
           <span *ngIf="email.errors?.['required']">Email is required.</span>
           <span *ngIf="email.errors?.['email']">Enter a valid email address.</span>
         </div>
       </div>
-
+    
       <!-- Password -->
-      <div class="form-group">
-        <label class="form-label">Password <span class="text-danger">*</span></label>
+      <div class="mb-3">
+        <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
         <input
           type="password"
+          id="password"
           name="password"
           class="form-control"
           [(ngModel)]="creds.password"
           required
           minlength="8"
           #password="ngModel"
-          placeholder="••••••••"
+          placeholder="Your password"
         />
-        <div class="error-text" *ngIf="password.touched && password.invalid">
+        <div class="form-text text-danger" *ngIf="password.touched && password.invalid">
           <span *ngIf="password.errors?.['required']">Password is required.</span>
           <span *ngIf="password.errors?.['minlength']">Minimum 8 characters.</span>
         </div>
       </div>
-
-      <!-- Submit Button -->
-      <div class="form-actions">
-        <button type="submit" class="btn-submit" [disabled]="f.invalid || loading">
-          <span *ngIf="!loading">Sign In</span>
-          <span *ngIf="loading">
-            <span class="spinner"></span> Signing in...
-          </span>
+    
+      <!-- Actions -->
+      <div class="d-flex align-items-center gap-2">
+        <button type="submit" class="btn btn-primary" [disabled]="f.invalid || loading">
+          <span *ngIf="!loading">Login</span>
+          <span *ngIf="loading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+          <span *ngIf="loading" class="ms-1">Logging in...</span>
         </button>
       </div>
-
-      <!-- Optional Links -->
-      <div class="bottom-links">
-        <a routerLink="/register" class="link">Don't have an account? <strong>Sign up</strong></a>
-        <a routerLink="/forgot-password" class="link small">Forgot password?</a>
-      </div>
-
     </form>
+
   </div>
 </div>

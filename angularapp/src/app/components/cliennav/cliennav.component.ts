@@ -20,7 +20,7 @@ export class CliennavComponent {
 
   ngOnInit(): void {
     // Fetch client name and role from localStorage (set during login)
-    this.clientName = this.service.getUsername();
+    this.clientName = this.service.getUsername().split('@')[0];
     this.role = localStorage.getItem('role');
   }
 

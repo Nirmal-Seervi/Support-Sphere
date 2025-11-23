@@ -19,7 +19,7 @@ import jakarta.persistence.OneToMany;
 public class Ticket {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
-    private long ticketId;
+    private Long ticketId;
 
     private String title;
     private String description;
@@ -37,7 +37,7 @@ public class Ticket {
     
     
     @ManyToOne
-    @JoinColumn(name="agent_id",nullable = false)
+    @JoinColumn(name="agent_id",nullable = true)
     private SupportAgent supportAgent;
 
 
@@ -47,11 +47,11 @@ public class Ticket {
 
 
 
-    public long getTicketId() {
+    public Long getTicketId() {
         return ticketId;
     }
 
-    public void setTicketId(long ticketId) {
+    public void setTicketId(Long ticketId) {
         this.ticketId = ticketId;
     }
 
@@ -155,7 +155,7 @@ public class Ticket {
         this.feedbacks = feedbacks;
     }
 
-    public Ticket(long ticketId, String title, String description, String priority, String status,
+    public Ticket(Long ticketId, String title, String description, String priority, String status,
             LocalDate createdDate, LocalDate resolutionDate, String issueCategory, String resolutionSummary,
             boolean satisfied, User user, SupportAgent supportAgent, List<Feedback> feedbacks) {
         this.ticketId = ticketId;

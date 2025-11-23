@@ -1,5 +1,6 @@
 package com.examly.springapp.service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,19 +26,41 @@ public class TicketServiceImpl implements TicketService{
     SupportAgentRepo supportAgentRepo;
 
     @Override
-    public Ticket addTicket(Ticket ticket) {
-        User user = userRepo.findById(ticket.getUser().getUserId()).orElse(null);
-        SupportAgent agent = supportAgentRepo.findById(ticket.getSupportAgent().getAgentId()).orElse(null);
-        if(user!=null && agent!=null){
-            user.getTickets().add(ticket);
-            userRepo.save(user);
-            ticket.setUser(user);
-            agent.getTickets().add(ticket);
-            ticket.setSupportAgent(agent);
-        }
-        
-       return ticketRepo.save(ticket);
+    public Ticket addTicket(Ticket ticket,Long userId) {
+    // Resolve and validate required user
+    User user = null;
+        user = userRepo.findById(userId).orElse(null);
+    if (user == null) {
+        throw new IllegalArgumentException("User not found or userId is missing");
     }
+
+    // Resolve optional agent (keep NULL if not provided or not found)
+    if (ticket.getSupportAgent() != null && ticket.getSupportAgent().getAgentId() != null) {
+        SupportAgent agent = supportAgentRepo.findById(ticket.getSupportAgent().getAgentId()).orElse(null);
+        ticket.setSupportAgent(agent); // will be null if not found
+    } else {
+        // Explicitly ensure null if not provided
+        ticket.setSupportAgent(null);
+    }
+
+    // Set server-side defaults only if missing
+    if (ticket.getCreatedDate() == null) {
+        ticket.setCreatedDate(LocalDate.now());
+    }
+    if (ticket.getStatus() == null || ticket.getStatus().isBlank()) {
+        ticket.setStatus("NEW");
+    }
+    // New tickets typically not satisfied yet; only set if not already set
+    // (assuming `boolean satisfied` defaults false in entity)
+    // ticket.setSatisfied(false);
+
+    // Maintain bidirectional relationship (if you keep it)
+    user.getTickets().add(ticket);
+    ticket.setUser(user);
+
+    return ticketRepo.save(ticket);
+}
+
 
     @Override
     public Ticket getTicketById(Long ticketId) {

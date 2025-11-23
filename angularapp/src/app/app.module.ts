@@ -25,6 +25,17 @@ import { CommonModule } from '@angular/common';
 import { JwtInterceptor } from './interceptors/jwt.interceptor';
 
 
+
+
+
+
+
+
+
+
+
+
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -46,6 +57,7 @@ import { JwtInterceptor } from './interceptors/jwt.interceptor';
     SupportedAgentsComponent,
     TicketDetailsComponent,
     TicketManagementComponent
+   
   ],
   imports: [
     BrowserModule,
@@ -54,6 +66,7 @@ import { JwtInterceptor } from './interceptors/jwt.interceptor';
     FormsModule,
     ReactiveFormsModule,
     CommonModule
+    
 
   ],
   providers: [

@@ -17,7 +17,7 @@ public class Feedback {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long feedbackId;
+    private Long feedbackId;
     private String feedbackText;
     private LocalDate date;
 
@@ -38,10 +38,10 @@ public class Feedback {
     private String category;
     private int rating;
 
-    public long getFeedbackId() {
+    public Long getFeedbackId() {
         return feedbackId;
     }
-    public void setFeedbackId(long feedbackId) {
+    public void setFeedbackId(Long feedbackId) {
         this.feedbackId = feedbackId;
     }
     public String getFeedbackText() {
@@ -88,7 +88,7 @@ public class Feedback {
     }
     public Feedback() {
     }
-    public Feedback(long feedbackId, String feedbackText, LocalDate date, User user, SupportAgent supportAgent,
+    public Feedback(Long feedbackId, String feedbackText, LocalDate date, User user, SupportAgent supportAgent,
             Ticket ticket, String category, int rating) {
         this.feedbackId = feedbackId;
         this.feedbackText = feedbackText;

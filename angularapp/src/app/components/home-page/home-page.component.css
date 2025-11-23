@@ -1,160 +1,156 @@
-/* Put this in styles.css or home.component.css */
-.hero-section {
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
   min-height: 100vh;
-  background: linear-gradient(135deg, #0b2d5c 0%, #1e5799 100%);
-  position: relative;
-  overflow: hidden;
+  background:  
+              url('https://media.istockphoto.com/id/1473121061/vector/vector-illustration-with-blue-curves-overlapping-background-margins-and-gradient-waves-and.jpg?s=612x612&w=0&k=20&c=Mp7wTkbVW2opnPEA-UzZvt8yjYMKo12Bkv7LHApDXqY=') center/cover no-repeat fixed;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  font-family: 'Segoe UI', sans-serif;
+  padding: 20px;
 }
 
-/* THE QUEUE */
-.queue {
-  position: absolute;
-  bottom: 12%;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 60px;
-  align-items: flex-end;
-}
-
-/* Each person */
-.person {
-  width: 70px;
-  height: 165px;
-  background: #4a90e2;
-  border-radius: 35px 35px 10px 10px;
-  position: relative;
-  flex-shrink: 0;
-  animation: breathe 5s ease-in-out infinite;
-}
-
-/* Head */
-.person::before {
-  content: '';
-  position: absolute;
-  top: -34px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 54px;
-  height: 54px;
-  background: #ffe0b3;
-  border: 8px solid #4a90e2;
-  border-radius: 50%;
-}
-
-/* Arms */
-.person::after {
-  content: '';
-  position: absolute;
-  top: 68px;
-  left: -22px;
-  width: 114px;
-  height: 34px;
-  background: #4a90e2;
-  border-radius: 17px;
-}
-
-@keyframes breathe {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-14px); }
-}
-
-/* MAIN 11-SECOND CYCLE - PERFECT FCFS */
-.queue > .person {
-  animation: 
-    breathe 5s ease-in-out infinite,
-    shiftForward 11s infinite;
-}
-
-/* Everyone shifts LEFT when front person leaves */
-@keyframes shiftForward {
-  0%    { transform: translateX(0); }
-  55%   { transform: translateX(0); }
-  73%   { transform: translateX(-130px); }   /* moves one spot forward */
-  100%  { transform: translateX(-130px); }
-}
-
-/* LEFTMOST PERSON (front of queue) - gets served and walks out to RIGHT */
-.queue > .person:nth-child(1) {
-  animation: 
-    breathe 5s ease-in-out infinite,
-    servedAndExit 11s infinite;
-}
-
-@keyframes servedAndExit {
-  0%    { transform: translateX(0); opacity: 1; }
-  50%   { transform: translateX(0); opacity: 1; }
-  60%   { transform: translateX(0) scale(1.15); opacity: 1; }    /* happy moment */
-  70%   { transform: translateX(380px); opacity: 0; }           /* walks right & fades */
-  100%  { transform: translateX(380px); opacity: 0; }
-}
-
-/* GREEN CHECKMARK - appears exactly when front person is served */
-.checkmark {
-  position: absolute;
-  bottom: 240px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 85px;
-  color: #28a745;
-  font-weight: bold;
-  opacity: 0;
-  animation: success 11s infinite;
-}
-
-@keyframes success {
-  0%, 58%, 100% { opacity: 0; transform: translateX(-50%) scale(0.4); }
-  62%, 68%      { opacity: 1; transform: translateX(-50%) scale(1.4); }
-}
-
-/* CONTENT */
-.content {
+.container {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  padding: 50px 40px;
+  width: 100%;
+  max-width: 480px;
   text-align: center;
-  z-index: 10;
+  animation: fadeIn 1s ease-in-out;
 }
-.content h1 {
-  font-size: 5.5rem;
-  font-weight: 900;
-  margin: 0;
-  color: #4a90e2;
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-.content p {
-  font-size: 1.9rem;
-  margin: 20px 0 50px;
-  opacity: 0.95;
+
+/* .logo {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 25px;
+
+
+  padding: 15px;
+  box-shadow: 0 10px 30px rgba(124, 185, 232, 0.4);
+  animation: float 6s ease-in-out infinite;
+} */
+
+.logo img {
+  width: 50%;
+  height: 50%;
+  object-fit: contain;
 }
-.actions {
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+h1 {
+  color: #47a764;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  /* text-shadow: 0 2px 10px rgba(0,0,0,0.5); */
+}
+
+p {
+  color: #0a3955;
+  font-size: 0.9rem;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.btn-group {
   display: flex;
-  gap: 30px;
+  gap: 20px;
   justify-content: center;
   flex-wrap: wrap;
 }
-.btn {
-  padding: 18px 55px;
-  border-radius: 50px;
-  font-size: 1.2rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: all 0.3s;
-  min-width: 180px;
-}
-.btn {
-  background: transparent;
-  color: white;
-  border: 3px solid white;
-}
-.btn:hover { background: white; color: #0b2d5c; }
-.btn.primary { background: #4a90e2; border-color: #4a90e2; }
-.btn.primary:hover { background: #357abd; }
 
-/* Mobile */
-@media (max-width: 768px) {
-  .queue { gap: 35px; transform: translateX(-50%) scale(0.8); }
-  .content h1 { font-size: 3.5rem; }
-  .content p { font-size: 1.4rem; }
+.btn {
+  padding: 16px 40px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 50px;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  min-width: 180px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-login {
+  background: linear-gradient(135deg, #89CFF0, #7CB9E8);
+  color: white;
+  box-shadow: 0 8px 25px rgba(137, 207, 240, 0.5);
+}
+
+.btn-register {
+  background: transparent;
+  color: #89CFF0;
+  border: 2px solid #89CFF0;
+  box-shadow: 0 8px 25px rgba(124, 185, 232, 0.3);
+}
+
+.btn:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(137, 207, 240, 0.6);
+}
+
+.btn-login:hover {
+  background: linear-gradient(135deg, #7CB9E8, #89CFF0);
+}
+
+.btn-register:hover {
+  background: #89CFF0;
+  color: #0f172a;
+  border-color: transparent;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: 0.7s;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.support-text {
+  margin-top: 30px;
+  color:#0a3955;
+  font-size: 0.9rem;
+}
+
+.support-text a {
+  color: #155ab4;
+  text-decoration: none;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 480px) {
+  .btn-group {
+    flex-direction: column;
+    align-items: center;
+  }
+  h1 { font-size: 2.3rem; }
+  .container { padding: 40px 25px; }
 }
