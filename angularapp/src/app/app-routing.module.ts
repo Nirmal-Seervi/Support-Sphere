@@ -33,7 +33,7 @@ const routes: Routes = [
   {path:'client/ticketsview',component:ClientViewTicketsComponent},
   {path: 'tickets/:id/feedback',component: ClientpostfeedbackComponent},
   {path:'client/addTicket',component:TicketManagementComponent},
-  {path:'client/feedbacks',component:ClientviewfeedbackComponent},
+  {path:'client/feedbacks/:id',component:ClientviewfeedbackComponent},
   {path:'view-client-tickets/:id',component:TicketDetailsComponent}
   
   

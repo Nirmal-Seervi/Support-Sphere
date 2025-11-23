@@ -28,7 +28,6 @@ public class TicketController {
             System.out.println(userId);
             return new ResponseEntity<>(ticketService.addTicket(ticket,userId),HttpStatusCode.valueOf(201));
         } catch (Exception e) {
-            e.printStackTrace();
             return new ResponseEntity<>(HttpStatusCode.valueOf(400));
             
         }
@@ -48,7 +47,6 @@ public class TicketController {
     @GetMapping("api/ticket/{ticketId}")
     public ResponseEntity<?> getTicketById(@PathVariable Long ticketId){
         try {
-            System.out.println("uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu");
             return new ResponseEntity<>( ticketService.getTicketById(ticketId),HttpStatusCode.valueOf(200));
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));

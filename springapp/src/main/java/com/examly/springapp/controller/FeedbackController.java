@@ -40,9 +40,12 @@ public class FeedbackController {
     
     @GetMapping
     @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
-    public ResponseEntity<List<FeedbackResponseDto>> getMyFeedbacks(@RequestParam Long userId) {
+    public ResponseEntity<List<FeedbackResponseDto>> getMyFeedbacks(@RequestParam(value = "userId", required = true) Long userId) {
+        System.out.println("-----------------------------------------------");
         return ResponseEntity.ok(feedbackService.getMyFeedbacks(userId));
     }
+
+
 
     @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     @GetMapping("api/feedback/{feedbackId}")

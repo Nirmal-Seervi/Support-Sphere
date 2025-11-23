@@ -16,11 +16,11 @@ export class CliennavComponent {
   clientName: string = " ";
   role: string = " ";
 
-  constructor(private router: Router, private service : AuthService) {}
+  constructor(private router: Router, private authService:AuthService) {}
 
   ngOnInit(): void {
     // Fetch client name and role from localStorage (set during login)
-    this.clientName = this.service.getUsername().split('@')[0];
+    this.clientName = this.authService.getUsername().split('@')[0];
     this.role = localStorage.getItem('role');
   }
 
@@ -42,14 +42,14 @@ export class CliennavComponent {
 
 
     navigateToAgents() {
-      this.router.navigateByUrl('client/agentsview');
+      this.router.navigateByUrl('client/ticketsview');
       }
 
 
-
+       
       navigateToFeedback() {
-
-        this.router.navigateByUrl('client/feedbacks');
+        console.log(this.authService.getAuthenticatedUserId());
+        this.router.navigateByUrl('client/feedbacks/'+this.authService.getAuthenticatedUserId());
         
         }
       
