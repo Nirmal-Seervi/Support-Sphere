@@ -16,11 +16,9 @@ Search By:<input type="text" name="search" id="search" (input)="searchByTitleOrI
             <td>{{a.issueCategory}}</td>
             <td>{{a.priority}}</td>
             <td>{{a.status}}</td>
-            <td></td>
-            <td><button routerLink="/createAgent">Edit</button>
-            <button routerLink="/createAgent">Delete</button>
-        <button routerLink="/createAgent"></button>
-    <button routerLink="createAgent">Delete</button>
+            <td>{{a.agentId}}</td>
+            <td>
+    <button (click)="assignAgent(a.ticketId)">Assign Agents</button>
 </td>
 
 

@@ -90,6 +90,13 @@ public class TicketController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
-
-
+    @PreAuthorize("hasRole('MANAGER')")
+    @PutMapping("api/ticket/assignAgent/{agentId}/{ticketId}")
+    public ResponseEntity<?> assignAgent(@PathVariable Long agentId,@PathVariable Long ticketId){
+        try {
+            return new ResponseEntity<>(ticketService.assignAgent(agentId, ticketId),HttpStatusCode.valueOf(200));
+        } catch (Exception e) {
+            return new ResponseEntity<>(HttpStatusCode.valueOf(404));
+        }
+    }
 }

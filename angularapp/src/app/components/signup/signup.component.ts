@@ -26,7 +26,7 @@ export class SignupComponent  {
   showErrorToast = false;
   errorMessage = 'Registration failed. Please try again.';
 
-  constructor(private service: AuthService) {}
+  constructor(private service: AuthService,private router:Router) {}
 
   register(form: NgForm) {
     if (form.invalid) return;
@@ -41,9 +41,8 @@ export class SignupComponent  {
         this.loading = false;
         this.showSuccessToast = true;
         setTimeout(() => (this.showSuccessToast = false), 3000);
-        // Optional: reset or navigate
-        // form.resetForm();
-        // this.router.navigate(['/login']);
+        form.resetForm();
+        this.router.navigate(['/login']);
       },
       error: (err) => {
         this.loading = false;

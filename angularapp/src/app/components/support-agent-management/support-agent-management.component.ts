@@ -12,6 +12,7 @@ import { SupportAgentService } from 'src/app/services/support-agent.service';
 export class SupportAgentManagementComponent implements OnInit {
 
   id: number;
+  
   supportAgentForm: FormGroup;
 
 
@@ -40,8 +41,19 @@ export class SupportAgentManagementComponent implements OnInit {
     if (idParam != null) {
       this.id = +idParam;
       this.service.getAgentById(this.id).subscribe((data: SupportAgent) => {
-        
-        this.updateSupportAgents();
+        console.log(data)
+        this.supportAgentForm.patchValue({
+          name:data.name,
+    email:data.email,
+    phone:data.phone,
+    expertise:data.expertise,
+    experience:data.experience,
+    status:data.status,
+    addedDate:data.addedDate?data.addedDate.toString().substring(0,10):'',
+    profile:data.profile,
+    shiftTiming:data.shiftTiming,
+    remarks:data.remarks
+        })
       });
     }
   }

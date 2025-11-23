@@ -117,4 +117,21 @@ public class TicketServiceImpl implements TicketService{
         return ticketRepo.findByUser_UserId(userId);
     }
 
+
+    @Override
+    public Ticket assignAgent(Long agentId,Long ticketId) {
+        SupportAgent a=supportAgentRepo.findById(agentId).orElse(null);
+        Ticket t=ticketRepo.findById(ticketId).orElse(null);
+        if(a!=null && t!=null){
+            t.setSupportAgent(a);
+            return ticketRepo.save(t);
+
+
+
+
+        }
+        return null;
+    }
+    
+
 }

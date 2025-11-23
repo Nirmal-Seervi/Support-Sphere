@@ -22,6 +22,7 @@ export class ManagerViewAgentsComponent implements OnInit {
       this.filteredAgents=data
       this.agents=data
     })
+    
   }
 
   searchByNameOrExpertise(){

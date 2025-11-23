@@ -7,12 +7,8 @@ import { Router } from '@angular/router';
   styleUrls: ['./cliennav.component.css']
 })
 export class CliennavComponent {
-  
-
-
-
   ticketsDropdown = false;
-
+  feedbackDropdown=false;
 
   clientName: string = " ";
   role: string = " ";
@@ -27,7 +23,7 @@ export class CliennavComponent {
   }
 
   navigateToHome(){
-    this.router.navigateByUrl('')
+    this.router.navigateByUrl('/clientNav')
   }
   navigateToFeedback() {
 
