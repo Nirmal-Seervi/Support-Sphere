@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { SupportAgent } from 'src/app/models/support-agent.model';
 import { SupportAgentService } from 'src/app/services/support-agent.service';
 
@@ -13,7 +14,7 @@ export class ManagerViewAgentsComponent implements OnInit {
   search:string
   selectedStatus:string="All"
   Status=['Available','Unavailable','All']
-  constructor(private service:SupportAgentService){}
+  constructor(private service:SupportAgentService,private router:Router){}
   ngOnInit(): void {
     this.service.getAllAgents().subscribe(data=>{
       this.filteredAgents=data
@@ -31,6 +32,10 @@ export class ManagerViewAgentsComponent implements OnInit {
       this.filteredAgents=this.agents.filter(a=>a.status===this.selectedStatus)
     }
 
+
+  }
+  editAgent(agent:SupportAgent){
+    this.router.navigateByUrl("/manager/addSupportAgent/"+agent.agentId)
 
   }
 }

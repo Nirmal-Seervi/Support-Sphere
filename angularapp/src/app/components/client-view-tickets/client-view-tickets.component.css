@@ -1,0 +1,215 @@
+.ticket-container {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  .ticket-container h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    font-weight: 600;
+  } 
+  
+
+  .filter-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+    align-items: end;
+  }
+  
+  .filter-section > div {
+    flex: 1;
+    min-width: 250px;
+  }
+  
+  .filter-section label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #34495e;
+  }
+  
+  .filter-section input,
+  .filter-section select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: white;
+  }
+  
+  .filter-section input:focus,
+  .filter-section select:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+  }
+  
+  /* Table Styling */
+  .ticket-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  }
+  
+  .ticket-table thead {
+    background: #2c3e50;
+    color: white;
+  }
+  
+  .ticket-table th {
+    padding: 1rem 0.75rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .ticket-table tbody tr {
+    transition: all 0.2s ease;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .ticket-table tbody tr:hover {
+    background-color: #f5f7fa;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+  
+  .ticket-table td {
+    padding: 1rem 0.75rem;
+    vertical-align: middle;
+    font-size: 0.95rem;
+  }
+  
+  /* Priority Color Coding */
+  td:nth-child(4) {
+    font-weight: 600;
+  }
+  
+  td:nth-child(4):not(:empty)::before {
+    content: "● ";
+    font-size: 1.2em;
+    vertical-align: middle;
+  }
+  
+  td:nth-child(4)[innerText*="High"]::before,
+  td:nth-child(4):contains("High")::before {
+    color: #e74c3c;
+  }
+  
+  td:nth-child(4)[innerText*="Medium"]::before {
+    color: #f39c12;
+  }
+  
+  td:nth-child(4)[innerText*="Low"]::before {
+    color: #27ae60;
+  }
+  
+  /* Status Styling */
+  td:nth-child(6) {
+    font-weight: 600;
+  }
+  
+  td:nth-child(6):contains("Open"),
+  td:nth-child(6):contains("Pending") {
+    color: #e67e22;
+  }
+  
+  td:nth-child(6):contains("Resolved"),
+  td:nth-child(6):contains("Closed") {
+    color: #27ae60;
+  }
+  
+  /* Action Buttons */
+  td:last-child {
+    white-space: nowrap;
+  }
+  
+  td button {
+    padding: 0.5rem 0.9rem;
+    margin-right: 0.5rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  td button:first-of-type { /* Edit */
+    background: #3498db;
+    color: white;
+  }
+  
+  td button:nth-of-type(2) { /* Delete */
+    background: #e74c3c;
+    color: white;
+  }
+  
+  td button:nth-of-type(3) { /* View Details */
+    background: #2ecc71;
+    color: white;
+  }
+  
+  td button:last-of-type { /* View Agent */
+    background: #9b59b6;
+    color: white;
+  }
+  
+  td button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  
+  /* No Records Row */
+  tr td[colspan] {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #95a5a6;
+    font-style: italic;
+    font-size: 1.1rem;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .filter-section {
+      flex-direction: column;
+    }
+    
+    .ticket-table {
+      font-size: 0.9rem;
+    }
+    
+    .ticket-table th,
+    .ticket-table td {
+      padding: 0.75rem 0.5rem;
+    }
+    
+    td button {
+      padding: 0.4rem 0.6rem;
+      font-size: 0.8rem;
+      margin: 0.2rem;
+      display: block;
+      width: 100%;
+      margin-bottom: 0.4rem;
+    }
+  }  

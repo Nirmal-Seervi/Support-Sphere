@@ -1,97 +1,104 @@
-<form
-  class="agent-form"
-  [formGroup]="supportAgentForm"
-  (ngSubmit)="id ? updateSupportAgents() : addSupportAgents()"
-  novalidate
->
-  <div class="form-field">
-    <label for="name">Name</label>
-    <input id="name" type="text" formControlName="name" placeholder="Enter full name" />
-    <small class="error" *ngIf="supportAgentForm.get('name')?.touched && supportAgentForm.get('name')?.invalid">
-      <span *ngIf="supportAgentForm.get('name')?.errors?.['required']">Name is required.</span>
-      <span *ngIf="supportAgentForm.get('name')?.errors?.['minlength']">Minimum 4 characters.</span>
-    </small>
-  </div>
+<div class="agent-page-container">
 
-  <div class="form-field">
-    <label for="email">Email</label>
-    <input id="email" type="email" formControlName="email" placeholder="name@example.com" />
-    <small class="error" *ngIf="supportAgentForm.get('email')?.touched && supportAgentForm.get('email')?.invalid">
-      <span *ngIf="supportAgentForm.get('email')?.errors?.['required']">Email is required.</span>
-      <span *ngIf="supportAgentForm.get('email')?.errors?.['email']">Enter a valid email.</span>
-    </small>
-  </div>
+  <h1 class="page-title">
+    {{ id ? 'Edit Support Agent' : 'Add New Support Agent' }}
+  </h1>
 
-  <div class="form-field">
-    <label for="phone">Phone</label>
-    <input id="phone" type="tel" formControlName="phone" placeholder="10-digit number" />
-    <small class="error" *ngIf="supportAgentForm.get('phone')?.touched && supportAgentForm.get('phone')?.invalid">
-      <span *ngIf="supportAgentForm.get('phone')?.errors?.['required']">Phone is required.</span>
-      <span *ngIf="supportAgentForm.get('phone')?.errors?.['pattern']">Enter exactly 10 digits.</span>
-    </small>
-  </div>
+  <form
+    class="agent-form"
+    [formGroup]="supportAgentForm"
+    (ngSubmit)="id ? updateSupportAgents() : addSupportAgents()"
+    novalidate
+  >
+    <div class="form-field">
+      <label for="name">Name <span class="req">*</span></label>
+      <input id="name" type="text" formControlName="name" placeholder="Enter full name" class="input-field" />
+      <small class="error-text" *ngIf="supportAgentForm.get('name')?.touched && supportAgentForm.get('name')?.invalid">
+        <span *ngIf="supportAgentForm.get('name')?.errors?.['required']">Name is required.</span>
+        <span *ngIf="supportAgentForm.get('name')?.errors?.['minlength']">Minimum 4 characters.</span>
+      </small>
+    </div>
 
-  <div class="form-field">
-    <label for="expertise">Expertise</label>
-    <input id="expertise" type="text" formControlName="expertise" placeholder="e.g., Networking, Billing" />
-    <small class="error" *ngIf="supportAgentForm.get('expertise')?.touched && supportAgentForm.get('expertise')?.invalid">
-      Expertise is required.
-    </small>
-  </div>
+    <div class="form-field">
+      <label for="email">Email <span class="req">*</span></label>
+      <input id="email" type="email" formControlName="email" placeholder="name@example.com" class="input-field" />
+      <small class="error-text" *ngIf="supportAgentForm.get('email')?.touched && supportAgentForm.get('email')?.invalid">
+        <span *ngIf="supportAgentForm.get('email')?.errors?.['required']">Email is required.</span>
+        <span *ngIf="supportAgentForm.get('email')?.errors?.['email']">Enter a valid email.</span>
+      </small>
+    </div>
 
-  <div class="form-field">
-    <label for="experience">Experience (years)</label>
-    <input id="experience" type="number" formControlName="experience" placeholder="e.g., 3" />
-    <small class="error" *ngIf="supportAgentForm.get('experience')?.touched && supportAgentForm.get('experience')?.invalid">
-      Experience is required.
-    </small>
-  </div>
+    <div class="form-field">
+      <label for="phone">Phone <span class="req">*</span></label>
+      <input id="phone" type="tel" formControlName="phone" placeholder="10-digit number" class="input-field" />
+      <small class="error-text" *ngIf="supportAgentForm.get('phone')?.touched && supportAgentForm.get('phone')?.invalid">
+        <span *ngIf="supportAgentForm.get('phone')?.errors?.['required']">Phone is required.</span>
+        <span *ngIf="supportAgentForm.get('phone')?.errors?.['pattern']">Enter exactly 10 digits.</span>
+      </small>
+    </div>
 
-  <div class="form-field">
-    <label for="status">Status</label>
-    <select id="status" formControlName="status">
-      <option value="" disabled>Select status</option>
-      <option value="Active">Active</option>
-      <option value="Inactive">Inactive</option>
-    </select>
-    <small class="error" *ngIf="supportAgentForm.get('status')?.touched && supportAgentForm.get('status')?.invalid">
-      Status is required.
-    </small>
-  </div>
+    <div class="form-field">
+      <label for="expertise">Expertise <span class="req">*</span></label>
+      <input id="expertise" type="text" formControlName="expertise" placeholder="e.g., Networking, Billing" class="input-field" />
+      <small class="error-text" *ngIf="supportAgentForm.get('expertise')?.touched && supportAgentForm.get('expertise')?.invalid">
+        Expertise is required.
+      </small>
+    </div>
 
-  <div class="form-field">
-    <label for="addedDate">Added Date</label>
-    <input id="addedDate" type="date" formControlName="addedDate" />
-    <small class="error" *ngIf="supportAgentForm.get('addedDate')?.touched && supportAgentForm.get('addedDate')?.invalid">
-      Added date is required.
-    </small>
-  </div>
+    <div class="form-field">
+      <label for="experience">Experience (years) <span class="req">*</span></label>
+      <input id="experience" type="number" formControlName="experience" placeholder="e.g., 3" class="input-field" />
+      <small class="error-text" *ngIf="supportAgentForm.get('experience')?.touched && supportAgentForm.get('experience')?.invalid">
+        Experience is required.
+      </small>
+    </div>
 
-  <div class="form-field">
-    <label for="shiftTiming">Shift Timing</label>
-    <input id="shiftTiming" type="text" formControlName="shiftTiming" placeholder="e.g., 09:00-18:00" />
-    <small class="error" *ngIf="supportAgentForm.get('shiftTiming')?.touched && supportAgentForm.get('shiftTiming')?.invalid">
-      Shift timing is required.
-    </small>
-  </div>
+    <div class="form-field">
+      <label for="status">Status <span class="req">*</span></label>
+      <select id="status" formControlName="status" class="input-field select">
+        <option value="" disabled>Select status</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+      <small class="error-text" *ngIf="supportAgentForm.get('status')?.touched && supportAgentForm.get('status')?.invalid">
+        Status is required.
+      </small>
+    </div>
 
-  <div class="form-field">
-    <label for="remarks">Remarks</label>
-    <textarea id="remarks" rows="3" formControlName="remarks" placeholder="Notes (max 500 chars)"></textarea>
-    <small class="error" *ngIf="supportAgentForm.get('remarks')?.touched && supportAgentForm.get('remarks')?.invalid">
-      <span *ngIf="supportAgentForm.get('remarks')?.errors?.['required']">Remarks are required.</span>
-      <span *ngIf="supportAgentForm.get('remarks')?.errors?.['maxlength']">Max 500 characters.</span>
-    </small>
-  </div>
+    <div class="form-field">
+      <label for="addedDate">Added Date <span class="req">*</span></label>
+      <input id="addedDate" type="date" formControlName="addedDate" class="input-field" />
+      <small class="error-text" *ngIf="supportAgentForm.get('addedDate')?.touched && supportAgentForm.get('addedDate')?.invalid">
+        Added date is required.
+      </small>
+    </div>
 
+    <div class="form-field">
+      <label for="shiftTiming">Shift Timing <span class="req">*</span></label>
+      <input id="shiftTiming" type="text" formControlName="shiftTiming" placeholder="e.g., 09:00-18:00" class="input-field" />
+      <small class="error-text" *ngIf="supportAgentForm.get('shiftTiming')?.touched && supportAgentForm.get('shiftTiming')?.invalid">
+        Shift timing is required.
+      </small>
+    </div>
 
-  <div class="actions">
-    <button type="submit" [disabled]="supportAgentForm.invalid">
-      {{ id ? 'Update Agent' : 'Add Agent' }}
-    </button>
+    <div class="form-field">
+      <label for="remarks">Remarks</label>
+      <textarea id="remarks" rows="3" formControlName="remarks" placeholder="Notes (max 500 chars)" class="input-field textarea"></textarea>
+      <small class="error-text" *ngIf="supportAgentForm.get('remarks')?.touched && supportAgentForm.get('remarks')?.invalid">
+        <span *ngIf="supportAgentForm.get('remarks')?.errors?.['required']">Remarks are required.</span>
+        <span *ngIf="supportAgentForm.get('remarks')?.errors?.['maxlength']">Max 500 characters.</span>
+      </small>
+    </div>
 
-    <button type="button" class="danger" (click)="deleteSupportAgents()" *ngIf="id">
-      Delete Agent
-    </button>
-  </div>
-</form>
+    <div class="form-actions">
+      <button type="submit" class="btn primary" [disabled]="supportAgentForm.invalid">
+        {{ id ? 'Update Agent' : 'Add Agent' }}
+      </button>
+
+      <button type="button" class="btn danger" (click)="deleteSupportAgents()" *ngIf="id">
+        Delete Agent
+      </button>
+    </div>
+  </form>
+
+</div>

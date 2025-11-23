@@ -135,6 +135,24 @@ public class SupportAgent {
     public void setFeedbacks(List<Feedback> feedbacks) {
         this.feedbacks = feedbacks;
     }
+    public SupportAgent(Long agentId, String name, String email, String phone, String expertise, String experience,
+            String status, LocalDate addedDate, String profile, String shiftTiming, String remarks,
+            List<Ticket> tickets, List<Feedback> feedbacks) {
+        this.agentId = agentId;
+        this.name = name;
+        this.email = email;
+        this.phone = phone;
+        this.expertise = expertise;
+        this.experience = experience;
+        this.status = status;
+        this.addedDate = addedDate;
+        this.profile = profile;
+        this.shiftTiming = shiftTiming;
+        this.remarks = remarks;
+        this.tickets = tickets;
+        this.feedbacks = feedbacks;
+    }
+    
     
 
 

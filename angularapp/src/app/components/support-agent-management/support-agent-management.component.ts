@@ -35,22 +35,30 @@ export class SupportAgentManagementComponent implements OnInit {
 
   ngOnInit(): void {
     const idParam = this.active.snapshot.params['id'];
-    if (idParam != null) {
-      this.id = +idParam;
-      this.service.getAgentById(this.id).subscribe((data: SupportAgent) => {
-        this.supportAgentForm.patchValue({
-          name: data.name,
-          email: data.email,
-          phone: data.phone,
-          expertise: data.expertise,
-          experience: data.experience,
-          status: data.status,
-          addedDate: data.addedDate,
-          shiftTiming: data.shiftTiming,
-          remarks: data.remarks, 
+    if (!idParam) return;
+  
+    this.id = +idParam;
+  
+    this.service.getAgentById(this.id).subscribe({
+      next: (agent) => {
+        const formattedDate = agent.addedDate
+          ? new Date(agent.addedDate).toISOString().split('T')[0]
+          : '';
+  
+        this.supportAgentForm.reset({
+          name: agent.name ?? '',
+          email: agent.email ?? '',
+          phone: agent.phone ?? '',
+          expertise: agent.expertise ?? '',
+          experience: agent.experience ?? '',
+          status: agent.status ?? '',
+          addedDate: formattedDate,
+          shiftTiming: agent.shiftTiming ?? '',
+          remarks: agent.remarks ?? ''
         });
-      });
-    }
+      },
+      error: () => alert('Failed to load agent')
+    });
   }
 
 
@@ -60,7 +68,7 @@ export class SupportAgentManagementComponent implements OnInit {
     }
     this.service.addAgent(this.supportAgentForm.value).subscribe(data => {
       console.log(data);
-      this.route.navigateByUrl('/viewSupportAgent');
+      this.route.navigateByUrl('manager/viewSupportAgent');
     });
   }
 
@@ -70,7 +78,7 @@ export class SupportAgentManagementComponent implements OnInit {
       return;
     }
     this.service.updateAgent(this.id, this.supportAgentForm.value).subscribe(() => {
-      this.route.navigateByUrl('');
+      this.route.navigateByUrl('manager/viewSupportAgent');
     });
   }
 

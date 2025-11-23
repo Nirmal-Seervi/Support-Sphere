@@ -35,8 +35,8 @@ export class FeedbackService {
 
 
 
-  getAllFeedbacks(): Observable<FeedbackResponse[]> {
-    return this.httpClient.get<FeedbackResponse[]>(this.apiUrl+"/api/feedback");
+  getAllFeedbacks(): Observable<Feedback[]> {
+    return this.httpClient.get<Feedback[]>(this.apiUrl+"/api/feedbacks");
   }
 
 

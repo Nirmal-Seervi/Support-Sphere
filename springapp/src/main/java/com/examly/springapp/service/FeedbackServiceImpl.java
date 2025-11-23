@@ -88,6 +88,11 @@ public class FeedbackServiceImpl implements FeedbackService{
         }
         return  null;
     }
+
+    @Override
+    public List<Feedback> getAllFeedbacks() {
+        return feedbackRepo.findAll();
+    }
 }
 
 

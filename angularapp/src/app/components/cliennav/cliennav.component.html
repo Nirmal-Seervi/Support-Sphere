@@ -1,3 +1,4 @@
+<!-- client-home.component.html -->
 <nav class="client-navbar">
   <div class="navbar-logo">
     SupportSphere
@@ -5,27 +6,63 @@
   <div class="navbar-center">
     <span class="client-name">{{clientName}} / {{role}}</span>
     <a class="nav-link" (click)="navigateToHome()">Home</a>
+    
     <div class="nav-dropdown" (mouseenter)="ticketsDropdown=true" (mouseleave)="ticketsDropdown=false">
-      <a class="nav-link" (click)="navigateToTickets()">Tickets</a>
+      <a class="nav-link">Tickets</a>
       <div class="dropdown-menu" *ngIf="ticketsDropdown">
         <a class="dropdown-item" routerLink="/client/addTicket">Add Ticket</a>
-        <a class="dropdown-item">View Tickets</a>
+        <a class="dropdown-item" (click)="navigateToTickets()">View Tickets</a>
       </div>
     </div>
-    <a class="nav-link" (click)="navigateToAgents()">View Agents</a>
     
     <div class="nav-dropdown" (mouseenter)="feedbackDropdown=true" (mouseleave)="feedbackDropdown=false">
       <a class="nav-link" (click)="navigateToFeedback()">Feedbacks</a>
-      <div class="dropdown-menu" *ngIf="feedbackDropdown">
-        <a class="dropdown-item"  >My Feedbacks</a>
-      </div>
     </div>
   </div>
-  <button class="logout-btn"(click)=" logout()">Logout</button>
+  <button class="logout-btn" (click)="logout()">Logout</button>
 </nav>
 
+<!-- Welcome & Calming Section -->
+<div class="home-container">
+  <div class="welcome-section">
+    <h1 class="welcome-title">
+      Welcome back, <span class="highlight-name">{{clientName}}!</span>
+    </h1>
+    <p class="welcome-subtitle">
+      We're glad you're here. Your peace of mind is our top priority.
+    </p>
+  </div>
 
+  <!-- Soothing Quotes Carousel / Static Cards -->
+  <div class="quotes-section">
+    <h2 class="quotes-heading">Take a deep breath — we've got you</h2>
 
+    <div class="quote-card">
+      <p class="quote-text">
+        “The best way out is always through.”
+      </p>
+      <p class="quote-author">— Robert Frost</p>
+    </div>
 
+    <div class="quote-card">
+      <p class="quote-text">
+        “You don’t have to control your thoughts. You just have to stop letting them control you.”
+      </p>
+      <p class="quote-author">— Dan Millman</p>
+    </div>
 
+    <div class="quote-card">
+      <p class="quote-text">
+        “Almost everything will work again if you unplug it for a few minutes… including you.”
+      </p>
+      <p class="quote-author">— Anne Lamott</p>
+    </div>
 
+    <div class="quote-card">
+      <p class="quote-text">
+        “In the middle of difficulty lies opportunity.”
+      </p>
+      <p class="quote-author">— Albert Einstein</p>
+    </div>
+  </div>
+</div>

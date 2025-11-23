@@ -1,0 +1,154 @@
+.agents-wrapper {
+  min-height: calc(100vh - 70px);
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 80px 20px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  text-align: center;
+}
+
+.title {
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 40px;
+}
+
+.no-data {
+  padding: 50px;
+  background: white;
+  border-radius: 16px;
+  color: #7f8c8d;
+  font-size: 1.2rem;
+  max-width: 500px;
+  margin: 0 auto;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.agents-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.agent-box {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.agent-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.agent-box h3 {
+  margin: 0 0 12px 0;
+  color: #2c3e50;
+  font-size: 1.4rem;
+}
+
+.agent-box p {
+  margin: 8px 0;
+  color: #555;
+}
+
+.buttons {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn.blue   { background: #3498db; color: white; }
+.btn.green  { background: #2ecc71; color: white; }
+.btn.gray   { background: #95a5a6; color: white; }
+.btn.small  { padding: 6px 14px; font-size: 0.9rem; }
+
+.btn:hover { opacity: 0.9; }
+.btn:disabled { background: #bdc3c7; cursor: not-allowed; }
+
+/* Modal */
+.overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1000;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  width: 90%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  z-index: 1001;
+}
+
+.modal-header {
+  padding: 25px 30px;
+  background: #f8fbff;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: #2c3e50;
+}
+
+.close-x {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #999;
+}
+
+.modal-body {
+  padding: 30px;
+  text-align: left;
+}
+
+.ticket-list {
+  background: #f9f9f9;
+  padding: 18px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  border-left: 4px solid #3498db;
+}
+
+.tag {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.tag-green  { background: #d5f5e3; color: #27ae60; }
+.tag-yellow { background: #fef9e7; color: #e67e22; }
+
+.modal-footer {
+  padding: 20px 30px;
+  text-align: right;
+  background: #f8fbff;
+  border-top: 1px solid #eee;
+}

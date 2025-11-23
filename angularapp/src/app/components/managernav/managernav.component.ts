@@ -1,5 +1,4 @@
-import { OnInit } from '@angular/core';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
@@ -7,38 +6,31 @@ import { Router } from '@angular/router';
   templateUrl: './managernav.component.html',
   styleUrls: ['./managernav.component.css']
 })
-export class ManagernavComponent{
-  constructor(private route:Router){}
-  navigate(event:any){
-    let router=event.target.value;
-    this.route.navigate([router])
-    
+export class ManagernavComponent implements OnInit {
 
+  // Controls dropdown visibility
+  AgentsDropdown = false;
+  managerName = "managerName"
+
+  constructor(private router: Router) {}
+  ngOnInit(): void {
+    this.managerName = localStorage.getItem('username').split('@')[0] || 'Manager';
   }
 
-  // username :  string = '';
-  // role : string = '';
+  // Show dropdown on mouse enter
+  showDropdown() {
+    this.AgentsDropdown = true;
+  }
 
-  // constructor(private router:Router)
-  // {
+  // Hide dropdown on mouse leave
+  hideDropdown() {
+    this.AgentsDropdown = false;
+  }
 
-  // }
-  // ngOnInit(): void {
-
-  //   const userData = JSON.parse(localStorage.getItem('manager') || '{}');
-  //   this.username = userData.username;
-  //   this.role = userData.role;
-
-  // }
-
-  // logout() : void
-  // {
-  //   localStorage.clear();
-  //   this.router.navigate(['/login']);
-  // }
-
-
-
-  
-
+  // Simple logout
+  logout() {
+    // Optional: clear any stored data
+    // localStorage.clear();
+    this.router.navigate(['/login']);
+  }
 }

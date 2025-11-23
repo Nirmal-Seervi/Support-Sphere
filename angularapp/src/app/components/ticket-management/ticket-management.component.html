@@ -1,48 +1,113 @@
-
-    
-
-
-<h1>{{isEditMode ? 'Edit Ticket' : 'Create New Ticket'}}</h1>
-<form (ngSubmit)="addOrEditTicket(form)" #form="ngForm">
-    <label for="title">Title</label>
-    <input type="text" name="title" id="title" [(ngModel)]="ticket.title" required>
-    <div *ngIf="form.submitted && !ticket.title">Title is required</div><br>
-
-    <label for="description">Description</label>
-    <textarea name="description" id="description" [(ngModel)]="ticket.description" required></textarea>
-    <div *ngIf="form.submitted && !ticket.description">Description is required</div><br>
-
-    <label for="priority">Priority</label>
-    <select [(ngModel)]="ticket.priority" name="priority" id="priority" required>
-        <option *ngFor="let priority of priorityList" [value]="priority">
-            {{priority}}
-        </option>
-    </select><br>
-    <div *ngIf="form.submitted && !ticket.priority">Priority is required</div><br>
-
-    <label for="issueCategory">Issue Category</label>
-    <select [(ngModel)]="ticket.issueCategory" name="issueCategory" id="issueCategory" required>
-        <option *ngFor="let category of issueCategoryList" [value]="category">
-            {{category}}
-        </option>
-    </select><br>
-    <div *ngIf="form.submitted && !ticket.issueCategory">Issue Category is required</div><br>
-
-
-    <button type="submit">{{isEditMode ? 'Update Ticket' : 'Add Ticket'}}</button>
-
-    <div *ngIf="success">
-        <h3>Ticket Added Successfully!</h3>
-        <button (click)="formRest(form)">Ok</button>
-    </div>
-
-    <div *ngIf="success">
-        <h3>Ticket Updated Successfully!</h3>
-        <button (click)="viewTickets()">Ok</button>
-    </div>
-
-    <button (click)="viewTickets()">View Ticket</button>
-
-</form>
-
-
+<div class="form-container">
+    <h1 class="form-title">
+      {{ isEditMode ? 'Edit Ticket' : 'Create New Ticket' }}
+    </h1>
+  
+    <form (ngSubmit)="addOrEditTicket(form)" #form="ngForm" class="ticket-form" novalidate>
+  
+      <!-- Title Field -->
+      <div class="form-group">
+        <label for="title">Title <span class="required">*</span></label>
+        <input 
+          type="text" 
+          id="title" 
+          name="title" 
+          [(ngModel)]="ticket.title" 
+          required 
+          placeholder="Enter ticket title"
+          class="form-control"
+          [class.error]="form.submitted && !ticket.title">
+        <div class="error-message" *ngIf="form.submitted && !ticket.title">
+          Title is required
+        </div>
+      </div>
+  
+      <!-- Description Field -->
+      <div class="form-group">
+        <label for="description">Description <span class="required">*</span></label>
+        <textarea 
+          id="description" 
+          name="description" 
+          [(ngModel)]="ticket.description" 
+          required 
+          rows="5"
+          placeholder="Describe your issue in detail..."
+          class="form-control textarea"
+          [class.error]="form.submitted && !ticket.description">
+        </textarea>
+        <div class="error-message" *ngIf="form.submitted && !ticket.description">
+          Description is required
+        </div>
+      </div>
+  
+      <!-- Priority Field -->
+      <div class="form-group">
+        <label for="priority">Priority <span class="required">*</span></label>
+        <select 
+          id="priority" 
+          name="priority" 
+          [(ngModel)]="ticket.priority" 
+          required 
+          class="form-control select"
+          [class.error]="form.submitted && !ticket.priority">
+          <option value="" disabled selected>Select priority</option>
+          <option *ngFor="let priority of priorityList" [value]="priority">
+            {{ priority }}
+          </option>
+        </select>
+        <div class="error-message" *ngIf="form.submitted && !ticket.priority">
+          Priority is required
+        </div>
+      </div>
+  
+      <!-- Issue Category Field -->
+      <div class="form-group">
+        <label for="issueCategory">Issue Category <span class="required">*</span></label>
+        <select 
+          id="issueCategory" 
+          name="issueCategory" 
+          [(ngModel)]="ticket.issueCategory" 
+          required 
+          class="form-control select"
+          [class.error]="form.submitted && !ticket.issueCategory">
+          <option value="" disabled selected>Select category</option>
+          <option *ngFor="let category of issueCategoryList" [value]="category">
+            {{ category }}
+          </option>
+        </select>
+        <div class="error-message" *ngIf="form.submitted && !ticket.issueCategory">
+          Issue Category is required
+        </div>
+      </div>
+  
+      <!-- Action Buttons -->
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">
+          {{ isEditMode ? 'Update Ticket' : 'Create Ticket' }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="viewTickets()">
+          Cancel
+        </button>
+      </div>
+  
+      <!-- Success Messages -->
+      <div class="success-alert" *ngIf="success && !isEditMode">
+        <div class="success-icon">✓</div>
+        <div>
+          <h3>Ticket Created Successfully!</h3>
+          <p>Your ticket has been submitted.</p>
+        </div>
+        <button class="btn-close" (click)="formRest(form)">✕</button>
+      </div>
+  
+      <div class="success-alert" *ngIf="success && isEditMode">
+        <div class="success-icon">✓</div>
+        <div>
+          <h3>Ticket Updated Successfully!</h3>
+          <p>Changes have been saved.</p>
+        </div>
+        <button class="btn-close" (click)="viewTickets()">✕</button>
+      </div>
+  
+    </form>
+  </div>
