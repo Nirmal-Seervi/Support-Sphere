@@ -19,8 +19,14 @@ export class SupportAgentService {
   }
 
   getAgentById(agentId:number):Observable<SupportAgent>{
-    return this.httpClient.get<SupportAgent>(this.apiUrl+"/"+agentId);
+    return this.httpClient.get<SupportAgent>(this.apiUrl+"/api/supportAgent/"+agentId);
   }
+
+  getAllAvailableAgents():Observable<SupportAgent[]>{
+    console.log("jii")
+    return this.httpClient.get<SupportAgent[]>(this.apiUrl+"/api/availableSupportAgent");
+  }
+  
 
 
   addAgent(agent:SupportAgent):Observable<SupportAgent>{
@@ -30,12 +36,12 @@ export class SupportAgentService {
 
 
   updateAgent(agentId:number,agent:SupportAgent):Observable<SupportAgent>{
-    return this.httpClient.put<SupportAgent>(this.apiUrl+"/"+agentId,agent);
+    return this.httpClient.put<SupportAgent>(this.apiUrl+"/api/supportAgent/"+agentId,agent);
   }
 
 
   deleteAgent(agentId:number):Observable<void>{
-    return this.httpClient.delete<void>(this.apiUrl+"/"+agentId);
+    return this.httpClient.delete<void>(this.apiUrl+"/api/supportAgent/"+agentId);
   }
 
 

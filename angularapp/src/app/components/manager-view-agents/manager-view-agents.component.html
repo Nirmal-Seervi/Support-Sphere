@@ -1,30 +1,45 @@
-Search By:<input type="text" name="search" id="search" (input)="searchByNameOrExpertise()" placeholder="Name Or Expertise" [(ngModel)]="search">
-Filter By:<select [(ngModel)]="selectedStatus" (change)="filterByStatus()">
-    <option *ngFor="let item of Status" [value]="item">{{item}}</option>
-</select>
-<table>
-    <thead>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Phone</th>
-        <th>Expertise</th>
-        <th>Status</th>
-        <th>Action</th>
-    </thead>
-        <tbody>
-            <tr *ngFor="let a of filteredAgents">
-            <td>{{a.name}}</td>
-            <td>{{a.email}}</td>
-            <td>{{a.phone}}</td>
-            <td>{{a.expertise}}</td>
-            <td>{{a.status}}</td>
-            <td><button routerLink="">Edit</button>
-            <button routerLink="">Delete</button>
-        <button routerLink=""></button>
-    <button routerLink="">Delete</button>
-</td>
+<div class="admin-agents-page">
 
-
-        </tr>
-        </tbody>
-</table>
+    <h1 class="page-title">Manage Support Agents</h1>
+  
+    <div class="controls-bar">
+      <div class="search-box">
+        <input 
+          type="text" 
+          placeholder="Search by Name or Expertise" 
+          [(ngModel)]="search" 
+          (input)="searchByNameOrExpertise()"
+        />
+      </div>
+  
+      <div class="filter-box">
+        <select [(ngModel)]="selectedStatus" (change)="filterByStatus()">
+          <option value="">All Status</option>
+          <option *ngFor="let item of Status" [value]="item">{{ item }}</option>
+        </select>
+      </div>
+    </div>
+  
+    <div class="agents-list">
+      <div *ngIf="filteredAgents.length === 0" class="empty-message">
+        No agents found.
+      </div>
+  
+      <div class="agent-row" *ngFor="let a of filteredAgents">
+        <div class="col name">{{ a.name }}</div>
+        <div class="col email">{{ a.email }}</div>
+        <div class="col phone">{{ a.phone }}</div>
+        <div class="col expertise">{{ a.expertise }}</div>
+        <div class="col status">
+          <span class="status-tag" [class.active]="a.status === 'Active'">
+            {{ a.status }}
+          </span>
+        </div>
+        <div class="col actions">
+          <button class="btn edit" (click)="editAgent(a)">Edit</button>
+          <button class="btn delete" (click)="deleteAgent(a)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+  </div>

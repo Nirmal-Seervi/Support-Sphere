@@ -23,23 +23,21 @@ export class TicketDetailsComponent implements OnInit {
     userId: 0,
     agentId: 0,
     satisfied: false,
-    resolutionSummary: ''
+    resolutionSummary: '',
+    ticketId: 0
   };
 
   agent: SupportAgent = {
-    name: '',
-    email: '',
-    phone: '',
-    expertise: '',
-    experience: '',
-    status: '',
-    addedDate: undefined,
-    profile: '',
-    shiftTiming: '',
-    remarks: ''
+    name: '', email: '', phone: '', expertise: '', experience: '',
+    status: '', addedDate: undefined, profile: '', shiftTiming: '', remarks: ''
   };
 
   id!: number;
+
+  // Modal state
+  showResolveModal = false;
+  tempSatisfied: boolean | null = null;
+  resolutionSummary: string = '';
 
   constructor(
     private ticketService: TicketService,
@@ -50,7 +48,6 @@ export class TicketDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     this.id = +this.route.snapshot.paramMap.get('id')!;
-
     this.loadTicket();
   }
 
@@ -59,7 +56,6 @@ export class TicketDetailsComponent implements OnInit {
       next: (data) => {
         this.ticket = data;
 
-        // Load agent details if agentId exists
         if (this.ticket.agentId) {
           this.agentService.getAgentById(this.ticket.agentId).subscribe({
             next: (agentData) => {
@@ -82,7 +78,48 @@ export class TicketDetailsComponent implements OnInit {
   back(): void {
     this.router.navigate(['/client-view-tickets']);
   }
-  addFeedback(ticketId:number){
-    this.router.navigateByUrl("tickets/"+ticketId+"/feedback");
+
+  addFeedback(ticketId: number) {
+    this.router.navigateByUrl("tickets/" + ticketId + "/feedback");
+  }
+
+  // === Resolve Modal Functions ===
+  openResolveModal() {
+    this.showResolveModal = true;
+    this.tempSatisfied = null;
+    this.resolutionSummary = '';
+  }
+
+  closeResolveModal() {
+    this.showResolveModal = false;
+    this.tempSatisfied = null;
+    this.resolutionSummary = '';
+  }
+
+  resolveTicket() {
+    if (this.tempSatisfied === null || !this.resolutionSummary?.trim()) {
+      alert('Please select satisfaction level and provide a resolution summary.');
+      return;
+    }
+
+    const updatedTicket: Ticket = {
+      ...this.ticket,
+      status: 'Resolved',
+      resolutionDate: new Date(),
+      satisfied: this.tempSatisfied,
+      resolutionSummary: this.resolutionSummary.trim()
+    };
+
+    this.ticketService.updateTicket(this.ticket.ticketId, updatedTicket).subscribe({
+      next: () => {
+        alert('Ticket resolved successfully!');
+        this.ticket = updatedTicket; // Update local ticket
+        this.closeResolveModal();
+      },
+      error: (err) => {
+        console.error('Error resolving ticket:', err);
+        alert('Failed to resolve ticket. Please try again.');
+      }
+    });
   }
 }

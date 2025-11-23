@@ -62,6 +62,7 @@ public class TicketServiceImpl implements TicketService{
 }
 
 
+
     @Override
     public Ticket getTicketById(Long ticketId) {
         return ticketRepo.findById(ticketId).orElse(null);
@@ -115,6 +116,21 @@ public class TicketServiceImpl implements TicketService{
     @Override
     public List<Ticket> getTicketsByUserId(Long userId) {
         return ticketRepo.findByUser_UserId(userId);
+    }
+
+
+    @Override
+    public Ticket assignAgent(Long agentId, Long ticketId) {
+        SupportAgent a=supportAgentRepo.findById(agentId).orElse(null);
+        Ticket t=ticketRepo.findById(ticketId).orElse(null);
+        if(a!=null && t!=null){
+            t.setSupportAgent(a);
+            a.setStatus("Inactive");
+            supportAgentRepo.save(a);
+            t.setStatus("Open");
+            return ticketRepo.save(t);
+        }
+        return null;
     }
 
 }

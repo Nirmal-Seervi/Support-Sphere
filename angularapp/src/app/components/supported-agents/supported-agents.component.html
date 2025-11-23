@@ -1,86 +1,57 @@
-<div class="container mt-4">
-    <h2 class="text-center mb-4">Supported Agents</h2>
-  
-    <!-- No agents message -->
-    <div *ngIf="supportAgent.length === 0" class="alert alert-info text-center">
-      No support agents found.
-    </div>
-  
-    <!-- Agents Grid -->
-    <div class="row" *ngIf="supportAgent.length > 0">
-      <div class="col-md-4 mb-4" *ngFor="let agent of supportAgent">
-        <div class="card h-100 shadow-sm text-center">
-          <div class="card-body d-flex flex-column">
-            <h5 class="card-title">{{ agent.name }}</h5>
-            <p class="card-text">
-              <strong>Email:</strong> {{ agent.email }}<br>
-              <strong>Expertise:</strong> {{ agent.expertise }}
-            </p>
-  
-            <div class="mt-auto">
-              <button class="btn btn-primary btn-sm me-2" (click)="openTicketsModal(agent)">
-                View Tickets
-              </button>
-              <button class="btn btn-success btn-sm"
-                      [disabled]="!canWriteReview(agent)"
-                      (click)="writeReview(agent)">
-                Write Review
-              </button>
-            </div>
-          </div>
-        </div>
+<div class="agents-wrapper">
+
+  <h1 class="title">Support Agents</h1>
+
+  <!-- No agents -->
+  <div *ngIf="supportAgent.length === 0" class="no-data">
+    No support agents found.
+  </div>
+
+  <!-- Agents list -->
+  <div class="agents-list" *ngIf="supportAgent.length > 0">
+    <div class="agent-box" *ngFor="let agent of supportAgent">
+      <h3>{{ agent.name }}</h3>
+      <p>Email: {{ agent.email }}</p>
+      <p>Expertise: {{ agent.expertise }}</p>
+
+      <div class="buttons">
+        <button class="btn blue" (click)="openTicketsModal(agent)">View Tickets</button>
+        <button class="btn green" 
+                [disabled]="!canWriteReview(agent)"
+                (click)="writeReview(agent)">Write Review</button>
       </div>
     </div>
   </div>
-  
-  <!-- Angular Inline Modal (No Bootstrap JS Needed) -->
-  <div class="modal-backdrop fade show" *ngIf="showTicketsModal"></div>
-  
-  <div class="modal fade show d-block" *ngIf="showTicketsModal" style="display: block;">
-    <div class="modal-dialog modal-lg modal-dialog-scrollable">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title">
-            Tickets Worked by {{ selectedAgent?.name }}
-          </h5>
-          <button type="button" class="btn-close" (click)="closeModal()"></button>
-        </div>
-  
-        <div class="modal-body">
-          <div *ngIf="selectedAgentTickets.length === 0" class="text-center text-muted py-5">
-            No tickets found for this agent.
-          </div>
-  
-          <div class="row" *ngIf="selectedAgentTickets.length > 0">
-            <div class="col-md-6 mb-3" *ngFor="let ticket of selectedAgentTickets">
-              <div class="card h-100">
-                <div class="card-body">
-                  <h6 class="card-title text-primary">{{ ticket.title }}</h6>
-                  <p class="small text-muted">
-                    {{ ticket.description | slice:0:120 }}{{ ticket.description.length > 120 ? '...' : '' }}
-                  </p>
-                  <span class="badge bg-success" *ngIf="ticket.status === 'Resolved' || ticket.status === 'Closed'">
-                    {{ ticket.status }}
-                  </span>
-                  <span class="badge bg-warning" *ngIf="ticket.status === 'In Progress'">In Progress</span>
-                  <span class="badge bg-secondary" *ngIf="ticket.status === 'Open'">Open</span>
-  
-                  <button class="btn btn-outline-primary btn-sm mt-2"
-                          *ngIf="ticket.status === 'Resolved' || ticket.status === 'Closed'"
-                          (click)="writeReview(ticket)">
-                    Write Review
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-  
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" (click)="closeModal()">
-            Close
-          </button>
-        </div>
-      </div>
+</div>
+
+<!-- Simple Modal -->
+<div class="overlay" *ngIf="showTicketsModal" (click)="closeModal()"></div>
+
+<div class="modal" *ngIf="showTicketsModal">
+  <div class="modal-header">
+    <h2>Tickets by {{ selectedAgent?.name }}</h2>
+    <button class="close-x" (click)="closeModal()">X</button>
+  </div>
+
+  <div class="modal-body">
+    <div *ngIf="selectedAgentTickets.length === 0" class="no-data">
+      No tickets found.
+    </div>
+
+    <div class="ticket-list" *ngFor="let ticket of selectedAgentTickets">
+      <strong>{{ ticket.title }}</strong>
+      <p>{{ ticket.description | slice:0:100 }}...</p>
+      <span class="tag" [class.tag-green]="ticket.status === 'Resolved'" 
+            [class.tag-yellow]="ticket.status === 'In Progress'">
+        {{ ticket.status }}
+      </span>
+      <button class="btn small green" 
+              *ngIf="ticket.status === 'Resolved'" 
+              (click)="writeReview(ticket)">Write Review</button>
     </div>
   </div>
+
+  <div class="modal-footer">
+    <button class="btn gray" (click)="closeModal()">Close</button>
+  </div>
+</div>

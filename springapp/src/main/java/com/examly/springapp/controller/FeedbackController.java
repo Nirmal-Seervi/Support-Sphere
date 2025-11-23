@@ -21,14 +21,13 @@ import com.examly.springapp.model.FeedbackResponseDto;
 import com.examly.springapp.service.FeedbackService;
 
 @RestController
-@RequestMapping("api/feedback")
 public class FeedbackController {
 
     @Autowired
     FeedbackService feedbackService;
 
    @PreAuthorize("hasRole('CLIENT')")
-    @PostMapping
+    @PostMapping("api/feedback")
     public ResponseEntity<FeedbackResponseDto> submitFeedback(
              @RequestBody CreateFeedbackRequestDTO request,
             @RequestParam(value = "userId", required = true) Long userId) {
@@ -38,11 +37,18 @@ public class FeedbackController {
         return ResponseEntity.ok(response);
     }
     
-    @GetMapping
+    @GetMapping("api/feedback")
     @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     public ResponseEntity<List<FeedbackResponseDto>> getMyFeedbacks(@RequestParam(value = "userId", required = true) Long userId) {
         System.out.println("-----------------------------------------------");
         return ResponseEntity.ok(feedbackService.getMyFeedbacks(userId));
+    }
+
+    @GetMapping("api/feedbacks")
+    @PreAuthorize("hasAnyRole('MANAGER')")
+    public ResponseEntity<List<Feedback>> getAllFeedbacks() {
+        System.out.println("-----------------------------------------------");
+        return ResponseEntity.ok(feedbackService.getAllFeedbacks());
     }
 
 

@@ -1,18 +1,126 @@
-Filter By: <select [(ngModel)]="selectedFilter">
-    <option *ngFor="let item of category" [value]="item">{{item}}</option>
-</select>
-<table>
-    <thead>
-        <th>UserName</th>
-        <th>FeedBack</th>
-        <th>Rating</th>
-        <th>Posted Date</th>
-        <th>Action</th>
-    </thead>
-    <tbody>
-        <tr *ngFor="let f of filteredFeedBacks">
-            <td>{{f.userId}}</td>
-        </tr>
-    </tbody>
-</table>
+<div class="feedback-container">
+  <h2 class="page-title">Customer Feedbacks</h2>
 
+  <!-- Filter Dropdown -->
+  <div class="filter-section">
+    <label class="filter-label">Filter By Category:</label>
+    <select [(ngModel)]="selectedFilter" (change)="filterByCategory()" class="filter-select">
+      <option value="">All Categories</option>
+      <option *ngFor="let item of category" [value]="item">{{ item }}</option>
+    </select>
+  </div>
+
+  <!-- Feedback Table -->
+  <div class="table-wrapper">
+    <table class="feedback-table">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Feedback</th>
+          <th>Rating</th>
+          <th>Posted Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let f of filteredFeedBacks">
+          <td><strong>User {{ f.user.username }}</strong></td>
+          <td class="feedback-text">{{ f.feedbackText }}</td>
+          <td>
+            <span class="rating-badge" [ngClass]="'rating-' + f.rating">
+              {{ f.rating }} Stars
+            </span>
+          </td>
+          <td>{{ f.date | date:'mediumDate' }}</td>
+          <td class="actions">
+            <button class="btn-user" 
+                    (click)="openDetailModal('user', f.user)">
+              Show User
+            </button>
+          
+            <button class="btn-ticket" 
+                    (click)="openDetailModal('ticket', f.ticket)">
+              Show Ticket
+            </button>
+          
+            <!-- Show Agent button only if ticket has an assigned agent -->
+            <button class="btn-agent" 
+                    (click)="openDetailModal('agent', f.ticket.supportAgent)"
+                    *ngIf="f.ticket?.supportAgent">
+              Show Agent
+            </button>
+          
+            <small *ngIf="!f.ticket?.supportAgent" class="text-muted">
+              No Agent Assigned
+            </small>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="no-data" *ngIf="filteredFeedBacks.length === 0">
+      No feedback found for the selected filter.
+    </div>
+  </div>
+</div>
+
+<!-- Reusable Detail Modal -->
+<div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+  <div class="modal-content large" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="closeModal()">×</button>
+    <h3>{{ modalTitle }}</h3>
+
+    <!-- USER DETAILS -->
+    <div *ngIf="modalType === 'user' && selectedData">
+      <p><strong>ID:</strong> {{ selectedData.userId }}</p>
+      <p><strong>Username:</strong> {{ selectedData.username }}</p>
+      <p><strong>Email:</strong> {{ selectedData.email }}</p>
+      <p><strong>Mobile:</strong> {{ selectedData.mobileNumber || 'N/A' }}</p>
+      <p><strong>Role:</strong> {{ selectedData.userRole }}</p>
+    </div>
+
+    <!-- TICKET DETAILS -->
+    <div *ngIf="modalType === 'ticket' && selectedData">
+      <p><strong>Ticket ID:</strong> #{{ selectedData.ticketId }}</p>
+      <p><strong>Title:</strong> {{ selectedData.title }}</p>
+      <p><strong>Description:</strong> {{ selectedData.description }}</p>
+      <p><strong>Category:</strong> {{ selectedData.issueCategory }}</p>
+      <p><strong>Priority:</strong> 
+        <span class="badge priority" [ngClass]="selectedData.priority.toLowerCase()">
+          {{ selectedData.priority }}
+        </span>
+      </p>
+      <p><strong>Status:</strong> 
+        <span class="badge status" 
+              [ngClass]="{
+                'open': selectedData.status === 'Open' || selectedData.status === 'In Progress',
+                'resolved': selectedData.status === 'Resolved' || selectedData.status === 'Closed'
+              }">
+          {{ selectedData.status }}
+        </span>
+      </p>
+      <p><strong>Created:</strong> {{ selectedData.createdDate | date:'medium' }}</p>
+      <p><strong>Resolved:</strong> {{ selectedData.resolutionDate | date:'medium' || 'Not Resolved' }}</p>
+    </div>
+
+    <!-- AGENT DETAILS (from ticket.supportAgent) -->
+    <div *ngIf="modalType === 'agent' && selectedData">
+      <p><strong>Agent ID:</strong> {{ selectedData.agentId }}</p>
+      <p><strong>Name:</strong> {{ selectedData.name }}</p>
+      <p><strong>Email:</strong> {{ selectedData.email }}</p>
+      <p><strong>Phone:</strong> {{ selectedData.phone || 'N/A' }}</p>
+      <p><strong>Experience:</strong> {{ selectedData.experience }} years</p>
+      <p><strong>Expertise:</strong> {{ selectedData.expertise }}</p>
+      <p><strong>Shift Timing:</strong> {{ selectedData.shiftTiming }}</p>
+      <p><strong>Status:</strong> 
+        <span [ngClass]="{'text-success': selectedData.status === 'Active', 'text-danger': selectedData.status !== 'Active'}">
+          {{ selectedData.status }}
+        </span>
+      </p>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-close" (click)="closeModal()">Close</button>
+    </div>
+  </div>
+</div>

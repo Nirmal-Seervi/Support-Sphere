@@ -17,19 +17,64 @@
     <p *ngIf="ticket.resolutionDate"><strong>Resolved On:</strong> {{ ticket.resolutionDate | date:'medium' }}</p>
   </div>
 
-  <!-- Agent Info -->
-  <div class="agent-card" *ngIf="agent && agent.name">
-    <h3>Assigned Agent</h3>
-    <p><strong>Name:</strong> {{ agent.name }}</p>
-    <p><strong>Email:</strong> {{ agent.email }}</p>
-    <p><strong>Phone:</strong> {{ agent.phone }}</p>
-    <p><strong>Expertise:</strong> {{ agent.expertise }}</p>
-  </div>
-
   <div class="feedback-action">
     <button class="feedback-btn" (click)="addFeedback(ticket.ticketId)">
       Give Feedback
     </button>
-  </div>
 
+    <!-- Resolve Button - Only show if not already resolved/closed -->
+    <button 
+      class="resolve-btn" 
+      (click)="openResolveModal()" 
+      [disabled]="ticket.status === 'Resolved' || ticket.status === 'Closed'"
+      [class.disabled]="ticket.status === 'Resolved' || ticket.status === 'Closed'">
+      Resolve Ticket
+    </button>
+  </div>
 </div>
+
+<!-- Resolve Modal -->
+<div class="modal" *ngIf="showResolveModal">
+  <div class="modal-content">
+    <h3>Resolve Ticket</h3>
+    <p>Are you satisfied with the resolution of this ticket?</p>
+
+    <div class="satisfaction-buttons">
+      <button class="btn-satisfied" 
+              [class.active]="tempSatisfied === true" 
+              (click)="tempSatisfied = true">
+        Satisfied
+      </button>
+      <button class="btn-not-satisfied" 
+              [class.active]="tempSatisfied === false" 
+              (click)="tempSatisfied = false">
+        Not Satisfied
+      </button>
+    </div>
+
+    <div class="form-group" style="margin-top: 20px;">
+      <label for="resolutionSummary"><strong>Resolution Summary <span style="color:red">*</span></strong></label>
+      <textarea 
+        id="resolutionSummary" 
+        [(ngModel)]="resolutionSummary" 
+        placeholder="Please describe how the issue was resolved..." 
+        rows="5" 
+        required 
+        style="width: 100%; padding: 10px; margin-top: 8px;">
+      </textarea>
+    </div>
+
+    <div class="modal-actions" style="margin-top: 20px;">
+      <button class="btn-cancel" (click)="closeResolveModal()">Cancel</button>
+      <button 
+        class="btn-submit" 
+        (click)="resolveTicket()" 
+        [disabled]="tempSatisfied === null || !resolutionSummary?.trim()">
+        Submit & Resolve
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Overlay -->
+<div class="modal-overlay" *ngIf="showResolveModal" (click)="closeResolveModal()"></div>

@@ -25,8 +25,8 @@ const routes: Routes = [
   {path:'managerNav',component:ManagernavComponent},
   {path:'manager/viewSupportAgent',component:ManagerViewAgentsComponent},
   {path:'manager/dashboard',component:ManagerDashboardComponent},
-  {path:'manager/addSupportAgent',component:SupportAgentManagementComponent},
-  {path:'manager/viewTicket', component:ManagerViewTicketsComponent},
+  {path:'manager/addSupportAgent/:id',component:SupportAgentManagementComponent},
+  {path:'manager/viewTickets', component:ManagerViewTicketsComponent},
   {path:'manager/viewFeedbacks',component:ManagerviewfeedbackComponent},
 
   {path:'clientNav',component:CliennavComponent},
@@ -34,8 +34,9 @@ const routes: Routes = [
   {path: 'tickets/:id/feedback',component: ClientpostfeedbackComponent},
   {path:'client/addTicket',component:TicketManagementComponent},
   {path:'client/feedbacks/:id',component:ClientviewfeedbackComponent},
-  {path:'view-client-tickets/:id',component:TicketDetailsComponent}
-  
+  {path:'view-client-tickets/:id',component:TicketDetailsComponent},
+
+  {path:'ticket-management/:id',component:TicketManagementComponent}
   
 
 

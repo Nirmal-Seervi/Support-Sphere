@@ -13,4 +13,5 @@ public interface TicketService {
     public Ticket deleteTicket(Long ticketId);
     public List<Ticket> getTicketsByAgentId(Long agentId);
     public List<Ticket> getTicketsByUserId(Long userId);
+    public Ticket assignAgent(Long agentId,Long ticketId);
 }

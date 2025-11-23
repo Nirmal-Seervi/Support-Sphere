@@ -35,4 +35,7 @@ export class TicketService {
   getTicketsByUserId(userId:number):Observable<Ticket[]>{
     return this.http.get<Ticket[]>(this.apiUrl+"/api/ticket"+"/"+userId)
   }
+  assignAgent(ticketId:number,agentId:number):Observable<any>{
+    return this.http.put<any>(this.apiUrl+"/api/ticket/assignAgent/"+ticketId+"/"+agentId,{})
+  }
 }

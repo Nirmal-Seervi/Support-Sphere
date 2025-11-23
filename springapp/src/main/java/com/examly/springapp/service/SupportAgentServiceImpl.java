@@ -1,5 +1,6 @@
 package com.examly.springapp.service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -64,6 +65,18 @@ public class SupportAgentServiceImpl  implements SupportAgentService{
             return agent;
        }
        return null;
+    }
+
+    @Override
+    public List<SupportAgent> getAllAvailableSupportAgents() {
+        List<SupportAgent> availableAgents = new ArrayList<>();
+        List<SupportAgent> allAgents = supportAgentRepo.findAll();
+        for(SupportAgent sa : allAgents){
+            if(sa.getStatus().equals("Active")){
+                availableAgents.add(sa);
+            }
+        } 
+        return availableAgents;
     }
 
 }
