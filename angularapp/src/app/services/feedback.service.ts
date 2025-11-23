@@ -15,28 +15,18 @@ export class FeedbackService {
   constructor(private httpClient:HttpClient) { }
 
 
-  submitFeedback(feedback: CreateFeedbackRequest, userId: number): Observable<FeedbackResponse> {
-    console.log("hiii")
-    console.log(feedback)
-    return this.httpClient.post<FeedbackResponse>(`${this.apiUrl}/api/feedback?userId=${userId}`, feedback);
-    
+  sendFeedback(feedback:Feedback):Observable<Feedback>{
+    return this.httpClient.post<Feedback>(this.apiUrl+"/api/feedback",feedback);
   }
 
-  getAllFeedbacksByUserId(userId: number): Observable<FeedbackResponse[]> {
-    console.log("jiii")
-    return this.httpClient.get<FeedbackResponse[]>(`${this.apiUrl}/api/feedback?userId=${userId}`);
+  getAllFeedbacksByUserId(userId:number):Observable<Feedback[]>{
+    return this.httpClient.get<Feedback[]>(this.apiUrl+"/api/feedback"+"/"+userId);
   }
-
-  
-
   deleteFeedback(feedbackId:number):Observable<void>{
-    return this.httpClient.delete<void>(this.apiUrl+"/"+feedbackId);
+    return this.httpClient.delete<void>(this.apiUrl+"/api/feedback"+"/"+feedbackId);
   }
-
-
-
-  getAllFeedbacks(): Observable<FeedbackResponse[]> {
-    return this.httpClient.get<FeedbackResponse[]>(this.apiUrl+"/api/feedback");
+  getFeedbacks():Observable<Feedback[]>{
+    return this.httpClient.get<Feedback[]>(this.apiUrl+"/api/feedback");
   }
 
 

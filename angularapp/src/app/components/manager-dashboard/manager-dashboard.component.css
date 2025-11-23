@@ -1,0 +1,79 @@
+/* =========
+   Table Container
+   ========= */
+   table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 0.95rem;
+    color: #1f2937;
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+  
+  /* =========
+     Header Styling
+     ========= */
+  thead {
+    background-color: #2563eb; /* Primary blue */
+    color: #fff;
+    text-align: left;
+  }
+  
+  thead th {
+    padding: 12px 16px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  
+  /* =========
+     Rows & Cells
+     ========= */
+  tr {
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  td {
+    padding: 12px 16px;
+    vertical-align: middle;
+  }
+  
+  /* =========
+     Hover Effect
+     ========= */
+  tr:hover {
+    background-color: #f9fafb;
+    transition: background-color 0.15s ease-in-out;
+  }
+  
+  /* =========
+     Responsive Design
+     ========= */
+  @media (max-width: 640px) {
+    table {
+      font-size: 0.85rem;
+    }
+    thead th,
+    td {
+      padding: 8px 10px;
+    }
+  }
+  
+  /* =========
+     Optional: Zebra Striping
+     ========= */
+  tr:nth-child(even) {
+    background-color: #f3f4f6;
+  }
+  
+  /* =========
+     Accessibility Focus
+     ========= */
+  tr:focus-within {
+    outline: 2px solid #2563eb;
+    outline-offset: -2px;
+  }

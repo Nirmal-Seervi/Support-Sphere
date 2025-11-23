@@ -1,24 +1,174 @@
-.form-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-    gap: 16px;
+/* ===== Color System (Monochrome Blues) ==================================== */
+:root {
+  --aero: #7cb9e8;       /* Aero */
+  --baby-blue: #89cff0;  /* Baby Blue */
+  --blue-50: #f4faff;
+  --blue-100: #eaf6ff;
+  --blue-200: #d8efff;
+  --blue-300: #b7dcff;
+  --blue-600: #2f6ca8;
+  --blue-700: #1f5f99;
+  --text: #203a4c;
+  --white: #ffffff;
+}
+
+/* ===== Form Container ===================================================== */
+.agent-form {
+  width: 100%;
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 24px;
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 16px 44px rgba(32, 58, 76, 0.18);
+  border: 1px solid rgba(92, 142, 186, 0.18);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Group spacing */
+.form-field {
+  display: grid;
+  gap: 8px;              /* spacing between label, input, error */
+  margin-bottom: 18px;   /* space between fields */
+}
+
+/* Labels */
+.form-field label {
+  font-weight: 700;
+  color: var(--blue-700);
+}
+
+/* Inputs, selects, textareas */
+.form-field input,
+.form-field select,
+.form-field textarea {
+  background: var(--blue-100);
+  border: 2px solid var(--blue-300);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+/* Placeholder color */
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: #5c7d94;
+}
+
+/* Focus ring (accessible) */
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  background: var(--blue-200);
+  border-color: var(--aero);
+  box-shadow: 0 0 0 4px rgba(124, 185, 232, 0.25);
+}
+
+/* Number input – remove spinners for cleaner look (optional) */
+.form-field input[type="number"]::-webkit-outer-spin-button,
+.form-field input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.form-field input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Select styling */
+.form-field select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--blue-700) 50%),
+    linear-gradient(135deg, var(--blue-700) 50%, transparent 50%),
+    linear-gradient(to right, transparent, transparent);
+  background-position:
+    calc(100% - 18px) calc(50% - 5px),
+    calc(100% - 12px) calc(50% - 5px),
+    calc(100% - 2.4em) 50%;
+  background-size: 6px 6px, 6px 6px, 1px 1.5em;
+  background-repeat: no-repeat;
+}
+
+/* Textarea */
+.form-field textarea {
+  resize: vertical;
+}
+
+/* Errors */
+.error {
+  display: inline-block;
+  font-size: 0.84rem;
+  color: #234b6b; /* monochrome error text */
+  font-weight: 600;
+}
+
+/* Optional: visually mark invalid inputs (works when Angular adds classes) */
+.form-field input.ng-invalid.ng-touched,
+.form-field select.ng-invalid.ng-touched,
+.form-field textarea.ng-invalid.ng-touched {
+  border-color: var(--blue-700);
+  box-shadow: 0 0 0 4px rgba(31, 95, 153, 0.18);
+}
+
+/* ===== Actions ============================================================ */
+.actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 8px;
+}
+
+.actions button {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-weight: 800;
+  color: var(--white);
+  background: var(--blue-700);
+  box-shadow: 0 10px 24px rgba(47, 108, 168, 0.30);
+  transition: transform 0.06s ease, background 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.actions button:hover {
+  background: var(--aero);
+  box-shadow: 0 14px 30px rgba(124, 185, 232, 0.45);
+  filter: brightness(1.02);
+}
+
+.actions button:active {
+  transform: translateY(1px);
+}
+
+.actions button:disabled {
+  background: #6f9fc6;
+  opacity: 0.85;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Danger button (if you re-enable it later) */
+.actions .danger {
+  background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+}
+
+/* ===== Layout & Responsive =============================================== */
+@media (min-width: 640px) {
+  /* Put related fields side by side easily using nth-child groups if desired,
+     but keeping concept intact, we keep single-column for clarity. */
+}
+
+@media (max-width: 480px) {
+  .agent-form {
+    padding: 18px;
+    border-radius: 12px;
   }
-  
-  .avatar-wrapper .avatar {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid #ddd;
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    transition: all 0.2s;
-  }
-  
-  .avatar-wrapper .avatar:hover {
-    border-color: #007bff;
-    box-shadow: 0 4px 12px rgba(0,123,255,0.3);
-  }
+}
+
+/* ===== Subtle page backdrop (optional; keeps concept) ===================== */
+body {
+  background: linear-gradient(135deg, var(--aero), var(--baby-blue));
+}

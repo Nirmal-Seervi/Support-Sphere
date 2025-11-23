@@ -27,12 +27,15 @@ public class FeedbackController {
     @Autowired
     FeedbackService feedbackService;
 
-   @PreAuthorize("hasRole('CLIENT')")
-    @PostMapping
-    public ResponseEntity<FeedbackResponseDto> submitFeedback(
-             @RequestBody CreateFeedbackRequestDTO request,
-            @RequestParam(value = "userId", required = true) Long userId) {
-                System.out.println(userId);
+    @PreAuthorize("hasRole('CLIENT')")
+    @PostMapping("api/feedback")
+    public ResponseEntity<?> addFeedback(@RequestBody Feedback feedback){
+        try {
+            return new ResponseEntity<>(feedbackService.createFeedback(feedback),HttpStatusCode.valueOf(201));
+            
+        } catch (Exception e) {
+            return new ResponseEntity<>(HttpStatusCode.valueOf(409));
+        }
 
         FeedbackResponseDto response = feedbackService.createFeedback(request, userId);
         return ResponseEntity.ok(response);
@@ -68,6 +71,7 @@ public class FeedbackController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
+
     @PreAuthorize("hasRole('CLIENT')")
     @GetMapping("api/feedback/user/{userId}")
     public ResponseEntity<?> getFeedbackByUserId(@PathVariable long userId){

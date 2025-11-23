@@ -1,1 +1,15 @@
-<p>manager-dashboard works!</p>
+<table>
+    <thead>
+        <th>Ticket Id</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Satisfaction</th>
+    </thead>
+    <tr *ngFor="let t of tickets">
+        <td>{{t.ticketId}}</td>
+        <td>{{t.title}}</td>
+        <td>{{t.status}}</td>
+        <td>{{t.satisfied}}</td>
+
+    </tr>
+</table>

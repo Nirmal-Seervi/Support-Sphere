@@ -21,9 +21,9 @@ public class TicketController {
     @Autowired
     TicketService ticketService;
     
-   @PreAuthorize("hasRole('CLIENT')")
-    @PostMapping("api/ticket/user/{userId}")
-    public ResponseEntity<Ticket> addTicket(@RequestBody Ticket ticket,@PathVariable Long userId){
+    @PreAuthorize("hasRole('CLIENT')")
+    @PostMapping(path = "api/ticket",consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Ticket> addTicket(@RequestBody Ticket ticket){
         try {
             System.out.println(userId);
             return new ResponseEntity<>(ticketService.addTicket(ticket,userId),HttpStatusCode.valueOf(201));
@@ -33,7 +33,7 @@ public class TicketController {
         }
     }
     @GetMapping("api/ticket")
-   @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
+    @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     public ResponseEntity<?> getAllTickets(){
         try {
             
