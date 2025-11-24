@@ -1,5 +1,5 @@
 package com.examly.springapp.controller;
-
+ 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -11,34 +11,34 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
-
+ 
 import com.examly.springapp.model.Ticket;
 import com.examly.springapp.service.TicketService;
-
+ 
 @RestController
 public class TicketController {
-
+ 
     @Autowired
     TicketService ticketService;
-    
-    @PreAuthorize("hasRole('CLIENT')")
-    @PostMapping(path = "api/ticket",consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Ticket> addTicket(@RequestBody Ticket ticket){
+   
+   @PreAuthorize("hasRole('CLIENT')")
+    @PostMapping("api/ticket/user/{userId}")
+    public ResponseEntity<Ticket> addTicket(@RequestBody Ticket ticket,@PathVariable Long userId){
         try {
             System.out.println(userId);
             return new ResponseEntity<>(ticketService.addTicket(ticket,userId),HttpStatusCode.valueOf(201));
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatusCode.valueOf(400));
-            
+           
         }
     }
     @GetMapping("api/ticket")
-    @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
+   @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     public ResponseEntity<?> getAllTickets(){
         try {
-            
+            System.out.println("what happend");
             return new ResponseEntity<>( ticketService.getAllTickets(), HttpStatusCode.valueOf(200));
-            
+           
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatusCode.valueOf(400));
         }
@@ -88,6 +88,6 @@ public class TicketController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
-
-
+ 
+ 
 }

@@ -4,31 +4,31 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 import org.springframework.stereotype.Service;
-
+ 
 import io.github.cdimascio.dotenv.Dotenv;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm; 
-
+import io.jsonwebtoken.SignatureAlgorithm;
+ 
 @Service
 public class JwtUtils {
     private String secretKey;
-
+ 
     public JwtUtils(){
         Dotenv dotenv = Dotenv.load();
         this.secretKey = dotenv.get("SECRET_KEY");
     }
-    
+   
     public String generateToken(String email, String userRole, long userId) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("role","ROLE_"+userRole);
         claims.put("userId", userId);
-
+ 
         return Jwts.builder()
                 .setClaims(claims)
                 .setSubject(email)
                 .setIssuedAt(new Date(System.currentTimeMillis()))
-                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60)) 
+                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60))
                 .signWith(SignatureAlgorithm.HS256,secretKey)
                 .compact();
     }

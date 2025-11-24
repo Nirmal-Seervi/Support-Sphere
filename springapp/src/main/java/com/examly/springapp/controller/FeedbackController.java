@@ -1,7 +1,7 @@
 package com.examly.springapp.controller;
-
+ 
 import java.util.List;
-
+ 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -14,64 +14,60 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
+ 
 import com.examly.springapp.model.CreateFeedbackRequestDTO;
 import com.examly.springapp.model.Feedback;
 import com.examly.springapp.model.FeedbackResponseDto;
 import com.examly.springapp.service.FeedbackService;
-
+ 
 @RestController
 @RequestMapping("api/feedback")
 public class FeedbackController {
-
+ 
     @Autowired
     FeedbackService feedbackService;
-
-    @PreAuthorize("hasRole('CLIENT')")
-    @PostMapping("api/feedback")
-    public ResponseEntity<?> addFeedback(@RequestBody Feedback feedback){
-        try {
-            return new ResponseEntity<>(feedbackService.createFeedback(feedback),HttpStatusCode.valueOf(201));
-            
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatusCode.valueOf(409));
-        }
-
+ 
+   @PreAuthorize("hasRole('CLIENT')")
+    @PostMapping
+    public ResponseEntity<FeedbackResponseDto> submitFeedback(
+             @RequestBody CreateFeedbackRequestDTO request,
+            @RequestParam(value = "userId", required = true) Long userId) {
+                System.out.println(userId);
+ 
         FeedbackResponseDto response = feedbackService.createFeedback(request, userId);
         return ResponseEntity.ok(response);
     }
-    
+   
     @GetMapping
     @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     public ResponseEntity<List<FeedbackResponseDto>> getMyFeedbacks(@RequestParam(value = "userId", required = true) Long userId) {
         System.out.println("-----------------------------------------------");
         return ResponseEntity.ok(feedbackService.getMyFeedbacks(userId));
     }
-
-
-
+ 
+ 
+ 
     @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     @GetMapping("api/feedback/{feedbackId}")
     public ResponseEntity<?> getFeedbackById(@PathVariable long feedbackId){
         try {
             return new ResponseEntity<>(feedbackService.getFeedbackById(feedbackId),HttpStatusCode.valueOf(200));
-            
+           
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
-
+ 
     @PreAuthorize("hasRole('CLIENT')")
     @DeleteMapping("api/feedback/{feedbackId}")
     public ResponseEntity<?> deleteFeedbackById(@PathVariable long feedbackId){
         try {
             return new ResponseEntity<>(feedbackService.deleteFeedback(feedbackId),HttpStatusCode.valueOf(200));
-            
+           
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
-
     @PreAuthorize("hasRole('CLIENT')")
     @GetMapping("api/feedback/user/{userId}")
     public ResponseEntity<?> getFeedbackByUserId(@PathVariable long userId){
@@ -83,5 +79,5 @@ public class FeedbackController {
         }
     }
  
-
+ 
 }
