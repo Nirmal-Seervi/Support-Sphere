@@ -30,7 +30,6 @@ public class SupportAgentController {
     @PostMapping("/api/supportAgent") 
     public ResponseEntity<?> addSupportAgent(@RequestBody SupportAgent supportAgent) {
         try {
-            System.out.println("check");
             return new ResponseEntity<>(supportAgentService.addSupportAgent(supportAgent), HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.CONFLICT);
@@ -38,10 +37,9 @@ public class SupportAgentController {
     }
 
    @PreAuthorize("hasAnyRole('MANAGER')")
-    @GetMapping("/api/supportAgent/{agentId") 
+    @GetMapping("/api/supportAgent/{agentId}") 
     public ResponseEntity<SupportAgent> getSupportAgentById(@PathVariable Long agentId) {
         try {
-            System.out.println("---------------------------------------");
             return new ResponseEntity<>(supportAgentService.getSupportAgentById(agentId), HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
@@ -52,7 +50,6 @@ public class SupportAgentController {
     @GetMapping("/api/supportAgent")
     public ResponseEntity<List<SupportAgent>> getAllSupportAgent() {
         try {
-            System.out.println("-------------------------------------");
             return new ResponseEntity<>(supportAgentService.getAllSupportAgents(), HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
@@ -63,7 +60,6 @@ public class SupportAgentController {
     @GetMapping("/api/availableSupportAgent")
     public ResponseEntity<List<SupportAgent>>getAllAvailableSupportAgent() {
         try {
-            System.out.println("-----------------------------------------------------------------------");
             return new ResponseEntity<>(supportAgentService.getAllAvailableSupportAgents(), HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
@@ -71,9 +67,10 @@ public class SupportAgentController {
     }
 
     @PreAuthorize("hasRole('MANAGER')")
-    @PutMapping("/api/supportAgent/{agentId") 
+    @PutMapping("/api/supportAgent/{agentId}") 
     public ResponseEntity<?> updateSupportAgent(@PathVariable Long agentId, @RequestBody SupportAgent supportAgent) {
         try {
+            System.out.println("--------------------------------------------------");
             return new ResponseEntity<>(supportAgentService.updateSupportAgent(agentId, supportAgent), HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
@@ -81,9 +78,10 @@ public class SupportAgentController {
     }
 
     @PreAuthorize("hasRole('MANAGER')")
-    @DeleteMapping("/api/supportAgent/{agentId") 
+    @DeleteMapping("/api/supportAgent/{agentId}") 
     public ResponseEntity<?> deleteSupportAgent(@PathVariable Long agentId) {
         try {
+            System.out.println("--------------------------------------------------");
             return new ResponseEntity<>(supportAgentService.deleteSupportAgent(agentId), HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);

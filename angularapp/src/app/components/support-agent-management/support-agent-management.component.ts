@@ -82,12 +82,12 @@ export class SupportAgentManagementComponent implements OnInit {
     });
   }
 
-  deleteSupportAgents() {
-    if (!this.id) return;
-    if (confirm('Are you sure you want to delete this agent?')) {
-      this.service.deleteAgent(this.id).subscribe(() => {
-        this.route.navigateByUrl('');
-      });
-    }
-  }
+  // deleteSupportAgents() {
+  //   if (!this.id) return;
+  //   if (confirm('Are you sure you want to delete this agent?')) {
+  //     this.service.deleteAgent(this.id).subscribe(() => {
+  //       this.route.navigateByUrl('');
+  //     });
+  //   }
+  // }
 }
