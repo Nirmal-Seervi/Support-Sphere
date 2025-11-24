@@ -35,12 +35,30 @@ export class SupportAgentManagementComponent implements OnInit {
  
   ngOnInit(): void {
     const idParam = this.active.snapshot.params['id'];
-    if (idParam != null) {
-      this.id = +idParam;
-      this.service.getAgentById(this.id).subscribe((data: SupportAgent) => {
-        this.updateSupportAgents();
-      });
-    }
+    if (!idParam) return;
+  
+    this.id = +idParam;
+  
+    this.service.getAgentById(this.id).subscribe({
+      next: (agent) => {
+        const formattedDate = agent.addedDate
+          ? new Date(agent.addedDate).toISOString().split('T')[0]
+          : '';
+  
+        this.supportAgentForm.reset({
+          name: agent.name ?? '',
+          email: agent.email ?? '',
+          phone: agent.phone ?? '',
+          expertise: agent.expertise ?? '',
+          experience: agent.experience ?? '',
+          status: agent.status ?? '',
+          addedDate: formattedDate,
+          shiftTiming: agent.shiftTiming ?? '',
+          remarks: agent.remarks ?? ''
+        });
+      },
+      error: () => alert('Failed to load agent')
+    });
   }
  
  
@@ -50,7 +68,7 @@ export class SupportAgentManagementComponent implements OnInit {
     }
     this.service.addAgent(this.supportAgentForm.value).subscribe(data => {
       console.log(data);
-      this.route.navigateByUrl('viewSupportAgent');
+      this.route.navigateByUrl('manager/viewSupportAgent');
     });
   }
  
@@ -60,16 +78,16 @@ export class SupportAgentManagementComponent implements OnInit {
       return;
     }
     this.service.updateAgent(this.id, this.supportAgentForm.value).subscribe(() => {
-      this.route.navigateByUrl('viewSupportAgent');
+      this.route.navigateByUrl('manager/viewSupportAgent');
     });
   }
 
-  deleteSupportAgents() {
-    if (!this.id) return;
-    if (confirm('Are you sure you want to delete this agent?')) {
-      this.service.deleteAgent(this.id).subscribe(() => {
-        this.route.navigateByUrl('');
-      });
-    }
-  }
+  // deleteSupportAgents() {
+  //   if (!this.id) return;
+  //   if (confirm('Are you sure you want to delete this agent?')) {
+  //     this.service.deleteAgent(this.id).subscribe(() => {
+  //       this.route.navigateByUrl('');
+  //     });
+  //   }
+  // }
 }

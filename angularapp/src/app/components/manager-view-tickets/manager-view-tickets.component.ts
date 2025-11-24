@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { SupportAgent } from 'src/app/models/support-agent.model';
 import { Ticket } from 'src/app/models/ticket.model';
+import { SupportAgentService } from 'src/app/services/support-agent.service';
 import { TicketService } from 'src/app/services/ticket.service';
  
 @Component({
@@ -12,15 +15,55 @@ export class ManagerViewTicketsComponent implements OnInit{
   search:string
   tickets:Ticket[]=[]
   filteredTicket:Ticket[]=[]
-  constructor(private service:TicketService){}
+
+  showAssignModal = false;
+  selectedTicketId: number | null = null;
+  selectedAgentId: number | null = null;
+
+
+  agents : SupportAgent[] = []
+  isAssigned = false
+
+
+  constructor(private service:TicketService, private agentService:SupportAgentService, private router:Router){}
   ngOnInit(): void {
     this.service.getAllTickets().subscribe(data=>{
+      console.log("jiiiii")
       this.tickets=data
       this.filteredTicket=data
     })
+    this.agentService.getAllAvailableAgents().subscribe(data=>{
+      console.log("hiiiii")
+      console.log(data);
+      this.agents = data;
+    })
   }
+
   searchByTitleOrIssue(){
     this.filteredTicket=this.tickets.filter(t=>t.title.toLowerCase().includes(this.search)||t.issueCategory.toLowerCase().includes(this.search))
+  }
+
+
+  assignTicket(ticketId: number) {
+    this.selectedTicketId = ticketId;
+    console.log(ticketId)
+    this.showAssignModal = true;
+    this.selectedAgentId = null;
+  }
+  
+  assignAgent(agentId: number) {
+    const ticket = this.filteredTicket.find(t => t.ticketId === this.selectedTicketId);
+    this.selectedAgentId = agentId;
+    this.showAssignModal = false;
+    console.log(agentId)
+    this.service.assignAgent(this.selectedTicketId,agentId).subscribe(data=>{
+      console.log(data);
+      this.isAssigned = true;
+    })
+  }
+  
+  closeModal() {
+    this.showAssignModal = false;
   }
 }
  

@@ -1,6 +1,3 @@
-
-  
-  
 <div class="ticket-container">
   <h2>Your Tickets</h2>
 
@@ -45,6 +42,7 @@
       <td>
         <button (click)="editTicket(ticket.ticketId)">Edit</button>
         <button (click)="deleteTicket(ticket.ticketId)">Delete</button>
+        <button (click)="viewTicketDetails(ticket.ticketId)">view Ticket Details </button>
         <button *ngIf="ticket.agentId && ticket.agentId !== 0" (click)="viewAgent(ticket.agentId)">View Agent</button>
       </td>
     </tr>

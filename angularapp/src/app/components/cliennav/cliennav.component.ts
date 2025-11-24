@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { Router } from '@angular/router';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-cliennav',
@@ -7,9 +8,6 @@ import { Router } from '@angular/router';
   styleUrls: ['./cliennav.component.css']
 })
 export class CliennavComponent {
-  
-
-
 
   feedbackDropdown = false;
 
@@ -17,11 +15,11 @@ export class CliennavComponent {
   clientName: string = " ";
   role: string = " ";
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private authService:AuthService) {}
 
   ngOnInit(): void {
     // Fetch client name and role from localStorage (set during login)
-    this.clientName = localStorage.getItem('clientName') || 'Clientname';
+    this.clientName = localStorage.getItem('username').split('@')[0] || 'Clientname';
     this.role = localStorage.getItem('role') || 'Client';
   }
 
@@ -32,7 +30,7 @@ export class CliennavComponent {
   }
 
   navigateToHome(){
-    this.router.navigateByUrl('client/home')
+    this.router.navigateByUrl('/clientNav')
   }
 
   navigateToTickets() {
@@ -40,13 +38,12 @@ export class CliennavComponent {
     }
 
   navigateToAgents() {
-      this.router.navigateByUrl('client/agentsview');
+      this.router.navigateByUrl('client/ticketsview');
       }
-
-  navigateToFeedback() 
-  {
-      this.router.navigateByUrl('client/feedbacks');
-  }
+    navigateToFeedback() {
+       console.log(this.authService.getAuthenticatedUserId());
+        this.router.navigateByUrl('client/feedbacks/'+this.authService.getAuthenticatedUserId());
+        }
       
 
   ticketsDropdown : boolean= false;

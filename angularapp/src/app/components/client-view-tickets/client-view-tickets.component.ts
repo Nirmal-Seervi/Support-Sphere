@@ -51,7 +51,7 @@ export class ClientViewTicketsComponent implements OnInit{
 
       editTicket(ticketId: number){
 
-        this.router.navigate(['/ticket-management',ticketId]);
+        this.router.navigateByUrl('/ticket-management/'+ticketId)
         
       }
 
@@ -76,9 +76,13 @@ export class ClientViewTicketsComponent implements OnInit{
       
 
 
+  
       
  viewAgent(agentId: number) {
   this.router.navigate(['/supportedagents', agentId]);
+}
+viewTicketDetails(ticketId:number){
+  this.router.navigate(['/view-client-tickets',ticketId]);
 }
 
 

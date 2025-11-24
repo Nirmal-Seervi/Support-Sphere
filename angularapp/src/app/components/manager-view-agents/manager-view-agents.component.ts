@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { SupportAgent } from 'src/app/models/support-agent.model';
 import { SupportAgentService } from 'src/app/services/support-agent.service';
+import Swal from 'sweetalert2'; // Import SweetAlert2
 
 @Component({
   selector: 'app-manager-view-agents',
@@ -9,62 +10,98 @@ import { SupportAgentService } from 'src/app/services/support-agent.service';
   styleUrls: ['./manager-view-agents.component.css']
 })
 export class ManagerViewAgentsComponent implements OnInit {
-  // id: number;
-  
-  filteredAgents:SupportAgent[]=[]
-  agents:SupportAgent[]=[]
-  search:string
-  selectedStatus:string="All"
-  Status=['Active','Inactive','All']
-  constructor(private service:SupportAgentService, private route: Router){}
+  filteredAgents: SupportAgent[] = [];
+  agents: SupportAgent[] = [];
+  search: string = '';
+  selectedStatus: string = 'All';
+  Status = ['Available', 'Unavailable', 'All'];
+
+  constructor(
+    private service: SupportAgentService,
+    private router: Router
+  ) {}
+
   ngOnInit(): void {
-    this.service.getAllAgents().subscribe(data=>{
-      this.filteredAgents=data
-      this.agents=data
-    })
+    this.service.getAllAgents().subscribe(data => {
+      this.agents = data;
+      this.filteredAgents = [...this.agents]; // initial copy
+    });
   }
 
-  searchByNameOrExpertise(){
-    this.filteredAgents=this.agents.filter(p=>p.name.toLowerCase().includes(this.search.toLowerCase())||p.expertise.toLowerCase().includes(this.search.toLowerCase()))
-  }
-  filterByStatus(){
-    if(this.selectedStatus==="All")
-    this.filteredAgents=[...this.agents]
-    else{
-      this.filteredAgents=this.agents.filter(a=>a.status===this.selectedStatus)
+  searchByNameOrExpertise() {
+    const query = this.search.toLowerCase().trim();
+    if (!query) {
+      this.filteredAgents = [...this.agents];
+    } else {
+      this.filteredAgents = this.agents.filter(agent =>
+        agent.name.toLowerCase().includes(query) ||
+        agent.expertise.toLowerCase().includes(query)
+      );
     }
-
-    
+    this.filterByStatus(); // re-apply status filter after search
   }
 
-  deleteSupportAgents(id: number) {
-    if (!id) return;
-    if (confirm('Are you sure you want to delete this agent?')) {
-      this.service.deleteAgent(id).subscribe(() => {
-        this.route.navigateByUrl('viewSupportAgent');
-      });
+  filterByStatus() {
+    if (this.selectedStatus === 'All') {
+      this.filteredAgents = this.search
+        ? this.agents.filter(agent =>
+            agent.name.toLowerCase().includes(this.search.toLowerCase()) ||
+            agent.expertise.toLowerCase().includes(this.search.toLowerCase())
+          )
+        : [...this.agents];
+    } else {
+      this.filteredAgents = this.agents.filter(agent =>
+        agent.status === this.selectedStatus &&
+        (this.search
+          ? agent.name.toLowerCase().includes(this.search.toLowerCase()) ||
+            agent.expertise.toLowerCase().includes(this.search.toLowerCase())
+          : true)
+      );
     }
   }
 
-  toggleFunction(a:SupportAgent){
-    if(a.status === "Active"){
-      a.status = 'Inactive';
-    }
-    else if(a.status ==="Inactive")
-    {
-      a.status = 'Active'
-    }
+  editAgent(agentId: number) {
+    this.router.navigate(['/manager/addSupportAgent', agentId]);
   }
 
-  // In your component.ts file
+  // Beautiful SweetAlert2 Confirmation
+  deleteAgent(agentId: number) {
+    if (!agentId) return;
 
-selectedAgentForView: SupportAgent | null = null;
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You want to delete this support agent? This action cannot be undone!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: 'Yes, delete it!',
+      cancelButtonText: 'Cancel',
+      reverseButtons: true,
+      backdrop: true,
+      allowOutsideClick: () => !Swal.isLoading()
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.service.deleteAgent(agentId).subscribe({
+          next: () => {
+            // Remove from local arrays
+            this.agents = this.agents.filter(a => a.agentId !== agentId);
+            this.filteredAgents = this.filteredAgents.filter(a => a.agentId !== agentId);
 
-openViewModal(agent: SupportAgent) {
-  this.selectedAgentForView = agent;
-}
-
-closeViewModal() {
-  this.selectedAgentForView = null;
-}
+            Swal.fire({
+              title: 'Deleted!',
+              text: 'Support agent has been deleted successfully.',
+              icon: 'success',
+              timer: 2000,
+              showConfirmButton: false
+            });
+          },
+          error: (err) => {
+            Swal.fire('Error!', 'Failed to delete agent. Please try again.', 'error');
+            console.error(err);
+          }
+        });
+      }
+    });
+  }
 }

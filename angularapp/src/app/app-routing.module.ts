@@ -8,19 +8,37 @@ import { SupportedAgentsComponent } from './components/supported-agents/supporte
 import { ManagernavComponent } from './components/managernav/managernav.component';
 import { CliennavComponent } from './components/cliennav/cliennav.component';
 import { ManagerViewAgentsComponent } from './components/manager-view-agents/manager-view-agents.component';
-import { TicketManagementComponent } from './components/ticket-management/ticket-management.component';
 import { ClientViewTicketsComponent } from './components/client-view-tickets/client-view-tickets.component';
+import { ManagerDashboardComponent } from './components/manager-dashboard/manager-dashboard.component';
+import { ManagerViewTicketsComponent } from './components/manager-view-tickets/manager-view-tickets.component';
+import { ManagerviewfeedbackComponent } from './components/managerviewfeedback/managerviewfeedback.component';
+import { TicketManagementComponent } from './components/ticket-management/ticket-management.component';
+import { ClientpostfeedbackComponent } from './components/clientpostfeedback/clientpostfeedback.component';
+import { ClientviewfeedbackComponent } from './components/clientviewfeedback/clientviewfeedback.component';
+import { TicketDetailsComponent } from './components/ticket-details/ticket-details.component';
+
 const routes: Routes = [
   {path:'',component:LoginComponent},
   {path:'home',component:HomePageComponent},
   {path:'register',component:SignupComponent},
-  {path:'viewSupportAgent',component:ManagerViewAgentsComponent},
+
   {path:'managerNav',component:ManagernavComponent},
+  {path:'manager/viewSupportAgent',component:ManagerViewAgentsComponent},
+  {path:'manager/dashboard',component:ManagerDashboardComponent},
+  {path:'manager/addSupportAgent',component:SupportAgentManagementComponent},
+  {path:'manager/addSupportAgent/:id',component:SupportAgentManagementComponent},
+  {path:'manager/viewTickets', component:ManagerViewTicketsComponent},
+  {path:'manager/viewFeedbacks',component:ManagerviewfeedbackComponent},
+
   {path:'clientNav',component:CliennavComponent},
-  {path:'support-agent',component:SupportAgentManagementComponent},
-  {path: 'support-agent/:id', component: SupportAgentManagementComponent},
-  {path: 'create-ticket',component: TicketManagementComponent},
-  {path: 'view-tickets',component:ClientViewTicketsComponent}
+  {path:'client/ticketsview',component:ClientViewTicketsComponent},
+  {path: 'tickets/:id/feedback',component: ClientpostfeedbackComponent},
+  {path:'client/addTicket',component:TicketManagementComponent},
+  {path:'client/feedbacks/:id',component:ClientviewfeedbackComponent},
+  {path:'view-client-tickets/:id',component:TicketDetailsComponent},
+
+  {path:'ticket-management/:id',component:TicketManagementComponent}
+  
 
 
 ];

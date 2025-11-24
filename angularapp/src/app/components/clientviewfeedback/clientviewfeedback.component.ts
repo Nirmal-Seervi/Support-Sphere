@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { FeedbackResponse } from 'src/app/models/feedback-response';
 import { Feedback } from 'src/app/models/feedback.model';
 import { FeedbackService } from 'src/app/services/feedback.service';
 
@@ -10,7 +11,7 @@ import { FeedbackService } from 'src/app/services/feedback.service';
 })
 export class ClientviewfeedbackComponent implements OnInit {
 
-  feedbackList: Feedback[] = [];
+  feedbackList: FeedbackResponse[] = [];
   isLoading = true;
 
   constructor(
@@ -21,16 +22,19 @@ export class ClientviewfeedbackComponent implements OnInit {
 
   ngOnInit(): void {
     const userId = this.route.snapshot.params['id'];
+    console.log(userId)
     if (userId) {
       this.feedbackService.getAllFeedbacksByUserId(+userId).subscribe(data => {
+        console.log(userId)
         this.feedbackList = data;
         this.isLoading = false;
       });
     } else {
-      this.feedbackService.getFeedbacks().subscribe(data => {
-        this.feedbackList = data;
-        this.isLoading = false;
-      });
+      // this.feedbackService.getAllFeedbacks().subscribe(data => {
+      //   this.feedbackList = data;
+      //   this.isLoading = false;
+      // });
+      this.isLoading = false;
     }
   }
 
