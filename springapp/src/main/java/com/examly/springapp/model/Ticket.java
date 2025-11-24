@@ -37,7 +37,7 @@ public class Ticket {
     
     
     @ManyToOne
-    @JoinColumn(name="agent_id",nullable = false)
+    @JoinColumn(name="agent_id",nullable = true)
     private SupportAgent supportAgent;
 
 

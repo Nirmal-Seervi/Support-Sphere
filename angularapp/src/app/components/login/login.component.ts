@@ -38,12 +38,15 @@ login(form: NgForm) {
       this.showSuccessToast = true;
       console.log(response.token)
       setTimeout(() => (this.showSuccessToast = false), 2000);
-      if(this.authService.isManager){
+      if(this.authService.isManager()){
         console.log("cccc")
         this.router.navigateByUrl('/managerNav')
+        this.router.navigate(['/home'])
       }
-      else if(this.authService.isClient){
+      if(this.authService.isClient()){
         this.router.navigateByUrl('/clientNav')
+        this.router.navigate(['/home'])
+
       }
       
       // TODO: navigate to dashboard, store token, etc.

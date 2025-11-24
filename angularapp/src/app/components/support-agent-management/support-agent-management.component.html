@@ -1,5 +1,9 @@
 <form
-  class="agent-form" [formGroup]="supportAgentForm" (ngSubmit)="id? updateSupportAgents() : addSupportAgents()" novalidate>
+  class="agent-form"
+  [formGroup]="supportAgentForm"
+  (ngSubmit)="id ? updateSupportAgents() : addSupportAgents()"
+  novalidate
+>
   <div class="form-field">
     <label for="name">Name</label>
     <input id="name" type="text" formControlName="name" placeholder="Enter full name" />
@@ -85,7 +89,7 @@
     <button type="submit" [disabled]="supportAgentForm.invalid">
       {{ id ? 'Update Agent' : 'Add Agent' }}
     </button>
- 
+
     <!-- <button type="button" class="danger" (click)="deleteSupportAgents()" *ngIf="id">
       Delete Agent
     </button> -->

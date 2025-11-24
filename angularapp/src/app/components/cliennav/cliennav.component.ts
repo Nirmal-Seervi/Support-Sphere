@@ -11,7 +11,6 @@ export class CliennavComponent {
 
 
 
-  ticketsDropdown = false;
   feedbackDropdown = false;
 
 
@@ -36,31 +35,40 @@ export class CliennavComponent {
     this.router.navigateByUrl('client/home')
   }
 
-
   navigateToTickets() {
     this.router.navigateByUrl('client/ticketsview')
     }
 
-
-
-    navigateToAgents() {
+  navigateToAgents() {
       this.router.navigateByUrl('client/agentsview');
       }
 
-
-
-      navigateToFeedback() {
-
-        this.router.navigateByUrl('client/feedbacks');
-        
-        }
+  navigateToFeedback() 
+  {
+      this.router.navigateByUrl('client/feedbacks');
+  }
       
 
+  ticketsDropdown : boolean= false;
+  private timer: any;
 
+  showDropdown() {
+    this.ticketsDropdown = true;
 
-  
+    // Auto-close after 2 seconds
+    this.timer = setTimeout(() => {
+      this.ticketsDropdown = false;
+    }, 4000);
+  }
 
+  hideDropdown() {
+    this.ticketsDropdown = false;
+    if (this.timer) {
+      //clearTimeout(this.timer);
+    }
+  }
 }
+
 
 
 

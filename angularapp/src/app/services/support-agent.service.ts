@@ -25,7 +25,7 @@ export class SupportAgentService {
 
   addAgent(agent:SupportAgent):Observable<SupportAgent>{
     console.log(agent)
-    return this.httpClient.post<SupportAgent>(this.apiUrl+"/api/supportAgent",agent);
+    return this.httpClient.post<SupportAgent>(this.apiUrl+"/api/supportAgent/",agent);
   }
 
 
@@ -37,9 +37,4 @@ export class SupportAgentService {
   deleteAgent(agentId:number):Observable<void>{
     return this.httpClient.delete<void>(this.apiUrl+"/api/supportAgent/"+agentId);
   }
-
-
-  
-
-
 }

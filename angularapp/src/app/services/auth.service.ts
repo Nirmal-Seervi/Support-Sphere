@@ -74,12 +74,12 @@ export class AuthService {
   isClient(): boolean {
     console.log(localStorage)
     let role = localStorage.getItem('role');
-    return role === 'CLIENT';
+    return role === 'Client';
   }
  
   isManager(): boolean {
     let role = localStorage.getItem('role');
-    return role === 'MANAGER';
+    return role === 'Manager';
   }
  
   isUserLoggedIn(): boolean {

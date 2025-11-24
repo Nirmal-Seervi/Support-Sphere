@@ -13,9 +13,7 @@ export class SupportAgentManagementComponent implements OnInit {
  
   id: number;
   supportAgentForm: FormGroup;
- 
- 
- 
+  
   constructor(
     private service: SupportAgentService,
     private active: ActivatedRoute,
@@ -65,6 +63,13 @@ export class SupportAgentManagementComponent implements OnInit {
       this.route.navigateByUrl('viewSupportAgent');
     });
   }
- 
- 
+
+  deleteSupportAgents() {
+    if (!this.id) return;
+    if (confirm('Are you sure you want to delete this agent?')) {
+      this.service.deleteAgent(this.id).subscribe(() => {
+        this.route.navigateByUrl('');
+      });
+    }
+  }
 }

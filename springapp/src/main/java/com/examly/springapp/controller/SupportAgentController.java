@@ -60,6 +60,7 @@ public class SupportAgentController {
     @PutMapping("/{agentId}")
     public ResponseEntity<?> updateSupportAgent(@PathVariable long agentId, @RequestBody SupportAgent supportAgent) {
         try {
+            System.out.println(2);
             return new ResponseEntity<>(supportAgentService.updateSupportAgent(agentId, supportAgent), HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);

@@ -8,18 +8,21 @@ import { SupportedAgentsComponent } from './components/supported-agents/supporte
 import { ManagernavComponent } from './components/managernav/managernav.component';
 import { CliennavComponent } from './components/cliennav/cliennav.component';
 import { ManagerViewAgentsComponent } from './components/manager-view-agents/manager-view-agents.component';
- 
+import { TicketManagementComponent } from './components/ticket-management/ticket-management.component';
+import { ClientViewTicketsComponent } from './components/client-view-tickets/client-view-tickets.component';
 const routes: Routes = [
-  {path:'',component:HomePageComponent},
-  {path:'login',component:LoginComponent},
+  {path:'',component:LoginComponent},
+  {path:'home',component:HomePageComponent},
   {path:'register',component:SignupComponent},
   {path:'viewSupportAgent',component:ManagerViewAgentsComponent},
   {path:'managerNav',component:ManagernavComponent},
   {path:'clientNav',component:CliennavComponent},
   {path:'support-agent',component:SupportAgentManagementComponent},
-  {path: 'support-agent/:id', component: SupportAgentManagementComponent}
- 
- 
+  {path: 'support-agent/:id', component: SupportAgentManagementComponent},
+  {path: 'create-ticket',component: TicketManagementComponent},
+  {path: 'view-tickets',component:ClientViewTicketsComponent}
+
+
 ];
  
 @NgModule({
