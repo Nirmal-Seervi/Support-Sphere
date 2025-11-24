@@ -45,7 +45,5 @@ export class ManagerViewTicketsComponent implements OnInit{
     this.service.assignAgent(ticketId,this.filteredAgent[0].agentId).subscribe(data=>{
       console.log(data)
     })
-
   }
-  
 }
