@@ -1,45 +1,42 @@
-<app-cliennav> </app-cliennav>
+<div class="feedback-page">
 
-<div class="feedback-container">
-    <h2>My Feedback</h2>
-  
-    <table class="feedback-table">
-      <thead>
-        <tr>
-          <th>S.No</th>
-          <th>Feedback</th>
-          <th>Rating</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <!-- Loading state -->
-        <tr *ngIf="isLoading">
-          <td colspan="4" class="text-center">Loading feedback...</td>
-        </tr>
-  
-        <!-- No data state -->
-        <tr *ngIf="!isLoading && feedbackList.length === 0">
-          <td colspan="4" class="no-data text-center">No Feedback Found</td>
-        </tr>
-  
-        <!-- Feedback rows -->
-        <tr *ngFor="let fb of feedbackList; let i = index">
-          <td>{{ i + 1 }}</td>
-          <td>{{ fb.feedbackText }}</td>
-          <td>{{ fb.rating }} ★</td>
-          <td class="actions">
-            <button class="btn green" (click)="viewAgent(fb.feedbackId)">
-              View Agent Info
-            </button>
-            <button class="btn blue" (click)="viewTicket(fb.feedbackId)">
-              View Ticket Info
-            </button>
-            <button (click)="deleteFeedback(fb.feedbackId)">
-              Delete
-            </button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+  <h1 class="page-title">My Feedback</h1>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="empty-state">
+    Loading your feedback...
   </div>
+
+  <!-- No Feedback -->
+  <div *ngIf="!isLoading && feedbackList.length === 0" class="empty-state">
+    No Feedback Found
+  </div>
+
+  <!-- Feedback List -->
+  <div class="feedback-list" *ngIf="!isLoading && feedbackList.length > 0">
+    <div class="feedback-card" *ngFor="let fb of feedbackList; let i = index">
+      <div class="serial">{{ i + 1 }}</div>
+
+      <div class="feedback-text">
+        {{ fb.feedbackText }}
+      </div>
+
+      <div class="rating">
+        <span class="stars">{{ fb.rating }} ★</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn view-agent" (click)="viewAgent(fb.feedbackId)">
+          View Agent
+        </button>
+        <button class="btn view-ticket" (click)="viewTicket(fb.feedbackId)">
+          View Ticket
+        </button>
+        <button class="btn delete" (click)="deleteFeedback(fb.feedbackId)">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

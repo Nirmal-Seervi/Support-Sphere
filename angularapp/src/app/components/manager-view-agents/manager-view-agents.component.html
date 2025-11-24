@@ -1,74 +1,45 @@
-<!-- Search and Filter (unchanged) -->
-Search By: 
-<input type="text" name="search" id="search" 
-       (input)="searchByNameOrExpertise()" 
-       placeholder="Name Or Expertise" 
-       [(ngModel)]="search">
+<div class="admin-agents-page">
 
-Filter By: 
-<select [(ngModel)]="selectedStatus" (change)="filterByStatus()">
-    <option *ngFor="let item of Status" [value]="item">{{item}}</option>
-</select>
-
-<!-- Agents Table -->
-<table>
-    <thead>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Phone</th>
-        <th>Expertise</th>
-        <th>Status</th>
-        <th>Action</th>
-    </thead>
-    <tbody>
-        <tr *ngFor="let a of filteredAgents">
-            <td>{{a.name}}</td>
-            <td>{{a.email}}</td>
-            <td>{{a.phone}}</td>
-            <td>{{a.expertise}}</td>
-            <td>{{a.status}}</td>
-            <td>
-                <button [routerLink]="['/support-agent', a.agentId]">Edit</button>
-                <button (click)="deleteSupportAgents(a.agentId)">Delete</button>
-                <button (click)="toggleFunction(a)">
-                    {{ a.status === 'Active' ? 'Make Unavailable' : 'Make Available' }}
-                </button>
-                <!-- View Button triggers modal -->
-                <button (click)="openViewModal(a)">View</button>
-            </td>
-        </tr>
-    </tbody>
-</table>
-
-<!-- Modal Popup -->
-<div class="modal" *ngIf="selectedAgentForView">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h2>Support Agent Details</h2>
-            <button class="close-btn" (click)="closeViewModal()">×</button>
-        </div>
-        <div class="modal-body">
-            <p><strong>Agent ID:</strong> {{ selectedAgentForView.agentId }}</p>
-            <p><strong>Name:</strong> {{ selectedAgentForView.name }}</p>
-            <p><strong>Email:</strong> {{ selectedAgentForView.email }}</p>
-            <p><strong>Phone:</strong> {{ selectedAgentForView.phone }}</p>
-            <p><strong>Expertise:</strong> {{ selectedAgentForView.expertise }}</p>
-            <p><strong>Experience:</strong> {{ selectedAgentForView.experience }}</p>
-            <p><strong>Status:</strong> 
-                <span [class]="selectedAgentForView.status === 'Active' ? 'status-active' : 'status-inactive'">
-                    {{ selectedAgentForView.status }}
-                </span>
-            </p>
-            <p><strong>Added Date:</strong> {{ selectedAgentForView.addedDate | date:'mediumDate' }}</p>
-            <p><strong>Profile:</strong> {{ selectedAgentForView.profile }}</p>
-            <p><strong>Shift Timing:</strong> {{ selectedAgentForView.shiftTiming }}</p>
-            <p><strong>Remarks:</strong> {{ selectedAgentForView.remarks || 'N/A' }}</p>
-        </div>
-        <div class="modal-footer">
-            <button class="btn-close" (click)="closeViewModal()">Close</button>
-        </div>
+    <h1 class="page-title">Manage Support Agents</h1>
+  
+    <div class="controls-bar">
+      <div class="search-box">
+        <input 
+          type="text" 
+          placeholder="Search by Name or Expertise" 
+          [(ngModel)]="search" 
+          (input)="searchByNameOrExpertise()"
+        />
+      </div>
+  
+      <div class="filter-box">
+        <select [(ngModel)]="selectedStatus" (change)="filterByStatus()">
+          <option value="">All Status</option>
+          <option *ngFor="let item of Status" [value]="item">{{ item }}</option>
+        </select>
+      </div>
     </div>
-</div>
-
-<!-- Backdrop (optional, for better UX) -->
-<div class="modal-backdrop" *ngIf="selectedAgentForView" (click)="closeViewModal()"></div>
+  
+    <div class="agents-list">
+      <div *ngIf="filteredAgents.length === 0" class="empty-message">
+        No agents found.
+      </div>
+  
+      <div class="agent-row" *ngFor="let a of filteredAgents">
+        <div class="col name">{{ a.name }}</div>
+        <div class="col email">{{ a.email }}</div>
+        <div class="col phone">{{ a.phone }}</div>
+        <div class="col expertise">{{ a.expertise }}</div>
+        <div class="col status">
+          <span class="status-tag" [class.active]="a.status === 'Active'">
+            {{ a.status }}`
+          </span>
+        </div>
+        <div class="col actions">
+          <button class="btn edit" (click)="editAgent(a.agentId)">Edit</button>
+          <button class="btn delete" (click)="deleteAgent(a.agentId)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+  </div>

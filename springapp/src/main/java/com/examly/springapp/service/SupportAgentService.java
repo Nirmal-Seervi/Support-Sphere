@@ -11,5 +11,6 @@ public interface SupportAgentService {
     public List<SupportAgent> getAllSupportAgents();
     public SupportAgent updateSupportAgent(Long agentId,SupportAgent supportAgent);
     public SupportAgent deleteSupportAgent(Long agentId);
+    public List<SupportAgent> getAllAvailableSupportAgents();
 
 }

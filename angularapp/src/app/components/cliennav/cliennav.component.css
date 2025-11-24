@@ -162,6 +162,141 @@
     font-size: 0.95rem;
   }
 }
+.home-container {
+  min-height: calc(100vh - 70px);
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 150px 20px 40px;   /* ← 100px top padding creates the gap */
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.welcome-section {
+  margin-bottom: 60px;
+}
+
+.welcome-title {
+  font-size: 4.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 20px 0;
+  line-height: 1.2;
+}
+
+.highlight-name {
+  background: linear-gradient(90deg, #3498db, #8e44ad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.welcome-subtitle {
+  font-size: 1.5rem;
+  color: #555;
+  font-weight: 300;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.quotes-section {
+  margin: 80px auto;
+  max-width: 1000px;
+}
+
+.quotes-heading {
+  font-size: 2rem;
+  color: #34495e;
+  margin-bottom: 50px;
+  font-weight: 500;
+}
+
+.quote-card {
+  background: white;
+  padding: 40px;
+  margin: 25px auto;
+  max-width: 600px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.quote-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.quote-text {
+  font-size: 1.6rem;
+  font-style: italic;
+  color: #2c3e50;
+  margin: 0 0 15px 0;
+  line-height: 1.5;
+}
+
+.quote-author {
+  font-size: 1.1rem;
+  color: #7f8c8d;
+  font-weight: 500;
+  margin: 0;
+}
+
+.quick-actions {
+  margin-top: 80px;
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  padding: 16px 32px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.action-btn.primary {
+  background: #3498db;
+  color: white;
+}
+
+.action-btn.primary:hover {
+  background: #2980b9;
+  transform: scale(1.05);
+}
+
+.action-btn.secondary {
+  background: #ecf0f1;
+  color: #2c3e50;
+}
+
+.action-btn.secondary:hover {
+  background: #d6dbdf;
+  transform: scale(1.05);
+}
+
+.icon {
+  font-size: 1.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .welcome-title {
+    font-size: 3rem;
+  }
+  .quote-card {
+    padding: 30px;
+    margin: 20px auto;
+  }
+  .quote-text {
+    font-size: 1.4rem;
+  }
+}
 
 @media (max-width: 768px) {
   .navbar-center {

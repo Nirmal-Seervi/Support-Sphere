@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.examly.springapp.model.Feedback;
 import com.examly.springapp.model.SupportAgent;
 import com.examly.springapp.model.Ticket;
 import com.examly.springapp.model.User;
@@ -62,6 +63,7 @@ public class TicketServiceImpl implements TicketService{
 }
 
 
+
     @Override
     public Ticket getTicketById(Long ticketId) {
         return ticketRepo.findById(ticketId).orElse(null);
@@ -114,24 +116,26 @@ public class TicketServiceImpl implements TicketService{
 
     @Override
     public List<Ticket> getTicketsByUserId(Long userId) {
-        return ticketRepo.findByUser_UserId(userId);
+        User user = userRepo.findById(userId).orElse(null);
+        if(user!=null){
+            return user.getTickets();
+        }
+        return  null;
     }
 
 
     @Override
-    public Ticket assignAgent(Long agentId,Long ticketId) {
+    public Ticket assignAgent(Long agentId, Long ticketId) {
         SupportAgent a=supportAgentRepo.findById(agentId).orElse(null);
         Ticket t=ticketRepo.findById(ticketId).orElse(null);
         if(a!=null && t!=null){
             t.setSupportAgent(a);
+            a.setStatus("Inactive");
+            supportAgentRepo.save(a);
+            t.setStatus("Open");
             return ticketRepo.save(t);
-
-
-
-
         }
         return null;
     }
-    
 
 }

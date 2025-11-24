@@ -67,6 +67,7 @@ export class TicketManagementComponent implements OnInit{
         console.log(data);
         this.ticket=data;
         this.success = false;
+
       })
     }
   }

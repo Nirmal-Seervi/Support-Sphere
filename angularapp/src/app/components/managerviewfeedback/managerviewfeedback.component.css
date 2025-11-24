@@ -1,258 +1,159 @@
-/* =========================
-   Theme Tokens (Blue/Aero vibe)
-   ========================= */
-   :root {
-    --surface: #ffffff;
-    --bg: #f5f7fb;
-    --text: #111827;
-    --muted: #6b7280;
-    --border: #e5e7eb;
-  
-    /* Blue palette */
-    --blue-50: #eef2ff;
-    --blue-400: #60a5fa;
-    --blue-500: #3b82f6;
-    --blue-600: #2563eb;
-    --blue-700: #1d4ed8;
-  
-    --ring: rgba(37, 99, 235, 0.25);
-    --shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
-    --radius-lg: 14px;
-    --radius-md: 10px;
-    --radius-sm: 8px;
-    --radius-xs: 6px;
+.feedback-container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   }
   
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --surface: #0f172a;
-      --bg: #0b1220;
-      --text: #e5e7eb;
-      --muted: #94a3b8;
-      --border: #1f2937;
-  
-      --blue-50: rgba(96, 165, 250, 0.14);
-      --blue-400: #93c5fd;
-      --blue-500: #60a5fa;
-      --blue-600: #60a5fa;
-      --blue-700: #3b82f6;
-  
-      --ring: rgba(96, 165, 250, 0.35);
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-    }
+  .page-title {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-size: 28px;
+    font-weight: 600;
   }
   
-  /* =========================
-     Page baseline (optional)
-     ========================= */
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Segoe UI", Tahoma, sans-serif;
+  .filter-section {
+    margin-bottom: 25px;
+    text-align: center;
   }
   
-  /* =========================
-     Filter Select
-     ========================= */
-  select[ngmodel], /* Angular may not reflect attributes; keep main selector below */
-  select {
-    appearance: none;
-    background: var(--surface);
-    color: var(--text);
-    border: 2px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 10px 14px;
-    margin: 12px 0 10px 8px; /* slight space after 'Filter By:' label */
-    min-width: 220px;
-    box-shadow: var(--shadow);
-    outline: none;
+  .filter-label {
+    font-weight: 600;
+    color: #34495e;
+    margin-right: 12px;
+    font-size: 16px;
+  }
+  
+  .filter-select {
+    padding: 10px 16px;
+    font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    background: white;
     cursor: pointer;
-    transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+    min-width: 200px;
   }
   
-  /* Caret indicator using CSS only */
-  select {
-    background-image:
-      linear-gradient(45deg, transparent 50%, var(--muted) 50%),
-      linear-gradient(135deg, var(--muted) 50%, transparent 50%),
-      linear-gradient(to right, transparent, transparent);
-    background-position:
-      calc(100% - 18px) calc(50% - 5px),
-      calc(100% - 13px) calc(50% - 5px),
-      calc(100% - 2.5em) 50%;
-    background-size: 6px 6px, 6px 6px, 1px 2.5em;
-    background-repeat: no-repeat;
-    padding-right: 2.5em;
+  .filter-select:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.1);
   }
   
-  select:hover {
-    border-color: var(--blue-500);
+  .table-wrapper {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    overflow-x: auto;
   }
   
-  select:focus-visible {
-    border-color: var(--blue-600);
-    box-shadow: 0 0 0 4px var(--ring);
-  }
-  
-  /* =========================
-     Table
-     ========================= */
-  table {
+  .feedback-table {
     width: 100%;
     border-collapse: collapse;
-    table-layout: fixed;
-    background: var(--surface);
-    color: var(--text);
-    border: 2px solid var(--border);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    margin-top: 8px;
   }
   
-  /* Header: blue headings with soft background */
-  thead {
-    background: var(--blue-50);
-  }
-  
-  thead th {
+  .feedback-table th {
+    background: #2c3e50;
+    color: white;
+    padding: 16px 12px;
     text-align: left;
-    padding: 14px 16px;
-    font-weight: 700;
-    letter-spacing: 0.25px;
-    color: var(--blue-600);  /* headings in blue */
-    border-bottom: 2px solid var(--border);
+    font-weight: 600;
   }
   
-  /* Body rows & cells */
-  tbody tr {
-    border-bottom: 1px solid var(--border);
-    transition: background-color 120ms ease;
+  .feedback-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #eee;
   }
   
-  tbody tr:hover {
-    background-color: rgba(59, 130, 246, 0.08); /* subtle blue hover */
+  .feedback-table tr:hover {
+    background-color: #f8f9fa;
   }
   
-  td {
-    padding: 12px 16px;
-    vertical-align: middle;
+  .feedback-text {
+    max-width: 350px;
     word-wrap: break-word;
-    overflow-wrap: anywhere;
-    color: var(--text);
   }
   
-  /* Zebra striping for readability */
-  tbody tr:nth-child(even) {
-    background-color: rgba(0, 0, 0, 0.03);
-  }
-  @media (prefers-color-scheme: dark) {
-    tbody tr:nth-child(even) {
-      background-color: rgba(255, 255, 255, 0.04);
-    }
+  .rating-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+    color: white;
   }
   
-  /* Clamp very long feedback text on larger screens */
-  td:nth-child(2) {
-    /* 'FeedBack' column is 2nd */
-    max-width: 520px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  @media (max-width: 768px) {
-    td:nth-child(2) {
-      white-space: normal;
-      max-width: unset;
-    }
-  }
+  .rating-5 { background: #27ae60; }
+  .rating-4 { background: #2ecc71; }
+  .rating-3 { background: #f39c12; }
+  .rating-2 { background: #e67e22; }
+  .rating-1 { background: #e74c3c; }
   
-  /* =========================
-     Action Cell (three buttons layout)
-     ========================= */
-  td:last-child {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-  }
-  
-  /* =========================
-     Buttons — visible, opaque blue
-     ========================= */
-  button,
-  td button {
-    appearance: none;
-    background: var(--blue-600);     /* solid opaque blue */
-    color:black    ;              /* high-contrast text */
-    border: 2px solid var(--blue-700);
-    border-radius: var(--radius-sm);
-    padding: 9px 14px;
-    font-weight: 700;
-    letter-spacing: 0.2px;
+  .actions button {
+    display: block;
+    width: 100%;
+    margin: 6px 0;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
-    transition: transform 80ms ease, background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+    transition: all 0.2s;
   }
   
-  button:hover,
-  td button:hover {
-    background: var(--blue-500);
-    border-color: var(--blue-700);
-    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.30);
-    transform: translateY(-1px);
+  .btn-user {
+    background: #3498db;
+    color: white;
   }
   
-  button:active,
-  td button:active {
-    transform: translateY(0);
-    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+  .btn-user:hover { background: #2980b9; }
+  
+  .btn-ticket {
+    background: #9b59b6;
+    color: white;
   }
   
-  button:focus-visible,
-  td button:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 4px var(--ring), 0 4px 10px rgba(37, 99, 235, 0.30);
-    border-color: var(--blue-700);
+  .btn-ticket:hover { background: #8e44ad; }
+  
+  .btn-agent {
+    background: #1abc9c;
+    color: white;
   }
   
-  button:disabled,
-  td button:disabled {
-    opacity: 0.75;
-    cursor: not-allowed;
-  }
+  .btn-agent:hover { background: #16a085; }
   
-  /* =========================
-     Responsive Tweaks
-     ========================= */
-  @media (max-width: 640px) {
-    table {
-      font-size: 0.92rem;
+  .no-data {
+    text-align: center;
+    padding: 50px 20px;
+    color: #95a5a6;
+    font-size: 18px;
+    font-style: italic;
+  }
+  .modal-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.7); display: flex; justify-content: center; align-items: center;
+    z-index: 1000;
+  }
+  .modal-content.large {
+    background: white; padding: 30px; border-radius: 12px; max-width: 600px; width: 90%;
+    position: relative; max-height: 90vh; overflow-y: auto;
+  }
+  .close-btn {
+    position: absolute; top: 10px; right: 15px; font-size: 28px; background: none; border: none; cursor: pointer;
+  }
+  .modal-footer { margin-top: 20px; text-align: right; }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .filter-select {
+      width: 100%;
+      max-width: 300px;
     }
-    thead th,
-    td {
-      padding: 10px 12px;
-    }
-    td:last-child {
-      gap: 8px;
-    }
-  }
-  
-  /* =========================
-     Accessibility Helpers
-     ========================= */
-  tbody tr:focus-within {
-    outline: 2px solid var(--blue-600);
-    outline-offset: -2px;
-  }
-  
-  /* Respect reduced motion preferences */
-  @media (prefers-reduced-motion: reduce) {
-    tbody tr,
-    button,
-    td button,
-    select {
-      transition: none;
+    
+    .actions button {
+      font-size: 12px;
+      padding: 8px;
     }
   }
-  

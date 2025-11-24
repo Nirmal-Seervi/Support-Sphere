@@ -1,0 +1,95 @@
+/* PROFESSIONAL UPGRADE – KEEP YOUR HTML EXACTLY AS-IS */
+:root {
+    --aero: #7cb9e8;
+    --baby-blue: #89cff0;
+    --light: #f8fbff;
+    --dark: #0f1e2e;
+    --gray: #64748b;
+  }
+  
+  body {
+    margin: 0;
+    height: 100vh;
+    background: var(--light);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: 
+      radial-gradient(circle at 20% 80%, rgba(124,185,232,0.09) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(137,207,240,0.09) 0%, transparent 50%);
+  }
+  
+  /* Hero – clean & professional */
+  .hero {
+    text-align: center;
+    z-index: 10;
+    padding: 2rem;
+  }
+  .hero h1 {
+    font-size: 7.2rem;
+    font-weight: 900;
+    letter-spacing: -5px;
+    margin: 0 0 1rem;
+    background: linear-gradient(90deg, var(--dark), #1e293b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero h2 {
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--gray);
+    letter-spacing: 1.5px;
+    margin-bottom: 3rem;
+  }
+  
+  /* Arc Navigation – now elegant white + aero */
+  .arc-nav {
+    left: 32px;
+  }
+  .arc-toggle,
+  .arc-item {
+    width: 68px;
+    height: 68px;
+    background: white;
+    border: none;
+    box-shadow: 0 10px 30px rgba(124,185,232,0.25);
+    color: var(--aero);
+    font-size: 28px;
+    font-weight: bold;
+  }
+  .arc-toggle {
+    background: var(--aero);
+    color: white;
+  }
+  .arc-item {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .arc-nav:hover .arc-item,
+  .arc-nav:focus-within .arc-item {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .arc-item:hover {
+    background: var(--aero);
+    color: white;
+    transform: translateX(calc(cos((var(--start) + var(--i) * var(--step))) * var(--radius) + 8px))
+               translateY(calc(sin((var(--start) + var(--i) * var(--step))) * var(--radius))) !important;
+    box-shadow: 0 0 30px rgba(124,185,232,0.5);
+  }
+  
+  /* Remove old dark styles */
+  #particles { display: none; }
+  body::before { display: none; }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 4.8rem; letter-spacing: -3px; }
+    .hero h2 { font-size: 1.5rem; }
+    .arc-nav { left: 20px; }
+    .arc-toggle, .arc-item { width: 58px; height: 58px; font-size: 24px; }
+  }

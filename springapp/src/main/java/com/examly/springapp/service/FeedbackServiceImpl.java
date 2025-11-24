@@ -63,6 +63,8 @@ public class FeedbackServiceImpl implements FeedbackService{
                 .toList();
     }
 
+    
+
     @Override
     public Feedback getFeedbackById(Long feedbackId) {
         return feedbackRepo.findById(feedbackId).orElse(null);
@@ -85,6 +87,11 @@ public class FeedbackServiceImpl implements FeedbackService{
             return user.getFeedbacks();
         }
         return  null;
+    }
+
+    @Override
+    public List<Feedback> getAllFeedbacks() {
+        return feedbackRepo.findAll();
     }
 }
 

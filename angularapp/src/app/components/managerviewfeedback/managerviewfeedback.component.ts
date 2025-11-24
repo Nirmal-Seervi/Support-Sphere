@@ -10,10 +10,11 @@ import { FeedbackService } from 'src/app/services/feedback.service';
   styleUrls: ['./managerviewfeedback.component.css']
 })
 export class ManagerviewfeedbackComponent implements OnInit {
-  feedBacks:FeedbackResponse[]=[]
-  filteredFeedBacks:FeedbackResponse[]=[]
+  feedBacks:Feedback[]=[]
+  filteredFeedBacks:Feedback[]=[]
   selectedFilter:string='All'
   category=['All','Product','Service','Support']
+
   constructor(private service:FeedbackService,private route:ActivatedRoute){}
   ngOnInit(): void {
     this.service.getAllFeedbacks().subscribe(data=>{
@@ -22,12 +23,6 @@ export class ManagerviewfeedbackComponent implements OnInit {
       this.feedBacks=data
     })
   }
-  // getUserName(id:number){
-  //   let Uid=this.route.snapshot.params['id']
-  //   if(Uid){
-  //     this.
-  //   }
-  // }
 
 
   filterByCategory(){
@@ -38,5 +33,37 @@ export class ManagerviewfeedbackComponent implements OnInit {
   }
 
   }
+
+
+
+  // In your component class
+showModal = false;
+modalType: 'user' | 'ticket' | 'agent' = 'user';
+selectedData: any = null;
+modalTitle = '';
+
+openDetailModal(type: 'user' | 'ticket' | 'agent', data: any) {
+  this.modalType = type;
+  this.selectedData = data;
+
+  switch (type) {
+    case 'user':
+      this.modalTitle = `User Details - ${data.username}`;
+      break;
+    case 'ticket':
+      this.modalTitle = `Ticket #${data.ticketId} - ${data.title}`;
+      break;
+    case 'agent':
+      this.modalTitle = `Agent - ${data.name}`;
+      break;
+  }
+
+  this.showModal = true;
+}
+
+closeModal() {
+  this.showModal = false;
+  this.selectedData = null;
+}
 
 }

@@ -28,7 +28,6 @@ public class TicketController {
             System.out.println(userId);
             return new ResponseEntity<>(ticketService.addTicket(ticket,userId),HttpStatusCode.valueOf(201));
         } catch (Exception e) {
-            e.printStackTrace();
             return new ResponseEntity<>(HttpStatusCode.valueOf(400));
             
         }
@@ -37,7 +36,7 @@ public class TicketController {
     @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     public ResponseEntity<?> getAllTickets(){
         try {
-            
+            System.out.println("what happend");
             return new ResponseEntity<>( ticketService.getAllTickets(), HttpStatusCode.valueOf(200));
             
         } catch (Exception e) {
@@ -48,7 +47,6 @@ public class TicketController {
     @GetMapping("api/ticket/{ticketId}")
     public ResponseEntity<?> getTicketById(@PathVariable Long ticketId){
         try {
-            System.out.println("uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu");
             return new ResponseEntity<>( ticketService.getTicketById(ticketId),HttpStatusCode.valueOf(200));
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
@@ -76,8 +74,12 @@ public class TicketController {
     @GetMapping("api/ticket/user/{userId}")
     public ResponseEntity<?> getTicketsUserId(@PathVariable Long userId){
         try {
+            System.out.println("I am here");
+
             return new ResponseEntity<>( ticketService.getTicketsByUserId(userId),HttpStatusCode.valueOf(200));
         } catch (Exception e) {
+            System.out.println("error");
+            
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
@@ -90,13 +92,18 @@ public class TicketController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
+
     @PreAuthorize("hasRole('MANAGER')")
-    @PutMapping("api/ticket/assignAgent/{agentId}/{ticketId}")
-    public ResponseEntity<?> assignAgent(@PathVariable Long agentId,@PathVariable Long ticketId){
+    @PutMapping("api/ticket/assignAgent/{ticketId}/{agentId}")
+    public ResponseEntity<?> assignAgent(@PathVariable Long ticketId,@PathVariable Long agentId){
         try {
+            System.out.println(ticketId);
+            System.out.println(agentId);
             return new ResponseEntity<>(ticketService.assignAgent(agentId, ticketId),HttpStatusCode.valueOf(200));
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
+
+
 }

@@ -26,22 +26,18 @@ const routes: Routes = [
   {path:'manager/viewSupportAgent',component:ManagerViewAgentsComponent},
   {path:'manager/dashboard',component:ManagerDashboardComponent},
   {path:'manager/addSupportAgent',component:SupportAgentManagementComponent},
+  {path:'manager/addSupportAgent/:id',component:SupportAgentManagementComponent},
   {path:'manager/viewTickets', component:ManagerViewTicketsComponent},
   {path:'manager/viewFeedbacks',component:ManagerviewfeedbackComponent},
 
   {path:'clientNav',component:CliennavComponent},
-  {path:'client/ticketsview',component:ClientViewTicketsComponent},
+  {path:'client/ticketsview/:id',component:ClientViewTicketsComponent},
+  {path:'tickets/:id/feedback',component: ClientpostfeedbackComponent},
   {path:'client/addTicket',component:TicketManagementComponent},
-  {path:'client/feedbacks',component:ClientviewfeedbackComponent},
+  {path:'client/feedbacks/:id',component:ClientviewfeedbackComponent},
+  {path:'view-client-tickets/:id',component:TicketDetailsComponent},
 
-  {path:'support-agent',component:SupportAgentManagementComponent},
-  {path: 'support-agent/:id', component: SupportAgentManagementComponent},
-  
-  {path: 'tickets/:id/feedback',component: ClientpostfeedbackComponent},
-  {path:'client/addTicket',component:TicketManagementComponent},
-  // {path:'client/feedbacks',component:ClientviewfeedbackComponent},
-  {path:'view-client-tickets/:id',component:TicketDetailsComponent}
-  
+  {path:'ticket-management/:id',component:TicketManagementComponent}
   
 
 

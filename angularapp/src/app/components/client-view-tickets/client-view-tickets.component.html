@@ -1,9 +1,3 @@
-<app-cliennav></app-cliennav>
-<h1>Your Tickets</h1>
-
-
-  
-  
 <div class="ticket-container">
   <h2>Your Tickets</h2>
 
@@ -37,7 +31,7 @@
     </tr>
   </thead>
   <tbody>
-    <tr *ngFor="let ticket of filteredTickets; let i = index">
+    <tr *ngFor="let ticket of filteredTickets; let i = index" >
       <td>{{ i + 1 }}</td>
       <td>{{ ticket.title }}</td>
       <td>{{ ticket.issueCategory }}</td>

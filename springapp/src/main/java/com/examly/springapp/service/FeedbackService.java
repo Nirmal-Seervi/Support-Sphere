@@ -13,5 +13,6 @@ public interface FeedbackService {
     List<FeedbackResponseDto> getMyFeedbacks(Long userId);
     public Feedback deleteFeedback(Long feedbackId);
     public List<Feedback> getFeedbacksByUserId(Long userId);
+    public List<Feedback> getAllFeedbacks();
  
 }

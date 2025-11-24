@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Ticket } from 'src/app/models/ticket.model';
 import { TicketService } from 'src/app/services/ticket.service';
 
@@ -17,21 +17,32 @@ export class ClientViewTicketsComponent implements OnInit{
   priorities=['All Priorities','High','Medium','Low'];
 
 
-  constructor(private service:TicketService,private router:Router){
-
-
-  }
+  constructor(private service:TicketService,private router:Router,private route:ActivatedRoute){}
+  id:number
   ngOnInit(): void {
-    this.loadTickets()
+    this.id=+this.route.snapshot.params['id']
+    if(this.id){
+      console.log(this.id)
+      this.service.getTicketsByUserId(this.id).subscribe(data=>{
+        console.log(data)
+        this.tickets=data
+        this.filteredTickets=data
+      }); 
+
+    }
      }
 
 
-      loadTickets(){
-        this.service.getAllTickets().subscribe(data=>{
-          this.tickets=data
-          this.filteredTickets=data}); 
-      }
-
+      // loadTickets(){
+      //   console.log(this.id)
+      //   if(this.id){
+      //   this.service.getTicketsByUserId(this.id).subscribe(data=>{
+      //     console.log(data)
+      //     this.tickets=data
+      //     this.filteredTickets=data
+      //   }); }
+      // }
+      
 
 
       getfilteredTickets(){
@@ -51,7 +62,7 @@ export class ClientViewTicketsComponent implements OnInit{
 
       editTicket(ticketId: number){
 
-        this.router.navigate(['/ticket-management',ticketId]);
+        this.router.navigateByUrl('/ticket-management/'+ticketId)
         
       }
 
@@ -76,6 +87,7 @@ export class ClientViewTicketsComponent implements OnInit{
       
 
 
+  
       
  viewAgent(agentId: number) {
   this.router.navigate(['/supportedagents', agentId]);

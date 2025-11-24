@@ -38,24 +38,30 @@ export class SupportAgentManagementComponent implements OnInit {
 
   ngOnInit(): void {
     const idParam = this.active.snapshot.params['id'];
-    if (idParam != null) {
-      this.id = +idParam;
-      this.service.getAgentById(this.id).subscribe((data: SupportAgent) => {
-        console.log(data)
-        this.supportAgentForm.patchValue({
-          name:data.name,
-    email:data.email,
-    phone:data.phone,
-    expertise:data.expertise,
-    experience:data.experience,
-    status:data.status,
-    addedDate:data.addedDate?data.addedDate.toString().substring(0,10):'',
-    profile:data.profile,
-    shiftTiming:data.shiftTiming,
-    remarks:data.remarks
-        })
-      });
-    }
+    if (!idParam) return;
+  
+    this.id = +idParam;
+  
+    this.service.getAgentById(this.id).subscribe({
+      next: (agent) => {
+        const formattedDate = agent.addedDate
+          ? new Date(agent.addedDate).toISOString().split('T')[0]
+          : '';
+  
+        this.supportAgentForm.reset({
+          name: agent.name ?? '',
+          email: agent.email ?? '',
+          phone: agent.phone ?? '',
+          expertise: agent.expertise ?? '',
+          experience: agent.experience ?? '',
+          status: agent.status ?? '',
+          addedDate: formattedDate,
+          shiftTiming: agent.shiftTiming ?? '',
+          remarks: agent.remarks ?? ''
+        });
+      },
+      error: () => alert('Failed to load agent')
+    });
   }
 
 
@@ -79,5 +85,12 @@ export class SupportAgentManagementComponent implements OnInit {
     });
   }
 
-  
+  // deleteSupportAgents() {
+  //   if (!this.id) return;
+  //   if (confirm('Are you sure you want to delete this agent?')) {
+  //     this.service.deleteAgent(this.id).subscribe(() => {
+  //       this.route.navigateByUrl('');
+  //     });
+  //   }
+  // }
 }

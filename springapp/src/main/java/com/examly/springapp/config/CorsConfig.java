@@ -14,7 +14,7 @@ public class CorsConfig {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**")
-                .allowedOrigins("https://8081-ebebdfaffaebfdceacdebbafcfdecbeccfa.premiumproject.examly.io/")
+                .allowedOrigins("https://8081-ebebdfaffaebfdceacdebbafcfdecbeccfa.premiumproject.examly.io")
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
                 .exposedHeaders("Authorization")
