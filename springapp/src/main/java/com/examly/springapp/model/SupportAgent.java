@@ -45,12 +45,12 @@ public class SupportAgent {
 
 
     
-    @OneToMany(mappedBy = "supportAgent")
+    @OneToMany(mappedBy = "supportAgent",cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
    private List<Ticket> tickets = new ArrayList<>();
 
    
-    @OneToMany(mappedBy = "supportAgent", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "supportAgent", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
     private List<Feedback> feedbacks = new ArrayList<>();
 

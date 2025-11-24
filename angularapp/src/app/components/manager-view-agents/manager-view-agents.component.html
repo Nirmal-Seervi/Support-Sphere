@@ -32,12 +32,12 @@
         <div class="col expertise">{{ a.expertise }}</div>
         <div class="col status">
           <span class="status-tag" [class.active]="a.status === 'Active'">
-            {{ a.status }}
+            {{ a.status }}`
           </span>
         </div>
         <div class="col actions">
-          <button class="btn edit" (click)="editAgent(a)">Edit</button>
-          <button class="btn delete" (click)="deleteAgent(a)">Delete</button>
+          <button class="btn edit" (click)="editAgent(a.agentId)">Edit</button>
+          <button class="btn delete" (click)="deleteAgent(a.agentId)">Delete</button>
         </div>
       </div>
     </div>

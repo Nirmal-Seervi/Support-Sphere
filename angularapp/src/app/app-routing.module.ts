@@ -25,6 +25,7 @@ const routes: Routes = [
   {path:'managerNav',component:ManagernavComponent},
   {path:'manager/viewSupportAgent',component:ManagerViewAgentsComponent},
   {path:'manager/dashboard',component:ManagerDashboardComponent},
+  {path:'manager/addSupportAgent',component:SupportAgentManagementComponent},
   {path:'manager/addSupportAgent/:id',component:SupportAgentManagementComponent},
   {path:'manager/viewTickets', component:ManagerViewTicketsComponent},
   {path:'manager/viewFeedbacks',component:ManagerviewfeedbackComponent},
