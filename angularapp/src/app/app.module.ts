@@ -45,7 +45,7 @@ import { JwtInterceptor } from './interceptors/jwt.interceptor';
     SupportAgentManagementComponent,
     SupportedAgentsComponent,
     TicketDetailsComponent,
-    TicketManagementComponent
+    TicketManagementComponent,
   ],
   imports: [
     BrowserModule,
@@ -53,7 +53,7 @@ import { JwtInterceptor } from './interceptors/jwt.interceptor';
     HttpClientModule,
     FormsModule,
     ReactiveFormsModule,
-    CommonModule
+    CommonModule,
 
   ],
   providers: [

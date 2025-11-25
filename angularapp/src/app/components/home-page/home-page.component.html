@@ -1,14 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SUPPORTSPHERE - Make Your World Easy</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500;600;700&display=swap');
 
-<div class="hero">
-  <h1>SUPPORTSPHERE</h1>
-  <h2>Make your world easy</h2>
-</div>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-<!-- YOUR ORIGINAL NAV HTML - UNCHANGED -->
-<nav class="arc-nav" aria-label="Primary radial navigation">
-  <button class="arc-toggle" aria-label="Open navigation">
-    <span class="nav-icon">☰</span>
-  </button>
-  <a routerLink="/login" class="arc-item" style="--i:1" aria-label="Login">➜]</a>
-  <a routerLink="/register" class="arc-item" style="--i:2" aria-label="Register">✎</a>
-</nav>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f8fafc;
+    }
+
+    .container {
+      text-align: center;
+      padding: 2rem;
+      max-width: 1000px;
+    }
+
+    h1 {
+      font-size: 5rem;
+      font-weight: 700;
+      letter-spacing: -3px;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(to right, #ffffff, #B8E6FF);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    h2 {
+      font-size: 1.9rem;
+      font-weight: 300;
+      margin-bottom: 3.5rem;
+      opacity: 0.9;
+      color: #e2e8f0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 1.8rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 4rem;
+    }
+
+    .btn {
+      padding: 1rem 2.5rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.35s ease;
+      min-width: 180px;
+      display: inline-block;
+      backdrop-filter: blur(12px);
+    }
+
+    /* Aero Blue Accent Button */
+    .btn-primary {
+      background: #B8E6FF;
+      color: #0f172a;
+      border: 2px solid #B8E6FF;
+      box-shadow: 0 8px 25px rgba(184, 230, 255, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: #B8E6FF;
+      border-color: #B8E6FF;
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(184, 230, 255, 0.4);
+    }
+
+    /* Clean White Button */
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-secondary:hover {
+      background: #B8E6FF;
+      color: #0f172a;
+      border-color: #B8E6FF;
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(184, 230, 255, 0.4);
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      opacity: 0.85;
+      font-weight: 300;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 3.6rem; letter-spacing: -1px; }
+      h2 { font-size: 1.6rem; }
+      .actions { flex-direction: column; align-items: center; }
+      .btn { width: 80%; max-width: 320px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>SUPPORTSPHERE</h1>
+    <h2>Make your world easy</h2>
+    
+    <div class="actions">
+      <a routerLink="/login" class="btn btn-secondary">Login</a>
+      <a routerLink="/register" class="btn btn-primary">Get Started</a>
+    </div>
+
+    <p class="tagline">
+      The all-in-one intelligent platform that simplifies customer support, 
+      empowers your team, and delivers exceptional experiences — effortlessly.
+    </p>
+  </div>
+</body>
+</html>

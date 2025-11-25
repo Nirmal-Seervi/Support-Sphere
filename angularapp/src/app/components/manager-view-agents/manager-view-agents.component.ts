@@ -14,7 +14,7 @@ export class ManagerViewAgentsComponent implements OnInit {
   agents: SupportAgent[] = [];
   search: string = '';
   selectedStatus: string = 'All';
-  Status = ['Available', 'Unavailable', 'All'];
+  Status = ['Active', 'Inactive', 'All'];
 
   constructor(
     private service: SupportAgentService,

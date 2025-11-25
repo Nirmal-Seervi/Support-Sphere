@@ -1,225 +1,283 @@
+/* ALL TICKETS PAGE – FULLY THEMED (Aero Blue + Dark Navy) */
 .tickets-container {
-    max-width: 1200px;
-    margin: 30px auto;
-    padding: 20px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  }
-  
-  .page-title {
-    text-align: center;
-    color: #2c3e50;
-    margin-bottom: 25px;
-    font-size: 28px;
-    font-weight: 600;
-  }
-  
-  .search-box {
-    margin-bottom: 25px;
-    text-align: center;
-  }
-  
-  .search-box label {
-    font-weight: 600;
-    color: #34495e;
-    margin-right: 10px;
-    font-size: 16px;
-  }
-  
-  .search-input {
-    padding: 12px 16px;
-    width: 380px;
-    max-width: 100%;
-    border: 2px solid #ddd;
-    border-radius: 10px;
-    font-size: 16px;
-    transition: border 0.3s;
-  }
-  
-  .search-input:focus {
-    outline: none;
-    border-color: #3498db;
-    box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.1);
-  }
-  
-  .table-wrapper {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-    overflow-x: auto;
-  }
-  
-  .tickets-table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-  
-  .tickets-table th {
-    background: #2c3e50;
-    color: white;
-    padding: 16px 12px;
-    text-align: left;
-    font-weight: 600;
-  }
-  
-  .tickets-table td {
-    padding: 14px 12px;
-    border-bottom: 1px solid #eee;
-  }
-  
-  .tickets-table tr:hover {
-    background-color: #f8f9fa;
-  }
-  
-  .description {
-    max-width: 300px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  
-  .badge {
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-    text-transform: uppercase;
-  }
-  
-  .priority.high { background: #e74c3c; color: white; }
-  .priority.medium { background: #f39c12; color: white; }
-  .priority.low { background: #27ae60; color: white; }
-  
-  .status { background: #95a5a6; color: white; }
-  .status.resolved { background: #27ae60; }
-  .status.open     { background: #e67e22; }
-  
-  .not-assigned {
-    color: #95a5a6;
-    font-style: italic;
-  }
-  
-  .actions button {
-    padding: 8px 14px;
-    margin: 0 4px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 600;
-  }
-  
-  .btn-assign {
-    background: #3498db;
-    color: white;
-  }
-  
-  .btn-assign:hover {
-    background: #2980b9;
-  }
-  
-  .btn-delete {
-    background: #e74c3c;
-    color: white;
-  }
-  
-  .btn-delete:hover {
-    background: #c0392b;
-  }
-  
-  .no-results {
-    text-align: center;
-    padding: 40px;
-    color: #7f8c8d;
-    font-size: 18px;
-    font-style: italic;
-  }
-  .actions {
-    text-align: center;
-    padding: 12px 8px !important;
-  }
-  
-  .actions button {
-    display: block;
-    width: 100%;
-    margin: 6px 0;
-    padding: 10px 14px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-    transition: all 0.2s ease;
-  }
-  
-  .btn-assign {
-    background: #3498db;
-    color: white;
-  }
-  
-  .btn-assign:hover {
-    background: #2980b9;
-  }
-  
-  .btn-delete {
-    background: #e74c3c;
-    color: white;
-  }
-  
-  .btn-delete:hover {
-    background: #c0392b;
-  }
-  .modal-overlay {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0,0,0,0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-  }
-  
-  .modal-content {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    width: 400px;
-    max-height: 80vh;
-    overflow-y: auto;
-  }
-  
-  .agent-option {
-    padding: 12px;
-    border-bottom: 1px solid #eee;
-    cursor: pointer;
-  }
-  
-  .agent-option:hover, .agent-option.selected {
-    background: #e3f2fd;
-  }
-  .already-assigned {
-    color: #28a745;
-    font-weight: 500;
-    font-size: 0.9em;
-  }
-  
-  .not-assigned {
-    color: #dc3545;
-    font-style: italic;
-  }
-  /* Responsive */
-  @media (max-width: 768px) {
-    .search-input {
-      width: 100%;
-    }
-    
-    .tickets-table {
-      font-size: 14px;
-    }
-    
-    .actions button {
-      display: block;
-      width: 100%;
-      margin: 5px 0;
-    }
-  }
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  padding: 3rem 2rem;
+  font-family: 'Inter', sans-serif;
+  color: #e2e8f0;
+}
+
+.page-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  text-align: center;
+  background: linear-gradient(to right, #ffffff, #B8E6FF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 3rem;
+}
+
+/* Search Box */
+.search-box {
+  max-width: 600px;
+  margin: 0 auto 3rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.search-box label {
+  font-weight: 600;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+
+.search-input {
+  flex: 1;
+  padding: 1rem 1.2rem 1rem 3.4rem;
+  border-radius: 16px;
+  border: 1.5px solid rgba(184,230,255,0.32);
+  background: rgba(255,255,255,0.09) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23B8E6FF' stroke-width='2.5'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E") no-repeat 1.1rem center;
+  color: white;
+  font-size: 1.02rem;
+  transition: all 0.35s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #B8E6FF;
+  box-shadow: 0 0 0 4px rgba(184,230,255,0.25);
+  background-color: rgba(255,255,255,0.14);
+}
+
+.search-input::placeholder { color: #94a3b8; }
+
+/* Table */
+.table-wrapper {
+  background: rgba(255,255,255,0.06);
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1.5px solid rgba(184,230,255,0.16);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+.tickets-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tickets-table thead {
+  background: rgba(184,230,255,0.15);
+}
+
+.tickets-table th {
+  padding: 1.4rem 1.2rem;
+  text-align: left;
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: #f1f5f9;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.tickets-table td {
+  padding: 1.4rem 1.2rem;
+  border-top: 1px solid rgba(184,230,255,0.09);
+  font-size: 0.98rem;
+}
+
+.tickets-table tr:hover {
+  background: rgba(184,230,255,0.08);
+}
+
+/* Description column – slightly narrower text */
+.description {
+  max-width: 300px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #cbd5e1;
+}
+
+/* Badges */
+.badge {
+  padding: 0.45rem 1rem;
+  border-radius: 50px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge.priority.low     { background: rgba(34,197,94,0.25);   color: #86efac; border: 1.5px solid rgba(34,197,94,0.5); }
+.badge.priority.medium  { background: rgba(251,191,36,0.25);  color: #fde047; border: 1.5px solid rgba(251,191,36,0.5); }
+.badge.priority.high    { background: rgba(249,115,22,0.25);  color: #fb923c; border: 1.5px solid rgba(249,115,22,0.5); }
+.badge.priority.critical{ background: rgba(239,68,68,0.3);    color: #fca5a5; border: 1.5px solid rgba(239,68,68,0.6); }
+
+.badge.status.open      { background: rgba(59,130,246,0.25);  color: #93c5fd; border: 1.5px solid rgba(59,130,246,0.5); }
+.badge.status.resolved  { background: rgba(34,197,94,0.25);   color: #86efac; border: 1.5px solid rgba(34,197,94,0.5); }
+
+/* Agent Assigned */
+.not-assigned {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.not-assigned strong { color: #64748b; }
+
+/* Action Buttons */
+.actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn-assign,
+.btn-delete,
+.already-assigned {
+  padding: 0.7rem 1.4rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: all 0.35s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-assign {
+  background: #B8E6FF;
+  color: #0f172a;
+}
+
+.btn-assign:hover {
+  background: #9cd8ff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(184,230,255,0.5);
+}
+
+.btn-delete {
+  background: rgba(239,68,68,0.25);
+  color: #fca5a5;
+  border: 1.5px solid rgba(239,68,68,0.5);
+}
+
+.btn-delete:hover {
+  background: #ef4444;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(239,68,68,0.4);
+}
+
+.already-assigned {
+  background: rgba(34,197,94,0.2);
+  color: #86efac;
+  border: 1.5px solid rgba(34,197,94,0.4);
+  cursor: default;
+}
+
+/* No Results */
+.no-results {
+  text-align: center;
+  padding: 6rem 2rem;
+  color: #94a3b8;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+/* Assign Agent Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(15,23,42,0.96);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: rgba(255,255,255,0.08);
+  border: 1.5px solid rgba(184,230,255,0.2);
+  border-radius: 24px;
+  padding: 2.5rem;
+  width: 90%;
+  max-width: 520px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  animation: modalFadeIn 0.4s ease;
+}
+
+.modal-content h3 {
+  font-size: 1.9rem;
+  margin-bottom: 1.8rem;
+  background: linear-gradient(to right, #ffffff, #B8E6FF);
+  -webkit-background-clip: text;
+  color: transparent;
+  text-align: center;
+}
+
+.agent-list {
+  max-height: 400px;
+  overflow-y: auto;
+  margin-bottom: 2rem;
+}
+
+.agent-option {
+  padding: 1.2rem;
+  background: rgba(184,230,255,0.08);
+  border-radius: 14px;
+  margin-bottom: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(184,230,255,0.15);
+}
+
+.agent-option:hover {
+  background: rgba(184,230,255,0.18);
+  transform: translateY(-2px);
+  border-color: #B8E6FF;
+}
+
+.agent-option strong { color: #ffffff; }
+.agent-option small { color: #94a3b8; margin-left: 0.5rem; }
+
+.btn-close-modal {
+  display: block;
+  margin: 0 auto;
+  padding: 0.9rem 2.4rem;
+  background: rgba(239,68,68,0.3);
+  color: #fca5a5;
+  border: 1.5px solid rgba(239,68,68,0.5);
+  border-radius: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.btn-close-modal:hover {
+  background: #ef4444;
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* Animation */
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .tickets-table th,
+  .tickets-table td { padding: 1rem 0.8rem; font-size: 0.94rem; }
+  .description { max-width: 200px; }
+}
+
+@media (max-width: 768px) {
+  .tickets-table { font-size: 0.9rem; }
+  .actions { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+}

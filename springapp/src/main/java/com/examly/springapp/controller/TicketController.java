@@ -61,7 +61,7 @@ public class TicketController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
-    @PreAuthorize("hasRole('CLIENT')")
+    @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     @DeleteMapping("api/ticket/{ticketId}")
     public ResponseEntity<?> deleteTicket(@PathVariable Long ticketId){
         try {

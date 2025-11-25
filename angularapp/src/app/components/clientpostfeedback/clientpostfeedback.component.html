@@ -1,6 +1,6 @@
 <div class="feedback-submit-page">
 
-  <h1 class="page-title">Submit Feedback for Ticket #{{ ticketId }}</h1>
+  <h2 class="page-title">Submit Feedback for Ticket #{{ ticketId }}</h2>
 
   <!-- Success Message -->
   <div class="success-alert" *ngIf="success">
@@ -51,7 +51,7 @@
         class="select"
       >
         <option value="" disabled selected>Choose a category</option>
-        <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+        <option *ngFor="let c of categories" [value]="c" style="color: black;">{{ c }}</option>
       </select>
       <div class="error-msg" *ngIf="categoryField.touched && categoryField.invalid">
         Please select a category
@@ -70,7 +70,7 @@
         class="select"
       >
         <option value="" disabled selected>How was your experience?</option>
-        <option *ngFor="let r of ratings" [value]="r">
+        <option *ngFor="let r of ratings" [value]="r" style="color: black;">
           {{ r }} Star{{ r > 1 ? 's' : '' }}
         </option>
       </select>

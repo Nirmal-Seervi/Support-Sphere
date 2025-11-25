@@ -1,107 +1,145 @@
-.agent-page-container {
-  min-height: calc(100vh - 70px);
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  padding: 80px 20px 100px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
+/* PERFECTLY ALIGNED FORM – SAME AS LOGIN/REGISTER */
+.login-wrapper { min-height: 100vh; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); display: flex; align-items: center; justify-content: center; padding: 1.5rem; font-family: 'Inter', sans-serif; }
+.login-container { width: 100%; max-width: 560px; }
+.logo { font-size: 2.9rem; font-weight: 700; background: linear-gradient(to right, #fff, #B8E6FF); -webkit-background-clip: text; color: transparent; text-align: center; margin-bottom: 0.5rem; }
+.tagline { text-align: center; color: center; color: #94a3b8; font-size: 1.12rem; margin-bottom: 2rem; }
 
-.page-title {
-  font-size: 2.4rem;           /* smaller title */
-  font-weight: 700;
-  color: #2c3e50;
-  text-align: center;
-  margin-bottom: 30px;
-}
+.login-card { background: rgba(255,255,255,0.08); backdrop-filter: blur(14px); border: 1px solid rgba(184,230,255,0.15); border-radius: 24px; padding: 3rem 2.8rem; box-shadow: 0 25px 60px rgba(0,0,0,0.4); }
 
-.agent-form {
-  background: white;
-  padding: 35px 45px;          /* reduced from 60px 80px */
-  border-radius: 20px;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: 620px;            /* narrower card */
-}
+.page-title { font-size: 2.1rem; text-align: center; margin: 0 0 2.8rem; color: #f8fafc; font-weight: 600; }
 
 .form-field {
-  margin-bottom: 22px;         /* tighter spacing */
+  margin-bottom: 1.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
 }
 
 .form-field label {
-  font-weight: 600;
-  color: #2c3e50;
-  margin-bottom: 8px;
-  font-size: 1rem;             /* smaller label */
+  font-weight: 500;
+  color: #e2e8f0;
+  font-size: 1rem;
 }
-
-.req { color: #e74c3c; }
+.req { color: #B8E6FF; font-size: 0.95em; }
 
 .input-field {
   width: 100%;
-  padding: 12px 16px;          /* smaller inputs */
-  border: 2px solid #e0e6ed;
-  border-radius: 12px;
-  font-size: 0.98rem;
-  background: #fdfdfd;
+  padding: 1rem 1.2rem;
+  border-radius: 14px;
+  border: 1.5px solid rgba(184,230,255,0.32);
+  background: rgba(255,255,255,0.09);
+  color: white;
+  font-size: 1rem;
   transition: all 0.3s ease;
 }
 
 .input-field:focus {
-  border-color: #3498db;
-  background: #f8fbff;
-  box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.12);
+  outline: none;
+  border-color: #B8E6FF;
+  background: rgba(255,255,255,0.14);
+  box-shadow: 0 0 0 4px rgba(184,230,255,0.22);
 }
 
-.textarea { 
-  min-height: 90px; 
-  resize: vertical; 
-}
+.input-field::placeholder { color: #64748b; }
 
+.custom-select-wrapper { position: relative; }
 .select { 
-  height: 48px; 
+  appearance: none; 
+  padding-right: 3.4rem !important; 
+  cursor: pointer;
 }
+.select-arrow {
+  position: absolute;
+  top: 50%;
+  right: 1.2rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #B8E6FF;
+}
+.select-arrow svg { width: 19px; height: 19px; }
 
-.input-field.error {
-  border-color: #e74c3c;
-  background: #fdf2f2;
-}
+.textarea { resize: vertical; min-height: 120px; font-family: inherit; }
 
 .error-text {
-  color: #e74c3c;
-  font-size: 0.88rem;
-  margin-top: 6px 0 0;
+  color: #ff6b6b;
+  font-size: 0.89rem;
+  font-weight: 500;
+  min-height: 1.4em;
 }
 
-.form-actions {
-  gap: 14px;
-  margin-top: 30px;
-  justify-content: center;
+.input-field.ng-invalid.ng-touched,
+.select.ng-invalid.ng-touched {
+  border-color: #ff6b6b;
+  background: rgba(255,107,107,0.07);
 }
 
-.btn {
-  padding: 12px 28px;          /* smaller buttons */
-  border-radius: 12px;
+.form-actions { margin-top: 2.4rem; text-align: center; }
+
+.btn.primary {
+  background: #B8E6FF;
+  color: #0f172a;
+  border: none;
+  padding: 1.1rem 3rem;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 1.12rem;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  min-width: 240px;
+}
+.btn.primary:hover:not(:disabled) {
+  background: #9cd8ff;
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(184,230,255,0.5);
+}
+.btn.primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.brand-footer { text-align: center; margin-top: 3.5rem; color: #64748b; font-size: 0.92rem; }
+/* PERFECT INPUT + DROPDOWN SAME LENGTH */
+.input-field,
+.custom-select-wrapper .select {
+  width: 100% !important;
+  box-sizing: border-box;
+  height: 54px;                    /* exact same height */
+  padding: 0 1.2rem;               /* same horizontal padding */
   font-size: 1rem;
-  min-width: 140px;
+  line-height: 1.5;
 }
 
-.btn.primary   { background: #3498db; color: white; }
-.btn.danger    { background: #e74c3c; color: white; }
-
-.btn.primary:hover:not(:disabled),
-.btn.danger:hover {
-  transform: translateY(-2px);
+.custom-select-wrapper {
+  position: relative;
+  display: block;
 }
 
-/* Mobile */
-@media (max-width: 768px) {
-  .agent-form { 
-    padding: 30px 25px; 
-    max-width: 100%;
-  }
-  .page-title { font-size: 2rem; }
-  .form-actions { flex-direction: column; }
-  .btn { width: 100%; }
+.custom-select-wrapper .select {
+  appearance: none;
+  padding-right: 3.4rem !important;   /* space for arrow */
+  cursor: pointer;
+  background: rgba(255,255,255,0.09);
+  border: 1.5px solid rgba(184,230,255,0.32);
+  border-radius: 14px;
+  color: white;
+}
+
+.select-arrow {
+  position: absolute;
+  top: 50%;
+  right: 1.2rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #B8E6FF;
+}
+.select-arrow svg { width: 20px; height: 20px; }
+
+/* Keep all other styles you already love */
+.input-field,
+.custom-select-wrapper .select {
+  transition: all 0.3s ease;
+}
+.input-field:focus,
+.custom-select-wrapper .select:focus {
+  outline: none;
+  border-color: #B8E6FF;
+  box-shadow: 0 0 0 4px rgba(184,230,255,0.22);
+  background: rgba(255,255,255,0.14);
 }

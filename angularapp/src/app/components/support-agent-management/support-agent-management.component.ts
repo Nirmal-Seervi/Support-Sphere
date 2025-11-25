@@ -28,7 +28,7 @@ export class SupportAgentManagementComponent implements OnInit {
       email: ['', [Validators.required, Validators.email]],
       phone: ['', [Validators.required, Validators.pattern('^[0-9]{10}$')]],
       expertise: ['', Validators.required],
-      experience: ['', Validators.required],
+      experience: ['', [Validators.required,Validators.min(1)]],
       status: ['', Validators.required],
       addedDate: ['', Validators.required], 
       shiftTiming: ['', Validators.required],

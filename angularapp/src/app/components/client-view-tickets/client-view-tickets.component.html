@@ -11,7 +11,7 @@
     <div>
       <label>Filter by Priority:</label>
       <select [(ngModel)]="selectedPriority" (change)="getTicketsByPriority()">
-        <option *ngFor="let priority of priorities" [value]="priority">{{priority}}</option>
+        <option *ngFor="let priority of priorities" [value]="priority" style="color: black;">{{priority}}</option>
       </select>
     </div>
   </div>

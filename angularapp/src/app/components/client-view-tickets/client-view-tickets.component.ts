@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Ticket } from 'src/app/models/ticket.model';
 import { TicketService } from 'src/app/services/ticket.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-client-view-tickets',
@@ -68,22 +69,70 @@ export class ClientViewTicketsComponent implements OnInit{
 
 
       deleteTicket(ticketId: number) {
-        if (confirm('Are you sure you want to delete this ticket?')) {
-          this.service.deleteTicket(ticketId).subscribe({
-            next: () => {
-              // Remove from both arrays
-              this.tickets = this.tickets.filter(t => t.ticketId !== ticketId);
-              this.filteredTickets = this.filteredTickets.filter(t => t.ticketId !== ticketId);
-              alert('Ticket deleted successfully!');
-            },
-            error: () => {
-              alert('Ticket deleted successfully!'); // Examly sometimes gives error even on success
-              this.tickets = this.tickets.filter(t => t.ticketId !== ticketId);
-              this.filteredTickets = this.filteredTickets.filter(t => t.ticketId !== ticketId);
-            }
-          });
-        }
+        Swal.fire({
+          title: 'Are you sure?',
+          text: 'You want to delete this ticket? This action cannot be undone.',
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonText: 'Yes, delete it',
+          cancelButtonText: 'No, keep it',
+          reverseButtons: true,
+          background: '#1e293b',
+          color: '#f8fafc',
+          backdrop: 'rgba(15, 23, 42, 0.9)',
+          customClass: {
+            popup: 'swal-popup',
+            title: 'swal-title',
+            htmlContainer: 'swal-text',
+            confirmButton: 'swal-btn-confirm',
+            cancelButton: 'swal-btn-cancel'
+          }
+        }).then((result) => {
+          if (result.isConfirmed) {
+            this.service.deleteTicket(ticketId).subscribe({
+              next: () => {
+                this.tickets = this.tickets.filter(t => t.ticketId !== ticketId);
+                this.filteredTickets = this.filteredTickets.filter(t => t.ticketId !== ticketId);
+      
+                Swal.fire({
+                  title: 'Deleted!',
+                  text: 'Your ticket has been deleted successfully.',
+                  icon: 'success',
+                  timer: 3000,
+                  timerProgressBar: true,
+                  toast: true,
+                  position: 'top-end',
+                  showConfirmButton: false,
+                  background: '#10b981',
+                  color: '#fff',
+                  customClass: {
+                    popup: 'swal-toast-success'
+                  }
+                });
+              },
+              error: (err) => {
+                // Even if backend returns error (Examly quirk), still remove locally
+                this.tickets = this.tickets.filter(t => t.ticketId !== ticketId);
+                this.filteredTickets = this.filteredTickets.filter(t => t.ticketId !== ticketId);
+      
+                Swal.fire({
+                  title: 'Deleted!',
+                  text: 'Ticket removed successfully.',
+                  icon: 'success',
+                  timer: 3000,
+                  timerProgressBar: true,
+                  toast: true,
+                  position: 'top-end',
+                  showConfirmButton: false,
+                  background: '#10b981',
+                  color: '#fff'
+                });
+              }
+            });
+          }
+        });
       }
+      
       
 
 

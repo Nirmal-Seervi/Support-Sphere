@@ -1,15 +1,25 @@
-<table>
-    <thead>
-        <th>Ticket Id</th>
-        <th>Title</th>
-        <th>Status</th>
-        <th>Satisfaction</th>
-    </thead>
-    <tr *ngFor="let t of tickets">
-        <td>{{t.ticketId}}</td>
-        <td>{{t.title}}</td>
-        <td>{{t.status}}</td>
-        <td>{{t.satisfied}}</td>
 
-    </tr>
-</table>
+<!-- Overall page container -->
+<div class="dashboard">
+    <!-- Top summary (optional) -->
+    <h1>DashBoard</h1>
+    <section class="summary">
+      <div class="summary-item">
+        <h3>Tickets</h3>
+        <p>{{ tickets.length }}</p>
+      </div>
+      <div class="summary-item">
+        <h3>Open Tickets</h3>
+        <p>{{ satisfiedCount }}</p>
+      </div>
+      <div class="summary-item">
+        <h3>Resolved Tickets</h3>
+        <p>{{ unsatisfiedCount }}</p>
+      </div>
+      <div class="summary-item">
+        <h3>Agents</h3>
+        <p>{{ supportAgents.length }}</p>
+      </div>
+    </section>
+  </div>
+  
