@@ -42,19 +42,19 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Excepti
             .csrf(csrf -> csrf.disable())
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .authorizeHttpRequests(auth -> auth
-                    .requestMatchers("/api/login", "/api/register").permitAll()
+                    .requestMatchers("/api/login", "/api/register","/api/verify-otp").permitAll()
                     .anyRequest().authenticated()
             )
-            .exceptionHandling(e -> e
-                    .authenticationEntryPoint((req, res, ex) -> {
-                        res.setStatus(HttpServletResponse.SC_UNAUTHORIZED); // 401
-                        res.getWriter().write("Custom Unauthorized: Invalid or missing token");
-                    })
-                    .accessDeniedHandler((req, res, ex) -> {
-                        res.setStatus(HttpServletResponse.SC_FORBIDDEN); // 403
-                        res.getWriter().write("Custom Forbidden: You don't have the required role");
-                    })
-            )
+            // .exceptionHandling(e -> e
+            //         .authenticationEntryPoint((req, res, ex) -> {
+            //             res.setStatus(HttpServletResponse.SC_UNAUTHORIZED); // 401
+            //             res.getWriter().write("Custom Unauthorized: Invalid or missing token");
+            //         })
+            //         .accessDeniedHandler((req, res, ex) -> {
+            //             res.setStatus(HttpServletResponse.SC_FORBIDDEN); // 403
+            //             res.getWriter().write("Custom Forbidden: You don't have the required role");
+            //         })
+            // )
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authenticationProvider(authenticationProvider())
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)

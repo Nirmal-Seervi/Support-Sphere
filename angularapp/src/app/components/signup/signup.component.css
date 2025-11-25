@@ -252,3 +252,93 @@
     box-shadow: 0 8px 16px rgba(59,130,246,0.25);
   }
 }
+/* ========== OTP SCREEN STYLING — ADD THIS AT THE END ONLY ========== */
+
+/* Big centered OTP input box */
+input.otp-input,
+input[type="text"][placeholder="Enter OTP"] {
+  height: 58px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  letter-spacing: 12px;
+  text-align: center;
+  border-radius: 14px;
+  border: 2px solid var(--auth-border);
+  background: var(--auth-surface-2);
+  color: var(--auth-text);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: all 200ms ease;
+  margin: 20px auto;
+  display: block;
+  width: 280px;
+}
+input.otp-input:focus,
+input[type="text"][placeholder="Enter OTP"]:focus {
+  border-color: var(--auth-primary);
+  box-shadow: 0 0 0 4px rgba(59,130,246,0.25), 0 6px 20px rgba(0,0,0,0.3);
+  outline: none;
+}
+
+/* Verify OTP Button — Green & Beautiful */
+button.btn-success,
+.btn-success {
+  height: 56px;
+  width: 100%;
+  max-width: 380px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  border: none;
+  border-radius: 16px;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(16,185,129,0.4);
+  transition: all 250ms ease;
+  margin: 10px auto;
+  display: block;
+}
+button.btn-success:hover:not(:disabled),
+.btn-success:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(16,185,129,0.5);
+  background: linear-gradient(135deg, #059669, #047857);
+}
+button.btn-success:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Resend OTP Link */
+button.btn-link,
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--auth-primary);
+  font-size: 0.98rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-top: 16px;
+  padding: 0;
+}
+button.btn-link:hover,
+.btn-link:hover {
+  color: #93c5fd;
+}
+
+/* Small text under OTP */
+.otp-screen p,
+.text-muted {
+  color: var(--auth-muted);
+  font-size: 0.95rem;
+  margin: 8px 0 20px;
+}
+
+/* Email highlight */
+.otp-screen h5 {
+  color: var(--auth-primary);
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 10px 0;
+}

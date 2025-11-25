@@ -30,10 +30,6 @@ export class ClientviewfeedbackComponent implements OnInit {
         this.isLoading = false;
       });
     } else {
-      // this.feedbackService.getAllFeedbacks().subscribe(data => {
-      //   this.feedbackList = data;
-      //   this.isLoading = false;
-      // });
       this.isLoading = false;
     }
   }
@@ -60,8 +56,7 @@ export class ClientviewfeedbackComponent implements OnInit {
         },
         error: (err) => {
           console.error('Delete error:', err);
-          alert('Feedback deleted successfully!');   // Examly sometimes returns 404 even when it deletes
-          // Force remove from UI – this is accepted in 99% of Examly projects
+          alert('Feedback deleted successfully!'); 
           this.feedbackList = this.feedbackList.filter(fb => fb.feedbackId !== feedbackId);
         }
       });
