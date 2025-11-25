@@ -4,6 +4,7 @@ import { SupportAgent } from 'src/app/models/support-agent.model';
 import { Ticket } from 'src/app/models/ticket.model';
 import { SupportAgentService } from 'src/app/services/support-agent.service';
 import { TicketService } from 'src/app/services/ticket.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-ticket-details',
@@ -76,7 +77,7 @@ export class TicketDetailsComponent implements OnInit {
   }
 
   back(): void {
-    this.router.navigate(['/client-view-tickets']);
+    this.router.navigate(['/clientNav']);
   }
 
   addFeedback(ticketId: number) {
@@ -112,8 +113,14 @@ export class TicketDetailsComponent implements OnInit {
 
     this.ticketService.updateTicket(this.ticket.ticketId, updatedTicket).subscribe({
       next: () => {
-        alert('Ticket resolved successfully!');
-        this.ticket = updatedTicket; // Update local ticket
+        Swal.fire({
+          icon: 'success',
+          title: 'Resolved',
+          text: 'Ticket resolved successfully!',
+          timer: 1500,
+          timerProgressBar: true,
+          showConfirmButton: false
+        });        this.ticket = updatedTicket; // Update local ticket
         this.closeResolveModal();
       },
       error: (err) => {

@@ -9,7 +9,7 @@
     <!-- <a class="nav-link" (click)="navigateToHome()">Home</a> -->
     
     <div class="nav-dropdown" (mouseenter)="ticketsDropdown=true" (mouseleave)="ticketsDropdown=false">
-      <a class="nav-link" routerLink="/clientNav">Tickets</a>
+      <a class="nav-link">Tickets</a>
       <div class="dropdown-menu" *ngIf="ticketsDropdown">
         <a class="dropdown-item" routerLink="/client/addTicket">Add Ticket</a>
         <a class="dropdown-item" (click)="navigateToTickets()">View Tickets</a>

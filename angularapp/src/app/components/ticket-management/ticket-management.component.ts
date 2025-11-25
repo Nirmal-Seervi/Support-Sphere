@@ -80,7 +80,7 @@ export class TicketManagementComponent implements OnInit{
 
   viewTickets()
   {
-    this.router.navigate(['/view-client-tickets',this.id])
+    this.router.navigate(['/client/ticketsview/:',this.id])
   }
 
 

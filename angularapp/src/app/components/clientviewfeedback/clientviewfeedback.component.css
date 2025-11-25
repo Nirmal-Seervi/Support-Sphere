@@ -207,3 +207,24 @@
     padding: 3rem 1.5rem;
   }
 }
+.back-btn {
+  align-self: flex-start;
+  padding: 0.8rem 2rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  margin-bottom: 2.5rem;
+  backdrop-filter: blur(12px);
+}
+
+.back-btn:hover {
+  background: #B8E6FF;
+  color: #0f172a;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(184, 230, 255, 0.4);
+}
