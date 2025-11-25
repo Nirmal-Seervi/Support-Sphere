@@ -1,5 +1,6 @@
 package com.examly.springapp.controller;
  
+import java.security.SecureRandom;
 import java.util.Map;
 import java.util.Random;
 
@@ -7,7 +8,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -45,6 +45,7 @@ public class AuthController {
      @Autowired
      PasswordEncoder passwordEncoder;
 
+     private static final SecureRandom secureRandom = new SecureRandom();
 
      @PostMapping("/api/register")
      public ResponseEntity<?> registerStep1(@RequestBody User user) {
@@ -56,7 +57,7 @@ public class AuthController {
          }
  
          // Generate OTP
-         String otp = String.format("%06d", new Random().nextInt(999999));
+         String otp = String.format("%06d", secureRandom.nextInt(999999));
  
          // Store user + OTP in memory only (NOT in DB yet)
          otpCacheService.storeTempUser(user.getEmail(), user);
