@@ -1,316 +1,264 @@
-/* Client Navbar – Premium Aero Theme + Always Sticky */
+/* CLIENT HOME – 100% PIXEL-PERFECT MATCH WITH MANAGER DASHBOARD */
+.client-layout {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  font-family: 'Inter', sans-serif;
+  color: #e2e8f0;
+}
+
+/* ───── NAVBAR – EXACT SAME AS MANAGER ───── */
 .client-navbar {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 68px;
-  background: rgba(12, 29, 38, 0.92);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(124, 185, 232, 0.25);
+  top: 0; left: 0; right: 0;
+  height: 82px;                                   /* ← exact manager height */
+  background: rgba(15, 23, 42, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1.8px solid rgba(184, 230, 255, 0.28);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 32px;
-  z-index: 9999;
-  font-family: 'Segoe UI', sans-serif;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-  transition: all 0.3s ease;
+  padding: 0 3.8rem;
+  z-index: 1200;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
 }
 
-/* Logo */
 .navbar-logo {
-  font-size: 1.75rem;
+  font-size: 2.4rem;                              /* ← exact manager logo */
   font-weight: 900;
-  background: linear-gradient(135deg, #7cb9e8, #a0e0ff, #ffffff);
+  background: linear-gradient(90deg, #ffffff 0%, #B8E6FF 55%, #ffffff 100%);
   -webkit-background-clip: text;
   background-clip: text;
-  -webkit-text-fill-color: transparent;
-  letter-spacing: -1px;
-  cursor: default;
+  color: transparent;
+  letter-spacing: -2px;
 }
 
-/* Center Section */
+.client-name {
+  background: rgba(184, 230, 255, 0.22);
+  color: #B8E6FF;
+  font-weight: 700;
+  font-size: 1.02rem;                             /* ← exact manager badge */
+  padding: 0.7rem 1.6rem;
+  border-radius: 50px;
+  border: 2px solid rgba(184, 230, 255, 0.4);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(184, 230, 255, 0.2);
+  letter-spacing: 0.8px;
+}
+
 .navbar-center {
   display: flex;
   align-items: center;
-  gap: 40px;
-  flex: 1;
-  justify-content: center;
+  gap: 4rem;                                      /* ← exact manager spacing */
 }
 
-/* Client Name + Role */
-.client-name {
-  color: #a0d8ef;
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.5px;
-  padding: 8px 16px;
-  background: rgba(124, 185, 232, 0.15);
-  border-radius: 12px;
-  border: 1px solid rgba(124, 185, 232, 0.3);
-}
-
-/* Nav Links */
 .nav-link {
-  color: #c0e8ff;
+  color: #e2e8f0;
   font-weight: 600;
-  font-size: 1.05rem;
-  text-decoration: none;
-  padding: 10px 16px;
-  border-radius: 10px;
-  transition: all 0.3s ease;
+  font-size: 1.1rem;                              /* ← exact manager font size */
   position: relative;
   cursor: pointer;
+  transition: color 0.35s ease;
 }
 
-.nav-link:hover {
-  color: #ffffff;
-  background: rgba(124, 185, 232, 0.2);
-  transform: translateY(-2px);
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  width: 0;
+  height: 4px;
+  background: #B8E6FF;
+  border-radius: 2px;
+  transition: all 0.45s ease;
+  transform: translateX(-50%);
+  box-shadow: 0 0 15px rgba(184, 230, 255, 0.6);
 }
 
-/* Dropdown Container */
-.nav-dropdown {
-  position: relative;
-  display: inline-block;
+.nav-link:hover { color: #B8E6FF; }
+.nav-link:hover::after { width: 100%; }
+
+/* Dropdown – exact same */
+.nav-dropdown { position: relative; }
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 1.4rem;
+  min-width: 230px;
+  background: rgba(15, 23, 42, 0.99);
+  border: 2px solid rgba(184, 230, 255, 0.3);
+  border-radius: 20px;
+  padding: 1rem 0;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(18px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(-20px);
+  transition: all 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .nav-dropdown:hover .dropdown-menu {
   opacity: 1;
   visibility: visible;
-  transform: translateY(8px);
-}
-
-/* Dropdown Menu */
-.dropdown-menu {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%) translateY(4px);
-  min-width: 180px;
-  background: rgba(15, 35, 50, 0.95);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(124, 185, 232, 0.3);
-  border-radius: 14px;
-  padding: 12px 0;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.3s ease;
-  z-index: 1000;
+  transform: translateX(-50%) translateY(0);
 }
 
 .dropdown-item {
   display: block;
-  padding: 12px 20px;
-  color: #d0e8ff;
+  padding: 1rem 2.2rem;
+  color: #cbd5e1;
   font-weight: 500;
-  text-decoration: none;
-  transition: all 0.25s ease;
+  font-size: 1rem;
+  transition: all 0.35s ease;
 }
 
 .dropdown-item:hover {
-  background: rgba(124, 185, 232, 0.25);
+  background: rgba(184, 230, 255, 0.25);
   color: white;
-  padding-left: 26px;
+  padding-left: 2.8rem;
+  font-weight: 600;
 }
 
-/* Logout Button */
+/* Logout Button – 100% identical to Manager */
 .logout-btn {
-  background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
-  color: white;
+  background: #B8E6FF;
+  color: #0f172a;
   border: none;
-  padding: 12px 28px;
-  border-radius: 12px;
+  padding: 0.95rem 2.6rem;
+  border-radius: 16px;
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 1.08rem;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+  transition: all 0.45s ease;
+  box-shadow: 0 12px 35px rgba(184, 230, 255, 0.4);
+  min-width: 140px;
 }
 
 .logout-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(255, 107, 107, 0.5);
-  background: linear-gradient(135deg, #ff5252, #ff7777);
+  background: #9cd8ff;
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(184, 230, 255, 0.6);
 }
 
-/* Responsive */
-@media (max-width: 992px) {
-  .client-navbar {
-    padding: 0 20px;
-    height: 60px;
-  }
-  
-  .navbar-center {
-    gap: 20px;
-  }
-  
-  .client-name {
-    font-size: 0.85rem;
-    padding: 6px 12px;
-  }
-  
-  .nav-link {
-    font-size: 0.95rem;
-    padding: 8px 12px;
-  }
-  
-  .logout-btn {
-    padding: 10px 20px;
-    font-size: 0.95rem;
-  }
-}
-.home-container {
-  min-height: calc(100vh - 70px);
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  padding: 150px 20px 40px;   /* ← 100px top padding creates the gap */
-  text-align: center;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-.welcome-section {
-  margin-bottom: 60px;
-}
+/* ───── MAIN CONTENT – SAME AS MANAGER PAGES ───── */
+.home-container { padding: 7rem 3rem 6rem; }
 
 .welcome-title {
-  font-size: 4.5rem;
-  font-weight: 700;
-  color: #2c3e50;
-  margin: 0 0 20px 0;
-  line-height: 1.2;
+  font-size: 4.2rem;
+  font-weight: 900;
+  line-height: 1.15;
+  text-align: center;
+  margin-bottom: 1.2rem;
+  background: linear-gradient(to right, #ffffff, #B8E6FF, #ffffff);
+  -webkit-background-clip: text;
+  color: transparent;
 }
 
 .highlight-name {
-  background: linear-gradient(90deg, #3498db, #8e44ad);
+  background: linear-gradient(to right, #B8E6FF, #ffffff, #B8E6FF);
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: transparent;
 }
 
 .welcome-subtitle {
   font-size: 1.5rem;
-  color: #555;
-  font-weight: 300;
-  max-width: 700px;
-  margin: 0 auto;
+  color: #94a3b8;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 6rem;
+  line-height: 1.7;
 }
 
-.quotes-section {
-  margin: 80px auto;
-  max-width: 1000px;
+.section-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 4.5rem;
+  background: linear-gradient(to right, #ffffff, #B8E6FF);
+  -webkit-background-clip: text;
+  color: transparent;
 }
 
-.quotes-heading {
-  font-size: 2rem;
-  color: #34495e;
-  margin-bottom: 50px;
-  font-weight: 500;
+/* Achievement Cards */
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
+  max-width: 1500px;
+  margin: 0 auto 7rem;
 }
 
-.quote-card {
-  background: white;
-  padding: 40px;
-  margin: 25px auto;
-  max-width: 600px;
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+.achievement-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 2px solid rgba(184, 230, 255, 0.22);
+  border-radius: 28px;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  backdrop-filter: blur(16px);
+  transition: all 0.5s ease;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
 }
 
-.quote-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+.achievement-card:hover {
+  transform: translateY(-16px);
+  border-color: #B8E6FF;
+  box-shadow: 0 35px 80px rgba(184, 230, 255, 0.3);
 }
 
-.quote-text {
-  font-size: 1.6rem;
-  font-style: italic;
-  color: #2c3e50;
-  margin: 0 0 15px 0;
-  line-height: 1.5;
-}
+.achieve-icon { font-size: 5rem; margin-bottom: 1.8rem; }
+.achievement-card h3 { font-size: 1.8rem; font-weight: 700; margin-bottom: 1rem; color: #fff; }
+.achievement-card p { color: #94a3b8; line-height: 1.7; font-size: 1.05rem; }
 
-.quote-author {
-  font-size: 1.1rem;
-  color: #7f8c8d;
-  font-weight: 500;
-  margin: 0;
+/* Timeline */
+.events-section { max-width: 1000px; margin: 0 auto 8rem; }
+.events-timeline { position: relative; padding-left: 4rem; }
+.events-timeline::before {
+  content: ''; position: absolute; left: 1.8rem; top: 0; bottom: 0;
+  width: 5px; background: linear-gradient(to bottom, #B8E6FF, transparent);
+  border-radius: 3px; box-shadow: 0 0 20px rgba(184, 230, 255, 0.4);
 }
-
-.quick-actions {
-  margin-top: 80px;
-  display: flex;
-  gap: 30px;
-  justify-content: center;
-  flex-wrap: wrap;
+.event { position: relative; margin-bottom: 4rem; padding-left: 3rem; }
+.event::before {
+  content: ''; position: absolute; left: 0.9rem; top: 0.8rem;
+  width: 26px; height: 26px; background: #B8E6FF; border-radius: 50%;
+  border: 6px solid #0f172a; box-shadow: 0 0 30px rgba(184, 230, 255, 0.6);
 }
-
-.action-btn {
-  padding: 16px 32px;
-  font-size: 1.2rem;
-  border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  transition: all 0.3s ease;
-  font-weight: 600;
+.event-date {
+  position: absolute; left: -4.5rem; top: 0;
+  background: #B8E6FF; color: #0f172a; font-weight: 900;
+  padding: 0.6rem 1.4rem; border-radius: 50px; font-size: 1rem;
+  box-shadow: 0 8px 25px rgba(184, 230, 255, 0.4);
 }
+.event-content h4 { font-size: 1.7rem; margin-bottom: 0.8rem; color: #fff; }
+.event-content p { color: #cbd5e1; line-height: 1.7; font-size: 1.1rem; }
 
-.action-btn.primary {
-  background: #3498db;
-  color: white;
+/* Footer – identical to Manager */
+.manager-footer {
+  background: rgba(15, 23, 42, 0.99);
+  border-top: 2px solid rgba(184, 230, 255, 0.2);
+  padding: 5rem 3rem 3rem;
+  margin-top: 8rem;
 }
+.footer-container { max-width: 1500px; margin: 0 auto; display: grid; grid-template-columns: 2fr 3fr; gap: 5rem; }
+.footer-logo { font-size: 3rem; font-weight: 900; background: linear-gradient(to right, #ffffff, #B8E6FF); -webkit-background-clip: text; color: transparent; }
+.footer-tagline { color: #94a3b8; font-size: 1.2rem; margin-top: 1rem; max-width: 420px; }
+.footer-columns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3rem; }
+.footer-col h4 { color: #B8E6FF; font-size: 1.3rem; margin-bottom: 2rem; font-weight: 700; }
+.footer-col a { display: block; color: #94a3b8; margin-bottom: 1.1rem; font-size: 1rem; transition: all 0.3s ease; }
+.footer-col a:hover { color: #B8E6FF; padding-left: 0.8rem; }
 
-.action-btn.primary:hover {
-  background: #2980b9;
-  transform: scale(1.05);
+/* Responsive – same as Manager */
+@media (max-width: 992px) {
+  .footer-container { grid-template-columns: 1fr; }
+  .footer-columns { grid-template-columns: repeat(2, 1fr); }
 }
-
-.action-btn.secondary {
-  background: #ecf0f1;
-  color: #2c3e50;
-}
-
-.action-btn.secondary:hover {
-  background: #d6dbdf;
-  transform: scale(1.05);
-}
-
-.icon {
-  font-size: 1.5rem;
-}
-
-/* Responsive */
 @media (max-width: 768px) {
-  .welcome-title {
-    font-size: 3rem;
-  }
-  .quote-card {
-    padding: 30px;
-    margin: 20px auto;
-  }
-  .quote-text {
-    font-size: 1.4rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .navbar-center {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: rgba(12, 29, 38, 0.98);
-    flex-direction: column;
-    padding: 20px;
-    gap: 16px;
-    display: none;
-  }
-  
-  /* You'd need a mobile menu toggle in real app – this is just visual fallback */
-  .client-name { font-size: 0.8rem; }
+  .client-navbar { flex-direction: column; height: auto; padding: 1.5rem 1rem; gap: 1.5rem; }
+  .navbar-center { order: 3; width: 100%; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+  .navbar-logo, .logout-btn { order: 1; }
+  .welcome-title { font-size: 3rem; }
+  .achievement-grid { grid-template-columns: 1fr; }
 }

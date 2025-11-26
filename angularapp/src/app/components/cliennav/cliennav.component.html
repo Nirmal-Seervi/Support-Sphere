@@ -1,11 +1,12 @@
 <!-- client-home.component.html -->
+<div class="client-layout">
 <nav class="client-navbar">
   <div class="navbar-logo">
     SupportSphere
   </div>
   <div class="navbar-center">
     <span class="client-name">{{clientName}} / {{role}}</span>
-    <a class="nav-link" (click)="navigateToHome()">Home</a>
+    <!-- <a class="nav-link" (click)="navigateToHome()">Home</a> -->
     
     <div class="nav-dropdown" (mouseenter)="ticketsDropdown=true" (mouseleave)="ticketsDropdown=false">
       <a class="nav-link">Tickets</a>
@@ -32,37 +33,103 @@
       We're glad you're here. Your peace of mind is our top priority.
     </p>
   </div>
+   <!-- Achievements Grid -->
+   <div class="achievements-section">
+    <h2 class="section-title">We’re proud of what we’ve built together</h2>
 
-  <!-- Soothing Quotes Carousel / Static Cards -->
-  <div class="quotes-section">
-    <h2 class="quotes-heading">Take a deep breath — we've got you</h2>
-
-    <div class="quote-card">
-      <p class="quote-text">
-        “The best way out is always through.”
-      </p>
-      <p class="quote-author">— Robert Frost</p>
-    </div>
-
-    <div class="quote-card">
-      <p class="quote-text">
-        “You don’t have to control your thoughts. You just have to stop letting them control you.”
-      </p>
-      <p class="quote-author">— Dan Millman</p>
-    </div>
-
-    <div class="quote-card">
-      <p class="quote-text">
-        “Almost everything will work again if you unplug it for a few minutes… including you.”
-      </p>
-      <p class="quote-author">— Anne Lamott</p>
-    </div>
-
-    <div class="quote-card">
-      <p class="quote-text">
-        “In the middle of difficulty lies opportunity.”
-      </p>
-      <p class="quote-author">— Albert Einstein</p>
+    <div class="achievement-grid">
+      <div class="achievement-card">
+        <div class="achieve-icon trophy">🥇</div>
+        <h3>50,000+ Tickets Resolved</h3>
+        <p>in 2025 with <strong>98.7%</strong> satisfaction rate</p>
+      </div>
+      <div class="achievement-card">
+        <div class="achieve-icon star">⭐</div>
+        <h3>#1 Support Team Award</h3>
+        <p>Customer Excellence Awards 2025</p>
+      </div>
+      <div class="achievement-card">
+        <div class="achieve-icon team">👤</div>
+        <h3>120 Support Heroes</h3>
+        <p>across 8 countries, 24/7 coverage</p>
+      </div>
+      <div class="achievement-card">
+        <div class="achieve-icon rocket">📢</div>
+        <h3>Average Response: 42 sec</h3>
+        <p>industry best — down from 3 min last year</p>
+      </div>
     </div>
   </div>
+
+  <!-- Recent Highlights Timeline -->
+  <div class="events-section">
+    <h2 class="section-title">Recent Highlights</h2>
+    <div class="events-timeline">
+      <div class="event">
+        <div class="event-date">Nov 15</div>
+        <div class="event-content">
+          <h4>SupportSphere Annual Gala 2025</h4>
+          <p>Celebrated our top agents in Dubai — 12 agents awarded “Hero of the Year”</p>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-date">Oct 28</div>
+        <div class="event-content">
+          <h4>Launched AI Assistant “Nova”</h4>
+          <p>Reduced repetitive queries by <strong>46%</strong> overnight</p>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-date">Sep 05</div>
+        <div class="event-content">
+          <h4>Planted 10,000 trees</h4>
+          <p>with “One Ticket = One Tree” campaign</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="manager-footer">
+    <div class="footer-container">
+
+      <div class="footer-main">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <h2 class="footer-logo">SUPPORTSPHERE</h2>
+          <p class="footer-tagline">Make your world easy — one ticket at a time.</p>
+        </div>
+
+        <!-- Links -->
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h4>Product</h4>
+            <a routerLink="/features">Features</a>
+            <a routerLink="/pricing">Pricing</a>
+            <a routerLink="/integrations">Integrations</a>
+            <a href="#">API Docs</a>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Blog</a>
+            <a href="#">Press</a>
+          </div>
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <a routerLink="/help">Help Center</a>
+            <a href="#">Community</a>
+            <a href="#">Status</a>
+            <a href="#">Security</a>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Policy</a>
+            <a href="#">DPA</a>
+          </div>
+</div>
+</div>
+
+  
 </div>

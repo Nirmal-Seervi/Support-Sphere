@@ -31,12 +31,11 @@ const routes: Routes = [
   {path:'manager/viewFeedbacks',component:ManagerviewfeedbackComponent},
 
   {path:'clientNav',component:CliennavComponent},
-  {path:'client/ticketsview',component:ClientViewTicketsComponent},
-  {path: 'tickets/:id/feedback',component: ClientpostfeedbackComponent},
+  {path:'client/ticketsview/:id',component:ClientViewTicketsComponent},
+  {path:'tickets/:id/feedback',component: ClientpostfeedbackComponent},
   {path:'client/addTicket',component:TicketManagementComponent},
   {path:'client/feedbacks/:id',component:ClientviewfeedbackComponent},
   {path:'view-client-tickets/:id',component:TicketDetailsComponent},
-
   {path:'ticket-management/:id',component:TicketManagementComponent}
   
 

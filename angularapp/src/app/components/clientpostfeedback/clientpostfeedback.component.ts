@@ -74,7 +74,7 @@ export class ClientpostfeedbackComponent implements OnInit {
           this.success = true;
           console.log("check")
           this.error = '';
-          setTimeout(() => this.router.navigate(['']), 2000);
+          setTimeout(() => this.router.navigate(['/clientNav']), 2000);
         },
         error: (err) => {
           this.error = err.error?.message || 'Failed to submit feedback';

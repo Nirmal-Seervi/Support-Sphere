@@ -2,7 +2,6 @@ package com.examly.springapp;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.context.annotation.ComponentScan;
 
 import io.github.cdimascio.dotenv.Dotenv;
 
@@ -14,8 +13,9 @@ public class SpringappApplication {
 			.ignoreIfMalformed()
 			.ignoreIfMissing()
 			.load();
-   
-    	System.setProperty("DB_PASSWORD", dotenv.get("DB_PASSWORD"));
+
+			System.setProperty("DB_PASSWORD", dotenv.get("DB_PASSWORD"));
+
 		SpringApplication.run(SpringappApplication.class, args);
 	}
 

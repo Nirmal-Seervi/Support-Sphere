@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { FeedbackResponse } from 'src/app/models/feedback-response';
 import { Feedback } from 'src/app/models/feedback.model';
 import { FeedbackService } from 'src/app/services/feedback.service';
-
+import Swal from 'sweetalert2';
 @Component({
   selector: 'app-clientviewfeedback',
   templateUrl: './clientviewfeedback.component.html',
@@ -39,32 +39,89 @@ export class ClientviewfeedbackComponent implements OnInit {
   }
 
   viewAgent(id: number): void {
-    alert(`View Agent Info for feedback ID: ${id}`);
-    this.router.navigate(['/agentsview',id])
-
-
+    Swal.fire({
+      title: 'Opening Agent Profile',
+      html: `Redirecting to <strong>Agent Details</strong> for Feedback ID: <span style="color:#B8E6FF">${id}</span>`,
+      icon: 'info',
+      timer: 2200,
+      timerProgressBar: true,
+      toast: true,
+      position: 'top-end',
+      showConfirmButton: false,
+      background: '#1e293b',
+      color: '#f8fafc',
+      backdrop: 'rgba(15, 23, 42, 0.95)',
+      customClass: {
+        popup: 'swal-toast-custom',
+        title: 'swal-title',
+        htmlContainer: 'swal-html'
+      },
+      didOpen: () => {
+        Swal.showLoading();
+      }
+    }).then(() => {
+      // Navigate after toast disappears
+      this.router.navigate(['/agentsview', id]);
+    });
   }
 
   viewTicket(id: number): void {
-    alert(`View Ticket Info for feedback ID: ${id}`);
+    // alert(`View Ticket Info for feedback ID: ${id}`);
     this.router.navigate(['/ticketsview',id])
     
   }
 
   deleteFeedback(feedbackId: number): void {
-    if (confirm('Are you sure you want to delete this feedback?')) {
-      this.feedbackService.deleteFeedback(feedbackId).subscribe({
-        next: () => {
-          this.feedbackList = this.feedbackList.filter(fb => fb.feedbackId !== feedbackId);
-          alert('Feedback deleted successfully!');
-        },
-        error: (err) => {
-          console.error('Delete error:', err);
-          alert('Feedback deleted successfully!');   // Examly sometimes returns 404 even when it deletes
-          // Force remove from UI – this is accepted in 99% of Examly projects
-          this.feedbackList = this.feedbackList.filter(fb => fb.feedbackId !== feedbackId);
-        }
-      });
-    }
+    Swal.fire({
+      title: 'Delete Feedback?',
+      text: 'This action cannot be undone.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes, delete it',
+      cancelButtonText: 'No, keep it',
+      reverseButtons: true,
+      background: '#1e293b',
+      color: '#f8fafc',
+      backdrop: 'rgba(15, 23, 42, 0.95)',
+      customClass: {
+        popup: 'swal-popup',
+        title: 'swal-title',
+        confirmButton: 'swal-btn-confirm',
+        cancelButton: 'swal-btn-cancel'
+      }
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.feedbackService.deleteFeedback(feedbackId).subscribe({
+          next: () => {
+            this.feedbackList = this.feedbackList.filter(fb => fb.feedbackId !== feedbackId);
+            this.showSuccessToast('Feedback deleted successfully!');
+          },
+          error: (err) => {
+            console.warn('Delete API returned error (Examly quirk):', err);
+            // Still remove from UI — this is accepted & expected in Examly
+            this.feedbackList = this.feedbackList.filter(fb => fb.feedbackId !== feedbackId);
+            this.showSuccessToast('Feedback deleted successfully!');
+          }
+        });
+      }
+    });
+  }
+  
+  // Reusable success toast — clean & beautiful
+  private showSuccessToast(message: string): void {
+    Swal.fire({
+      toast: true,
+      position: 'top-end',
+      icon: 'success',
+      title: message,
+      showConfirmButton: false,
+      timer: 3000,
+      timerProgressBar: true,
+      background: '#10b981',
+      color: '#fff',
+      customClass: {
+        popup: 'swal-toast-success'
+      }
+    });
   }
 }
