@@ -18,7 +18,7 @@
   </div>
 
   <div class="feedback-action">
-    <button class="feedback-btn" (click)="addFeedback(ticket.ticketId)">
+    <button class="feedback-btn" (click)="addFeedback(ticket.ticketId)" [disabled]="ticket.status !== 'Resolved' ">
       Give Feedback
     </button>
 
@@ -37,7 +37,7 @@
 <div class="modal" *ngIf="showResolveModal">
   <div class="modal-content">
     <h3>Resolve Ticket</h3>
-    <p>Are you satisfied with the resolution of this ticket?</p>
+    <h4 style="color: whitesmoke;">Are you satisfied with the resolution of this ticket?</h4>
 
     <div class="satisfaction-buttons">
       <button class="btn-satisfied" 
@@ -53,7 +53,7 @@
     </div>
 
     <div class="form-group" style="margin-top: 20px;">
-      <label for="resolutionSummary"><strong>Resolution Summary <span style="color:red">*</span></strong></label>
+      <label for="resolutionSummary" style="color: whitesmoke;"><strong>Resolution Summary <span style="color:red">*</span></strong></label>
       <textarea 
         id="resolutionSummary" 
         [(ngModel)]="resolutionSummary" 

@@ -30,7 +30,7 @@ export class FeedbackService {
   
 
   deleteFeedback(feedbackId:number):Observable<void>{
-    return this.httpClient.delete<void>(this.apiUrl+"/"+feedbackId);
+    return this.httpClient.delete<void>(this.apiUrl+"/api/feedback"+"/"+feedbackId);
   }
 
 

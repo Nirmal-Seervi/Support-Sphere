@@ -85,6 +85,12 @@ const routes: Routes = [
     data: { roles: ['Client'] }
   },
   {
+    path: 'client/ticketsview/:id',
+    component: ClientViewTicketsComponent,
+    canMatch: [RoleGuard],
+    data: { roles: ['Client'] }
+  },
+  {
     path: 'client/addTicket',
     component: TicketManagementComponent,
     canMatch: [RoleGuard],

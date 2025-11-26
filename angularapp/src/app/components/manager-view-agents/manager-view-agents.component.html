@@ -7,15 +7,15 @@
         <input 
           type="text" 
           placeholder="Search by Name or Expertise" 
-          [(ngModel)]="search" 
+          [(ngModel)]="search"
           (input)="searchByNameOrExpertise()"
         />
       </div>
   
       <div class="filter-box">
         <select [(ngModel)]="selectedStatus" (change)="filterByStatus()">
-          <option value="">All Status</option>
-          <option *ngFor="let item of Status" [value]="item">{{ item }}</option>
+          <option value=""></option>
+          <option *ngFor="let item of Status" [value]="item" style="color: black;">{{ item }}</option>
         </select>
       </div>
     </div>
@@ -32,7 +32,7 @@
         <div class="col expertise">{{ a.expertise }}</div>
         <div class="col status">
           <span class="status-tag" [class.active]="a.status === 'Active'">
-            {{ a.status }}`
+            {{ a.status }}
           </span>
         </div>
         <div class="col actions">

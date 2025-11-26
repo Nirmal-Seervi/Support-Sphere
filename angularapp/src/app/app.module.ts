@@ -46,7 +46,7 @@ import { RoleGuard } from './guards/role.guard';
     SupportAgentManagementComponent,
     SupportedAgentsComponent,
     TicketDetailsComponent,
-    TicketManagementComponent
+    TicketManagementComponent,
   ],
   imports: [
     BrowserModule,
@@ -54,7 +54,7 @@ import { RoleGuard } from './guards/role.guard';
     HttpClientModule,
     FormsModule,
     ReactiveFormsModule,
-    CommonModule
+    CommonModule,
 
   ],
   providers: [

@@ -42,6 +42,7 @@ export class SupportedAgentsComponent implements OnInit {
     // Use the correct service method to get tickets by agent
     this.service.getTicketsByAgentId(agent.agentId).subscribe({
       next: (tickets) => {
+        console.log("llll")
         this.selectedAgentTickets = tickets || [];
       },
       error: (err) => {

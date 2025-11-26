@@ -9,6 +9,7 @@
         <div class="toast-body">{{ successMessage }}</div>
         <button type="button" class="toast-close" (click)="showSuccessToast = false">&times;</button>
       </div>
+      <button class="toast-close" (click)="showSuccessToast = false">×</button>
     </div>
 
     <!-- ERROR TOAST -->
@@ -17,6 +18,7 @@
         <div class="toast-body">{{ errorMessage }}</div>
         <button type="button" class="toast-close" (click)="showErrorToast = false">&times;</button>
       </div>
+      <button class="toast-close" (click)="showErrorToast = false">×</button>
     </div>
 
     <!-- STEP 1: REGISTRATION FORM (only shown if OTP not sent yet) -->
@@ -41,6 +43,18 @@
           <div class="text-danger small" *ngIf="password.touched && password.invalid">
             Minimum 6 characters required
           </div>
+
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Confirm Password <span class="text-danger">*</span></label>
+          <input type="password" class="form-control" [(ngModel)]="user.confirmPassword" 
+                 name="confirmPassword" #confirmPassword="ngModel" required />
+          
+          <!-- Simple template-driven mismatch message -->
+          <div class="text-danger small" 
+               *ngIf="confirmPassword.touched && user.password !== user.confirmPassword">
+            Passwords do not match
+          </div>
         </div>
 
         <!-- Username -->
@@ -61,9 +75,10 @@
           <label class="form-label">Role <span class="text-danger">*</span></label>
           <select class="form-select" [(ngModel)]="user.userRole" name="userRole" required #role="ngModel">
             <option value="" disabled>Select role</option>
-            <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+            <option *ngFor="let r of roles" [value]="r" style="color: black;">{{ r }}</option>
           </select>
         </div>
+
 
         <button type="submit" class="btn btn-primary w-100" [disabled]="f.invalid || loading">
           <span *ngIf="!loading">Send OTP</span>
@@ -71,9 +86,9 @@
           <span *ngIf="loading" class="ms-2">Sending OTP...</span>
         </button>
 
-        <div class="text-center mt-3">
+        <!-- <div class="text-center mt-3">
           <a routerLink="/login" class="text-decoration-none">Already have an account? Login</a>
-        </div>
+        </div> -->
       </form>
     </div>
 
@@ -90,7 +105,7 @@
           maxlength="6"
           [(ngModel)]="otp" 
           placeholder="Enter OTP"
-          style="letter-spacing: 10px; font-size: 1.5rem;"
+          
           (keyup.enter)="verifyOtp()"
         />
       </div>
@@ -106,5 +121,15 @@
       </button>
     </div>
 
-  </div>
-</div>
+        <div class="text-center mt-4">
+          <p class="text-muted">
+            Already have an account? 
+            <a routerLink="/login" class="link-aero">Login here</a>
+          </p>
+        </div>
+    </div>
+
+    <!-- <div class="brand-footer">
+      <p>© 2025 SUPPORTSPHERE — Make your world easy</p>
+    </div>
+  </div> -->

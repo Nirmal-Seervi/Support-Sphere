@@ -1,5 +1,6 @@
 <div class="ticket-container">
   <h2>Your Tickets</h2>
+  <button class="back-btn" routerLink="/clientNav">Back</button>
 
 <!-- Search and Filter -->
   
@@ -11,7 +12,7 @@
     <div>
       <label>Filter by Priority:</label>
       <select [(ngModel)]="selectedPriority" (change)="getTicketsByPriority()">
-        <option *ngFor="let priority of priorities" [value]="priority">{{priority}}</option>
+        <option *ngFor="let priority of priorities" [value]="priority" style="color: black;">{{priority}}</option>
       </select>
     </div>
   </div>
@@ -31,7 +32,7 @@
     </tr>
   </thead>
   <tbody>
-    <tr *ngFor="let ticket of filteredTickets; let i = index">
+    <tr *ngFor="let ticket of filteredTickets; let i = index" >
       <td>{{ i + 1 }}</td>
       <td>{{ ticket.title }}</td>
       <td>{{ ticket.issueCategory }}</td>

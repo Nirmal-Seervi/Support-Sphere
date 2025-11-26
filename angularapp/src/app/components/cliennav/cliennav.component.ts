@@ -10,11 +10,11 @@ import { AuthService } from 'src/app/services/auth.service';
 export class CliennavComponent {
 
   ticketsDropdown = false;
-  feedbackDropdown = false;
-
+  feedbackDropdown=false;
 
   clientName: string = " ";
   role: string = " ";
+  
 
   constructor(private router: Router, private authService:AuthService) {}
 
@@ -25,8 +25,6 @@ export class CliennavComponent {
   }
 
   logout(): void {
-    // Clear session and redirect to login
-    localStorage.clear();
     this.router.navigate(['/login']);
   }
 
@@ -36,7 +34,7 @@ export class CliennavComponent {
 
 
   navigateToTickets() {
-    this.router.navigateByUrl('client/ticketsview')
+    this.router.navigateByUrl('client/ticketsview/'+this.authService.getAuthenticatedUserId())
     }
 
   navigateToAgents() {
@@ -46,12 +44,6 @@ export class CliennavComponent {
        console.log(this.authService.getAuthenticatedUserId());
         this.router.navigateByUrl('client/feedbacks/'+this.authService.getAuthenticatedUserId());
         }
-      
-
-
-
-  
-
 }
 
 

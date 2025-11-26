@@ -74,6 +74,7 @@ public class FeedbackController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
+
     @PreAuthorize("hasRole('CLIENT')")
     @GetMapping("api/feedback/user/{userId}")
     public ResponseEntity<?> getFeedbackByUserId(@PathVariable long userId){

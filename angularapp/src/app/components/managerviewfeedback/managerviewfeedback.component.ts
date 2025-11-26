@@ -26,7 +26,7 @@ export class ManagerviewfeedbackComponent implements OnInit {
 
 
   filterByCategory(){
-    if(this.selectedFilter=='All')
+    if(this.selectedFilter==='All')
     this.filteredFeedBacks=this.feedBacks
     else{
       this.filteredFeedBacks=this.feedBacks.filter(p=>p.category===this.selectedFilter)

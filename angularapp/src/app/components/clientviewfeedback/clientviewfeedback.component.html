@@ -1,4 +1,5 @@
 <div class="feedback-page">
+  <button class="back-btn" routerLink="/clientNav">Back</button>
 
   <h1 class="page-title">My Feedback</h1>
 
@@ -26,10 +27,7 @@
       </div>
 
       <div class="actions">
-        <button class="btn view-agent" (click)="viewAgent(fb.feedbackId)">
-          View Agent
-        </button>
-        <button class="btn view-ticket" (click)="viewTicket(fb.feedbackId)">
+        <button class="btn view-ticket" (click)="viewTicket(fb.ticketId)">
           View Ticket
         </button>
         <button class="btn delete" (click)="deleteFeedback(fb.feedbackId)">

@@ -33,7 +33,7 @@ public class TicketController {
         }
     }
     @GetMapping("api/ticket")
-   @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
+    @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     public ResponseEntity<?> getAllTickets(){
         try {
             System.out.println("what happend");
@@ -61,7 +61,7 @@ public class TicketController {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
-    @PreAuthorize("hasRole('CLIENT')")
+    @PreAuthorize("hasAnyRole('CLIENT','MANAGER')")
     @DeleteMapping("api/ticket/{ticketId}")
     public ResponseEntity<?> deleteTicket(@PathVariable Long ticketId){
         try {
@@ -74,8 +74,12 @@ public class TicketController {
     @GetMapping("api/ticket/user/{userId}")
     public ResponseEntity<?> getTicketsUserId(@PathVariable Long userId){
         try {
+            System.out.println("I am here");
+
             return new ResponseEntity<>( ticketService.getTicketsByUserId(userId),HttpStatusCode.valueOf(200));
         } catch (Exception e) {
+            System.out.println("error");
+            
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
     }
