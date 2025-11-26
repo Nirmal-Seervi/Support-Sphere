@@ -8,7 +8,7 @@
     <span class="client-name">{{clientName}} / {{role}}</span>
     <!-- <a class="nav-link" (click)="navigateToHome()">Home</a> -->
     
-    <div class="nav-dropdown" (mouseenter)="ticketsDropdown=true" (mouseleave)="ticketsDropdown=false">
+    <div class="nav-dropdown" (mouseenter)="ticketsDropdown=true">
       <a class="nav-link">Tickets</a>
       <div class="dropdown-menu" *ngIf="ticketsDropdown">
         <a class="dropdown-item" routerLink="/client/addTicket">Add Ticket</a>
