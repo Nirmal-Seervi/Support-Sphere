@@ -1,4 +1,3 @@
-import { SupportAgent } from "./support-agent.model";
 
 export interface Ticket {
 
