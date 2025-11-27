@@ -12,15 +12,17 @@
       </div>
       <div class="summary-item">
         <h3>Open Tickets</h3>
-        <p>{{ satisfiedCount }}</p>
+        <p>{{ OpenCount }}</p>
       </div>
       <div class="summary-item">
         <h3>Resolved Tickets</h3>
-        <p>{{ unsatisfiedCount }}</p>
+        <p>{{ resolvedCount }}</p>
       </div>
       <div class="summary-item">
         <h3>Agents</h3>
         <p>{{ supportAgents.length }}</p>
+        <small >Active:{{inactiveCount}} </small><br>
+        <small >Inactive:{{activeCount}}</small>
       </div>
     </section>
   </div>

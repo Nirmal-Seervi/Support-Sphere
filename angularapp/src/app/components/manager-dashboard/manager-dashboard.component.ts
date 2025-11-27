@@ -20,8 +20,12 @@ export class ManagerDashboardComponent implements OnInit {
   tickets:Ticket[]=[]
   feedbacks:Feedback[]=[]
   supportAgents:SupportAgent[]=[]
-  satisfiedCount:number=0
-  unsatisfiedCount:number=0
+  OpenCount:number=0
+  resolvedCount:number=0
+  activeCount:number=0
+  inactiveCount:number=0
+
+  
   
   constructor(private service:TicketService,private feedbackService:FeedbackService,private supportService:SupportAgentService){}
   ngOnInit(): void {
@@ -30,14 +34,23 @@ export class ManagerDashboardComponent implements OnInit {
       console.log(data)
       this.tickets.forEach(t => {
         if(t.status==='Open'){
-        this.satisfiedCount++}
+        this.OpenCount++}
         if(t.status==='Resolved')
-        this.unsatisfiedCount++})
+        this.resolvedCount++})
     })
     this.feedbackService.getAllFeedbacks().subscribe(data=>this.feedbacks=data)
-    this.supportService.getAllAgents().subscribe(data=>this.supportAgents=data)
+    this.supportService.getAllAgents().subscribe(data=>{
+      this.supportAgents=data
+      this.supportAgents.forEach(a=>{
+        if(a.status==="Active"){
+          this.activeCount++
+        }
+        if(a.status==="Inactive"){
+          this.inactiveCount++
+        }
+      })
+    })
   }
-  
 
   }
 
