@@ -1,4 +1,5 @@
 <app-c-nav></app-c-nav>
+
 <div class="ticket-container">
   <h2>Your Tickets</h2>
 
@@ -55,16 +56,16 @@
 
   <!-- Pagination Section -->
   <div class="pagination-section">
-    <div class="pagination-info">
+    <!-- <div class="pagination-info">
       Showing {{ getShowingStart() }} to {{ getShowingEnd() }} of {{ filteredTickets.length }} ticket{{ filteredTickets.length !== 1 ? 's' : '' }}
-    </div>
+    </div> -->
 
     <div class="pagination-controls">
       <button 
         class="pagination-btn" 
         [disabled]="currentPage === 0"
         (click)="previousPage()">
-        Previous
+        <
       </button>
 
       <div class="page-numbers">
@@ -81,7 +82,7 @@
         class="pagination-btn"
         [disabled]="currentPage >= totalPages - 1"
         (click)="nextPage()">
-        Next
+        >
       </button>
     </div>
   </div>

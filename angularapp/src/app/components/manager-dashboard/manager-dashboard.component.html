@@ -9,6 +9,7 @@
       <div class="summary-item">
         <h3>Tickets</h3>
         <p>{{ tickets.length }}</p>
+        <small>New Ticket:{{newTicket}}</small>
       </div>
       <div class="summary-item">
         <h3>Open Tickets</h3>
@@ -16,7 +17,9 @@
       </div>
       <div class="summary-item">
         <h3>Resolved Tickets</h3>
-        <p>{{ resolvedCount }}</p>
+        <p>{{ unsatisfiedCount }}</p>
+        <small>Happy:{{happyClient}}</small><br>
+        <small>Sad:{{sadClient}}</small>
       </div>
       <div class="summary-item">
         <h3>Agents</h3>

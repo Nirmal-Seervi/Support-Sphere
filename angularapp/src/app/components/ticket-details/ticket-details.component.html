@@ -18,7 +18,8 @@
   </div>
 
   <div class="feedback-action">
-    <button class="feedback-btn" (click)="addFeedback(ticket.ticketId)" [disabled]="ticket.status !== 'Resolved' ">
+    <button class="feedback-btn"  [disabled]="ticket.status !== 'Resolved' "
+    [class.disabled]="ticket.status === 'Resolved' || ticket.status === 'Closed'">
       Give Feedback
     </button>
 
@@ -28,7 +29,7 @@
       (click)="openResolveModal()" 
       [disabled]="ticket.status === 'Resolved' || ticket.status === 'Closed'"
       [class.disabled]="ticket.status === 'Resolved' || ticket.status === 'Closed'">
-      Resolve Ticket
+      Close Ticket
     </button>
   </div>
 </div>

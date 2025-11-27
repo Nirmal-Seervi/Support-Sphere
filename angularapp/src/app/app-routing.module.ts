@@ -16,32 +16,114 @@ import { TicketManagementComponent } from './components/ticket-management/ticket
 import { ClientpostfeedbackComponent } from './components/clientpostfeedback/clientpostfeedback.component';
 import { ClientviewfeedbackComponent } from './components/clientviewfeedback/clientviewfeedback.component';
 import { TicketDetailsComponent } from './components/ticket-details/ticket-details.component';
+import { RoleGuard } from './guards/role.guard';
+import { ErrorComponent } from './components/error/error.component';
 
 const routes: Routes = [
-  {path:'',component:HomePageComponent},
-  {path:'login',component:LoginComponent},
-  {path:'register',component:SignupComponent},
+  { path: '', component: HomePageComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'register', component: SignupComponent },
 
-  {path:'managerNav',component:ManagernavComponent},
-  {path:'manager/viewSupportAgent',component:ManagerViewAgentsComponent},
-  {path:'manager/dashboard',component:ManagerDashboardComponent},
-  {path:'manager/addSupportAgent',component:SupportAgentManagementComponent},
-  {path:'manager/addSupportAgent/:id',component:SupportAgentManagementComponent},
-  {path:'manager/viewTickets', component:ManagerViewTicketsComponent},
-  {path:'manager/viewFeedbacks',component:ManagerviewfeedbackComponent},
+  // PUBLIC OR NO AUTH NEEDED
+  { path: 'error', component: ErrorComponent }, // if you have one
 
-  {path:'clientNav',component:CliennavComponent},
-  {path:'client/ticketsview/:id',component:ClientViewTicketsComponent},
-  {path:'tickets/:id/feedback',component: ClientpostfeedbackComponent},
-  {path:'client/addTicket',component:TicketManagementComponent},
-  {path:'client/feedbacks/:id',component:ClientviewfeedbackComponent},
-  {path:'view-client-tickets/:id',component:TicketDetailsComponent},
-  {path:'ticket-management/:id',component:TicketManagementComponent}
-  
+  // MANAGER ROUTES — ONLY FOR Manager ROLE
+  {
+    path: 'managerNav',
+    component: ManagernavComponent,
+    canMatch: [RoleGuard],
+    data: { roles: ['Manager'] }
+  },
+  {
+    path: 'manager/dashboard',
+    component: ManagerDashboardComponent,
+    canMatch: [RoleGuard],
+    data: { roles: ['Manager'] }
+  },
+  {
+    path: 'manager/viewSupportAgent',
+    component: ManagerViewAgentsComponent,
+    canMatch: [RoleGuard],
+    data: { roles: ['Manager'] }
+  },
+  {
+    path: 'manager/addSupportAgent',
+    component: SupportAgentManagementComponent,
+    canMatch: [RoleGuard],
+    data: { roles: ['Manager'] }
+  },
+  {
+    path: 'manager/addSupportAgent/:id',
+    component: SupportAgentManagementComponent,
+    canMatch: [RoleGuard],
+    data: { roles: ['Manager'] }
+  },
+  {
+    path: 'manager/viewTickets',
+    component: ManagerViewTicketsComponent,
+    canMatch: [RoleGuard],
+    data: { roles: ['Manager'] }
+  },
+  {
+    path: 'manager/viewFeedbacks',
+    component: ManagerviewfeedbackComponent,
+    canMatch: [RoleGuard],
+    data: { roles: ['Manager'] }
+  },
 
+  // CLIENT ROUTES — ONLY FOR Client ROLE
+  {
+    path: 'clientNav',
+    component: CliennavComponent,
+    canMatch: [RoleGuard],
+    data: { roles: ['Client'] }
+  },
+  {
+    path: 'client/ticketsview',
+    component: ClientViewTicketsComponent,
+    canMatch: [RoleGuard],
+    data: { roles: ['Client'] }
+  },
+  {
+    path: 'client/ticketsview/:id',
+    component: ClientViewTicketsComponent,
+    canMatch: [RoleGuard],
+    data: { roles: ['Client'] }
+  },
+  {
+    path: 'client/addTicket',
+    component: TicketManagementComponent,
+    canMatch: [RoleGuard],
+    data: { roles: ['Client'] }
+  },
+  {
+    path: 'tickets/:id/feedback',
+    component: ClientpostfeedbackComponent,
+    canMatch: [RoleGuard],
+    data: { roles: ['Client'] }
+  },
+  {
+    path: 'client/feedbacks/:id',
+    component: ClientviewfeedbackComponent,
+    canMatch: [RoleGuard],
+    data: { roles: ['Client'] }
+  },
+  {
+    path: 'view-client-tickets/:id',
+    component: TicketDetailsComponent,
+    canMatch: [RoleGuard],
+    data: { roles: ['Client'] }
+  },
+  {
+    path: 'ticket-management/:id',
+    component: TicketManagementComponent,
+    canMatch: [RoleGuard],
+    data: { roles: ['Client', 'Manager'] } // both can edit?
+  },
 
+  // FALLBACK
+  { path: '**', redirectTo: '' }
 ];
-
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]

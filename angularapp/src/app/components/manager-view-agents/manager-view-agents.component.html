@@ -45,9 +45,9 @@
 
   <!-- Pagination Section -->
   <div class="pagination-section">
-    <div class="pagination-info">
+    <!-- <div class="pagination-info">
       Showing {{ getShowingStart() }} to {{ getShowingEnd() }} of {{ filteredAgents.length }} agents
-    </div>
+    </div> -->
 
     <div class="pagination-controls">
       <!-- Previous Button -->
@@ -55,7 +55,7 @@
         class="pagination-btn" 
         [disabled]="currentPage === 0"
         (click)="previousPage()">
-        Previous
+        <
       </button>
 
       <!-- Page Numbers -->
@@ -74,7 +74,7 @@
         class="pagination-btn"
         [disabled]="currentPage >= totalPages - 1"
         (click)="nextPage()">
-        Next
+        >
       </button>
     </div>
   </div>

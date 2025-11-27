@@ -23,6 +23,7 @@ import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { JwtInterceptor } from './interceptors/jwt.interceptor';
+import { RoleGuard } from './guards/role.guard';
 import { CNavComponent } from './components/c-nav/c-nav.component';
 import { MNavComponent } from './components/m-nav/m-nav.component';
 

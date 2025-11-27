@@ -25,49 +25,17 @@ export class ClientviewfeedbackComponent implements OnInit {
     console.log(userId)
     if (userId) {
       this.feedbackService.getAllFeedbacksByUserId(+userId).subscribe(data => {
-        console.log(userId)
+        console.log(data)
         this.feedbackList = data;
         this.isLoading = false;
       });
     } else {
-      // this.feedbackService.getAllFeedbacks().subscribe(data => {
-      //   this.feedbackList = data;
-      //   this.isLoading = false;
-      // });
       this.isLoading = false;
     }
   }
 
-  viewAgent(id: number): void {
-    Swal.fire({
-      title: 'Opening Agent Profile',
-      html: `Redirecting to <strong>Agent Details</strong> for Feedback ID: <span style="color:#B8E6FF">${id}</span>`,
-      icon: 'info',
-      timer: 2200,
-      timerProgressBar: true,
-      toast: true,
-      position: 'top-end',
-      showConfirmButton: false,
-      background: '#1e293b',
-      color: '#f8fafc',
-      backdrop: 'rgba(15, 23, 42, 0.95)',
-      customClass: {
-        popup: 'swal-toast-custom',
-        title: 'swal-title',
-        htmlContainer: 'swal-html'
-      },
-      didOpen: () => {
-        Swal.showLoading();
-      }
-    }).then(() => {
-      // Navigate after toast disappears
-      this.router.navigate(['/agentsview', id]);
-    });
-  }
-
   viewTicket(id: number): void {
-    // alert(`View Ticket Info for feedback ID: ${id}`);
-    this.router.navigate(['/ticketsview',id])
+    this.router.navigateByUrl('view-client-tickets/'+id)
     
   }
 

@@ -67,16 +67,16 @@
 
   <!-- Pagination Section -->
   <div class="pagination-section">
-    <div class="pagination-info">
+    <!-- <div class="pagination-info">
       Showing {{ getShowingStart() }} to {{ getShowingEnd() }} of {{ filteredFeedBacks.length }} feedback{{ filteredFeedBacks.length !== 1 ? 's' : '' }}
-    </div>
+    </div> -->
 
     <div class="pagination-controls">
       <button 
         class="pagination-btn" 
         [disabled]="currentPage === 0"
         (click)="previousPage()">
-        Previous
+        <
       </button>
 
       <div class="page-numbers">
@@ -93,7 +93,7 @@
         class="pagination-btn"
         [disabled]="currentPage >= totalPages - 1"
         (click)="nextPage()">
-        Next
+        >
       </button>
     </div>
   </div>
@@ -101,5 +101,61 @@
 
 <!-- Reusable Detail Modal (unchanged) -->
 <div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
-  <!-- Modal content remains exactly the same -->
+  <div class="modal-content large" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="closeModal()">×</button>
+    <h3>{{ modalTitle }}</h3>
+
+    <!-- USER DETAILS -->
+    <div *ngIf="modalType === 'user' && selectedData">
+      <p><strong>ID:</strong> {{ selectedData.userId }}</p>
+      <p><strong>Username:</strong> {{ selectedData.username }}</p>
+      <p><strong>Email:</strong> {{ selectedData.email }}</p>
+      <p><strong>Mobile:</strong> {{ selectedData.mobileNumber || 'N/A' }}</p>
+      <p><strong>Role:</strong> {{ selectedData.userRole }}</p>
+    </div>
+
+    <!-- TICKET DETAILS -->
+    <div *ngIf="modalType === 'ticket' && selectedData">
+      <p><strong>Ticket ID:</strong> #{{ selectedData.ticketId }}</p>
+      <p><strong>Title:</strong> {{ selectedData.title }}</p>
+      <p><strong>Description:</strong> {{ selectedData.description }}</p>
+      <p><strong>Category:</strong> {{ selectedData.issueCategory }}</p>
+      <p><strong>Priority:</strong> 
+        <span class="badge priority" [ngClass]="selectedData.priority.toLowerCase()">
+          {{ selectedData.priority }}
+        </span>
+      </p>
+      <p><strong>Status:</strong> 
+        <span class="badge status" 
+              [ngClass]="{
+                'open': selectedData.status === 'Open' || selectedData.status === 'In Progress',
+                'resolved': selectedData.status === 'Resolved' || selectedData.status === 'Closed'
+              }">
+          {{ selectedData.status }}
+        </span>
+      </p>
+      <p><strong>Created:</strong> {{ selectedData.createdDate | date:'medium' }}</p>
+      <p><strong>Resolved:</strong> {{ selectedData.resolutionDate | date:'medium' || 'Not Resolved' }}</p>
+    </div>
+
+    <!-- AGENT DETAILS (from ticket.supportAgent) -->
+    <div *ngIf="modalType === 'agent' && selectedData">
+      <p><strong>Agent ID:</strong> {{ selectedData.agentId }}</p>
+      <p><strong>Name:</strong> {{ selectedData.name }}</p>
+      <p><strong>Email:</strong> {{ selectedData.email }}</p>
+      <p><strong>Phone:</strong> {{ selectedData.phone || 'N/A' }}</p>
+      <p><strong>Experience:</strong> {{ selectedData.experience }} years</p>
+      <p><strong>Expertise:</strong> {{ selectedData.expertise }}</p>
+      <p><strong>Shift Timing:</strong> {{ selectedData.shiftTiming }}</p>
+      <p><strong>Status:</strong> 
+        <span [ngClass]="{'text-success': selectedData.status === 'Active', 'text-danger': selectedData.status !== 'Active'}">
+          {{ selectedData.status }}
+        </span>
+      </p>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-close" (click)="closeModal()">Close</button>
+    </div>
+  </div>
 </div>

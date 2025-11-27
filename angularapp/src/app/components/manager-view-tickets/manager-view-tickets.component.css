@@ -283,15 +283,13 @@ select {
 /* Pagination Styles - Maintaining existing theme */
 
 .pagination-section {
+  max-width: 900px;
+  margin-left: 32rem ;
+  padding: 5px;
+  border-radius: 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 2rem;
-  padding: 1.5rem;
-  background: rgba(15, 23, 42, 0.4);
-  border: 1px solid rgba(184, 230, 255, 0.15);
-  border-radius: 16px;
-  backdrop-filter: blur(10px);
 }
 
 .pagination-info {

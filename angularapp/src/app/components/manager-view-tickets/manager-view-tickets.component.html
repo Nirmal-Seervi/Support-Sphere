@@ -91,9 +91,9 @@
 
     <!-- Pagination Controls -->
     <div class="pagination-section">
-      <div class="pagination-info">
+      <!-- <div class="pagination-info">
         Showing {{ getShowingStart() }} to {{ getShowingEnd() }} of {{ filteredTicket.length }} tickets
-      </div>
+      </div> -->
       
       <div class="pagination-controls">
         <!-- Previous Button -->
@@ -101,7 +101,7 @@
           class="pagination-btn" 
           [disabled]="currentPage === 0"
           (click)="previousPage()">
-          <i class="previous-icon">‹</i> 
+          <
         </button>
 
         <!-- Page Numbers -->
@@ -120,7 +120,7 @@
           class="pagination-btn"
           [disabled]="currentPage >= totalPages - 1"
           (click)="nextPage()">
-          <i class="next-icon">›</i>
+          >
         </button>
       </div>
     </div>

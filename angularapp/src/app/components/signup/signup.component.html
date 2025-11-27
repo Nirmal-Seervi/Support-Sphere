@@ -1,158 +1,125 @@
-<!-- register.component.html -->
-<div class="login-wrapper">
-  <div class="login-container">
+<!-- register.component.html — FINAL OTP VERSION -->
 
-    <!-- Success Toast -->
-    <div class="toast toast-success" 
-         *ngIf="showSuccessToast" 
-         [@fadeInOut]>
-      <div class="toast-body">
-        Registration successful! Welcome aboard
+<div class="auth-page">
+  <div class="auth-card">
+
+    <!-- SUCCESS TOAST -->
+    <div class="toast-container" *ngIf="showSuccessToast">
+      <div class="toast toast-success">
+        <div class="toast-body">{{ successMessage }}</div>
+        <button type="button" class="toast-close" (click)="showSuccessToast = false">&times;</button>
       </div>
       <button class="toast-close" (click)="showSuccessToast = false">×</button>
     </div>
 
-    <!-- Error Toast -->
-    <div class="toast toast-error" 
-         *ngIf="showErrorToast" 
-         [@fadeInOut]>
-      <div class="toast-body">
-        {{ errorMessage }}
+    <!-- ERROR TOAST -->
+    <div class="toast-container" *ngIf="showErrorToast">
+      <div class="toast toast-error">
+        <div class="toast-body">{{ errorMessage }}</div>
+        <button type="button" class="toast-close" (click)="showErrorToast = false">&times;</button>
       </div>
       <button class="toast-close" (click)="showErrorToast = false">×</button>
     </div>
 
-    <!-- Register Card -->
-    <div class="login-card">
-      <div class="text-center mb-5">
-        <p class="tagline">Create your account and start simplifying support today.</p>
-      </div>
-
-      <form #f="ngForm" (ngSubmit)="register(f)" novalidate autocomplete="off">
-        <h2 class="form-title">Create Account</h2>
-
-        <!-- Username -->
-        <div class="form-group">
-          <label for="username">Username <span class="required">*</span></label>
-          <input
-            type="text"
-            id="username"
-            name="username"
-            class="form-control"
-            [(ngModel)]="user.username"
-            required
-            minlength="3"
-            maxlength="20"
-            pattern="^[a-zA-Z0-9._-]{3,20}$"
-            #username="ngModel"
-            placeholder="johndoe"
-            [class.is-invalid]="username.touched && username.invalid"
-          />
-          <div class="error-text" *ngIf="username.touched && username.invalid">
-            <small *ngIf="username.errors?.['required']">Username is required.</small>
-            <small *ngIf="username.errors?.['minlength']">At least 3 characters.</small>
-            <small *ngIf="username.errors?.['maxlength']">Max 20 characters.</small>
-            <small *ngIf="username.errors?.['pattern']">Only letters, numbers, ., _, - allowed.</small>
-          </div>
-        </div>
+    <!-- STEP 1: REGISTRATION FORM (only shown if OTP not sent yet) -->
+    <div *ngIf="!otpSent">
+      <form #f="ngForm" (ngSubmit)="sendOtp(f)" novalidate class="container mt-4" autocomplete="off">
+        <h2 class="mb-4 text-center">Create Account</h2>
 
         <!-- Email -->
-        <div class="form-group">
-          <label for="email">Email Address <span class="required">*</span></label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            class="form-control"
-            [(ngModel)]="user.email"
-            required
-            email
-            #email="ngModel"
-            placeholder="you@example.com"
-            [class.is-invalid]="email.touched && email.invalid"
-          />
-          <div class="error-text" *ngIf="email.touched && email.invalid">
-            <small *ngIf="email.errors?.['required']">Email is required.</small>
-            <small *ngIf="email.errors?.['email']">Please enter a valid email address.</small>
-          </div>
-        </div>
-
-        <!-- Mobile Number -->
-        <div class="form-group">
-          <label for="mobileNumber">Mobile Number <span class="required">*</span></label>
-          <input
-            type="tel"
-            id="mobileNumber"
-            name="mobileNumber"
-            class="form-control"
-            [(ngModel)]="user.mobileNumber"
-            required
-            pattern="^[0-9]{10}$"
-            #mobileNumber="ngModel"
-            placeholder="9876543210"
-            [class.is-invalid]="mobileNumber.touched && mobileNumber.invalid"
-          />
-          <div class="error-text" *ngIf="mobileNumber.touched && mobileNumber.invalid">
-            <small *ngIf="mobileNumber.errors?.['required']">Mobile number is required.</small>
-            <small *ngIf="mobileNumber.errors?.['pattern']">Must be exactly 10 digits.</small>
+        <div class="mb-3">
+          <label class="form-label">Email <span class="text-danger">*</span></label>
+          <input type="email" class="form-control" [(ngModel)]="user.email" name="email" #email="ngModel" required email />
+          <div class="text-danger small" *ngIf="email.touched && email.invalid">
+            <span *ngIf="email.errors?.['required']">Email is required</span>
+            <span *ngIf="email.errors?.['email']">Invalid email format</span>
           </div>
         </div>
 
         <!-- Password -->
-        <div class="form-group">
-          <label for="password">Password <span class="required">*</span></label>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            class="form-control"
-            [(ngModel)]="user.password"
-            required
-            minlength="8"
-            pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}"
-            #password="ngModel"
-            placeholder="Create a strong password"
-            [class.is-invalid]="password.touched && password.invalid"
-          />
-          <div class="error-text" *ngIf="password.touched && password.invalid">
-            <small *ngIf="password.errors?.['required']">Password is required.</small>
-            <small *ngIf="password.errors?.['minlength']">Minimum 8 characters.</small>
-            <small *ngIf="password.errors?.['pattern']">
-              Must contain uppercase, lowercase, and a number.
-            </small>
+        <div class="mb-3">
+          <label class="form-label">Password <span class="text-danger">*</span></label>
+          <input type="password" class="form-control" [(ngModel)]="user.password" name="password" #password="ngModel" required minlength="6" />
+          <div class="text-danger small" *ngIf="password.touched && password.invalid">
+            Minimum 6 characters required
           </div>
+
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Confirm Password <span class="text-danger">*</span></label>
+          <input type="password" class="form-control" [(ngModel)]="user.confirmPassword" 
+                 name="confirmPassword" #confirmPassword="ngModel" required />
+          
+          <!-- Simple template-driven mismatch message -->
+          <div class="text-danger small" 
+               *ngIf="confirmPassword.touched && user.password !== user.confirmPassword">
+            Passwords do not match
+          </div>
+        </div>
+
+        <!-- Username -->
+        <div class="mb-3">
+          <label class="form-label">Username <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" [(ngModel)]="user.username" name="username" #username="ngModel" required minlength="3" />
+        </div>
+
+        <!-- Mobile Number -->
+        <div class="mb-3">
+          <label class="form-label">Mobile Number <span class="text-danger">*</span></label>
+          <input type="tel" class="form-control" [(ngModel)]="user.mobileNumber" name="mobileNumber" #mobile="ngModel" required pattern="[0-9]{10}" />
+          <div class="text-danger small" *ngIf="mobile.touched && mobile.invalid">Enter 10-digit number</div>
         </div>
 
         <!-- Role -->
-        <div class="form-group">
-          <label for="userRole">Role <span class="required">*</span></label>
-          <select
-            id="userRole"
-            name="userRole"
-            class="form-control"
-            [(ngModel)]="user.userRole"
-            required
-            #userRole="ngModel"
-            [class.is-invalid]="userRole.touched && userRole.invalid"
-          >
-            <option value="" disabled selected>Choose your role</option>
-            <option *ngFor="let r of roles" [value]="r" style="color:black">{{ r }}</option>
+        <div class="mb-4">
+          <label class="form-label">Role <span class="text-danger">*</span></label>
+          <select class="form-select" [(ngModel)]="user.userRole" name="userRole" required #role="ngModel">
+            <option value="" disabled>Select role</option>
+            <option *ngFor="let r of roles" [value]="r" style="color: black;">{{ r }}</option>
           </select>
-          <div class="error-text" *ngIf="userRole.touched && userRole.invalid">
-            <small>Please select a role.</small>
-          </div>
         </div>
 
-        <!-- Submit Button -->
-        <button 
-          type="submit" 
-          class="btn btn-primary w-100"
-          [disabled]="f.invalid || loading">
-          <span *ngIf="!loading">Create Account</span>
-          <span *ngIf="loading">
-            <span class="spinner"></span> Creating Account...
-          </span>
+
+        <button type="submit" class="btn btn-primary w-100" [disabled]="f.invalid || loading">
+          <span *ngIf="!loading">Send OTP</span>
+          <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+          <span *ngIf="loading" class="ms-2">Sending OTP...</span>
         </button>
+
+        <!-- <div class="text-center mt-3">
+          <a routerLink="/login" class="text-decoration-none">Already have an account? Login</a>
+        </div> -->
+      </form>
+    </div>
+
+    <!-- STEP 2: OTP VERIFICATION (shown after OTP sent) -->
+    <div *ngIf="otpSent" class="text-center">
+      <h3 class="mb-4">Verify Your Email</h3>
+      <p class="text-muted">We sent a 6-digit OTP to</p>
+      <h5 class="mb-4">{{ user.email }}</h5>
+
+      <div class="mb-4">
+        <input 
+          type="text" 
+          class="form-control form-control-lg text-center" 
+          maxlength="6"
+          [(ngModel)]="otp" 
+          placeholder="Enter OTP"
+          
+          (keyup.enter)="verifyOtp()"
+        />
+      </div>
+
+      <button class="btn btn-success btn-lg w-100 mb-3" (click)="verifyOtp()" [disabled]="!otp || otp.length !== 6 || verifying">
+        <span *ngIf="!verifying">Verify OTP & Complete Registration</span>
+        <span *ngIf="verifying" class="spinner-border spinner-border-sm"></span>
+      </button>
+
+      <button class="btn btn-link" (click)="resendOtp()" [disabled]="resending">
+        <span *ngIf="!resending">Resend OTP</span>
+        <span *ngIf="resending">Sending...</span>
+      </button>
+    </div>
 
         <div class="text-center mt-4">
           <p class="text-muted">
@@ -160,11 +127,9 @@
             <a routerLink="/login" class="link-aero">Login here</a>
           </p>
         </div>
-      </form>
     </div>
 
-    <div class="brand-footer">
+    <!-- <div class="brand-footer">
       <p>© 2025 SUPPORTSPHERE — Make your world easy</p>
     </div>
-  </div>
-</div>
+  </div> -->

@@ -23,10 +23,7 @@
         </div>
 
         <div class="actions">
-          <button class="btn view-agent" (click)="viewAgent(fb.feedbackId)">
-            View Agent
-          </button>
-          <button class="btn view-ticket" (click)="viewTicket(fb.feedbackId)">
+          <button class="btn view-ticket" (click)="viewTicket(fb.ticketId)">
             View Ticket
           </button>
           <button class="btn delete" (click)="deleteFeedback(fb.feedbackId)">
@@ -38,16 +35,16 @@
 
     <!-- Pagination Section -->
     <div class="pagination-section">
-      <div class="pagination-info">
+      <!-- <div class="pagination-info">
         Showing {{ getShowingStart() }} to {{ getShowingEnd() }} of {{ feedbackList.length }} feedback{{ feedbackList.length !== 1 ? 's' : '' }}
-      </div>
+      </div> -->
 
       <div class="pagination-controls">
         <button 
           class="pagination-btn" 
           [disabled]="currentPage === 0"
           (click)="previousPage()">
-          Previous
+          <
         </button>
 
         <div class="page-numbers">
@@ -64,7 +61,7 @@
           class="pagination-btn"
           [disabled]="currentPage >= totalPages - 1"
           (click)="nextPage()">
-          Next
+          >
         </button>
       </div>
     </div>

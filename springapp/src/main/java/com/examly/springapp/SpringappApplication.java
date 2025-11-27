@@ -13,9 +13,9 @@ public class SpringappApplication {
 			.ignoreIfMalformed()
 			.ignoreIfMissing()
 			.load();
-
-			System.setProperty("DB_PASSWORD", dotenv.get("DB_PASSWORD"));
-
+   
+    	System.setProperty("DB_PASSWORD", dotenv.get("DB_PASSWORD"));
+		System.setProperty("EMAIL_PASSWORD", dotenv.get("EMAIL_PASSWORD"));
 		SpringApplication.run(SpringappApplication.class, args);
 	}
 

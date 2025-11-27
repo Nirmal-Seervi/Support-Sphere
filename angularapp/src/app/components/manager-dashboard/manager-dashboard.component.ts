@@ -5,10 +5,6 @@ import { Ticket } from 'src/app/models/ticket.model';
 import { FeedbackService } from 'src/app/services/feedback.service';
 import { SupportAgentService } from 'src/app/services/support-agent.service';
 import { TicketService } from 'src/app/services/ticket.service';
-import { Chart, registerables } from 'chart.js';
-import { concat } from 'rxjs';
-// Chart.register(DoughnutController,ArcElement,Tooltip,Legend);
-Chart.register(...registerables);
 @Component({
   selector: 'app-manager-dashboard',
   templateUrl: './manager-dashboard.component.html',
@@ -20,10 +16,18 @@ export class ManagerDashboardComponent implements OnInit {
   tickets:Ticket[]=[]
   feedbacks:Feedback[]=[]
   supportAgents:SupportAgent[]=[]
-  OpenCount:number=0
-  resolvedCount:number=0
+  satisfiedCount:number=0
+  unsatisfiedCount:number=0
+
+  happyClient:number=0
+  sadClient:number=0
+
   activeCount:number=0
   inactiveCount:number=0
+
+  newTicket:number=0;
+  OpenCount:number=0
+  resolvedCount:number=0
 
   
   
@@ -36,9 +40,25 @@ export class ManagerDashboardComponent implements OnInit {
         if(t.status==='Open'){
         this.OpenCount++}
         if(t.status==='Resolved')
-        this.resolvedCount++})
+        this.unsatisfiedCount++
+        if(t.status==='New')
+        this.newTicket++
+
+        if(t.status==='Resolved'){
+          if(t.satisfied){
+            this.happyClient++;
+          }
+          else{
+            this.sadClient++;
+          }
+        }
+      })
+      
     })
-    this.feedbackService.getAllFeedbacks().subscribe(data=>this.feedbacks=data)
+    this.feedbackService.getAllFeedbacks().subscribe(data=>{
+      this.feedbacks=data
+
+    })
     this.supportService.getAllAgents().subscribe(data=>{
       this.supportAgents=data
       this.supportAgents.forEach(a=>{

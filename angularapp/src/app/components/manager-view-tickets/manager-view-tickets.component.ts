@@ -30,11 +30,19 @@ export class ManagerViewTicketsComponent implements OnInit{
 
 
   constructor(private service:TicketService, private agentService:SupportAgentService, private router:Router){}
+  
   ngOnInit(): void {
+    this.getAllTickets();
+    this.getAllAvailableAgents();
+  }
+
+  getAllTickets(){
     this.service.getAllTickets().subscribe(data=>{
       this.tickets=data
       this.filteredTicket=data
     })
+  }
+  getAllAvailableAgents(){
     this.agentService.getAllAvailableAgents().subscribe(data=>{
       console.log(data);
       this.agents = data;
@@ -72,6 +80,7 @@ export class ManagerViewTicketsComponent implements OnInit{
     console.log(agentId)
     this.service.assignAgent(this.selectedTicketId,agentId).subscribe(data=>{
       console.log(data);
+      this.getAllTickets();
       this.isAssigned = true;
     })
   }

@@ -58,7 +58,10 @@ export class TicketManagementComponent implements OnInit{
     if(this.isEditMode)
     {
       this.success = true;
-      this.ticketService.updateTicket(this.id,this.ticket).subscribe(data=>console.log(data))
+      this.ticketService.updateTicket(this.id,this.ticket).subscribe(data=>{
+        console.log(data)
+        this.viewTickets()
+      })
     }
     else
     {
@@ -67,7 +70,7 @@ export class TicketManagementComponent implements OnInit{
         console.log(data);
         this.ticket=data;
         this.success = false;
-
+        this.viewTickets();
       })
     }
   }
@@ -77,10 +80,14 @@ export class TicketManagementComponent implements OnInit{
     form.resetForm();
     this.success=false
   }
+  getUserId(){
+    return this.authService.getAuthenticatedUserId();
+  }
 
   viewTickets()
   {
-    this.router.navigate(['/client/ticketsview/:',this.id])
+    console.log(this.getUserId());
+    this.router.navigate(['/client/ticketsview/',this.getUserId()])
   }
 
 

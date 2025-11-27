@@ -1,10 +1,3 @@
-.manager-layout {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    color: #e2e8f0;
-    font-family: 'Inter', sans-serif;
-  }
-  
   /* Navbar */
   .manager-nav {
     position: sticky;
@@ -17,6 +10,9 @@
     background: rgba(15, 23, 42, 0.8);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(184, 230, 255, 0.15);
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
   }
   
   .navbar-logo {
