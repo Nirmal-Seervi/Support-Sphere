@@ -26,6 +26,7 @@ import { JwtInterceptor } from './interceptors/jwt.interceptor';
 import { RoleGuard } from './guards/role.guard';
 import { CNavComponent } from './components/c-nav/c-nav.component';
 import { MNavComponent } from './components/m-nav/m-nav.component';
+import { DummyComponent } from './dummy/dummy.component';
 
 
 @NgModule({
@@ -51,6 +52,7 @@ import { MNavComponent } from './components/m-nav/m-nav.component';
     TicketManagementComponent,
     CNavComponent,
     MNavComponent,
+    DummyComponent,
   ],
   imports: [
     BrowserModule,
