@@ -42,9 +42,11 @@ export class ManagerViewTicketsComponent implements OnInit{
   }
 
   searchByTitleOrIssue(){
+    this.resetPagination()
     this.filteredTicket=this.tickets.filter(t=>t.title.toLowerCase().includes(this.search)||t.issueCategory.toLowerCase().includes(this.search))
   }
   getTicketsByPriority(){
+    this.resetPagination()
     if(this.selectedPriority==='All Priorities'){
       this.filteredTicket=[...this.tickets];
     }
@@ -84,4 +86,71 @@ export class ManagerViewTicketsComponent implements OnInit{
   closeModal() {
     this.showAssignModal = false;
   }
-}
+    
+    // Pagination properties
+    currentPage: number = 0;
+    pageSize: number = 5;
+    
+    // Computed properties
+    get totalPages(): number {
+      return Math.ceil(this.filteredTicket.length / this.pageSize);
+    }
+  
+    get paginatedTickets(): any[] {
+      const startIndex = this.currentPage * this.pageSize;
+      const endIndex = Math.min(startIndex + this.pageSize, this.filteredTicket.length);
+      return this.filteredTicket.slice(startIndex, endIndex);
+    }
+  
+    // Pagination methods
+    previousPage(): void {
+      if (this.currentPage > 0) {
+        this.currentPage--;
+      }
+    }
+  
+    nextPage(): void {
+      if (this.currentPage < this.totalPages - 1) {
+        this.currentPage++;
+      }
+    }
+  
+    goToPage(pageNumber: number): void {
+      if (pageNumber >= 0 && pageNumber < this.totalPages) {
+        this.currentPage = pageNumber;
+      }
+    }
+  
+    getVisiblePageNumbers(): number[] {
+      const totalVisiblePages = 5;
+      const halfVisiblePages = Math.floor(totalVisiblePages / 2);
+      
+      let startPage = Math.max(1, this.currentPage + 1 - halfVisiblePages);
+      let endPage = Math.min(this.totalPages, startPage + totalVisiblePages - 1);
+  
+      if (endPage - startPage + 1 < totalVisiblePages) {
+        startPage = Math.max(1, endPage - totalVisiblePages + 1);
+      }
+  
+      const pageNumbers: number[] = [];
+      for (let i = startPage; i <= endPage; i++) {
+        pageNumbers.push(i);
+      }
+      return pageNumbers;
+    }
+  
+    getShowingStart(): number {
+      return this.filteredTicket.length === 0 ? 0 : (this.currentPage * this.pageSize) + 1;
+    }
+  
+    getShowingEnd(): number {
+      const endIndex = Math.min((this.currentPage + 1) * this.pageSize, this.filteredTicket.length);
+      return Math.max(this.getShowingStart(), endIndex);
+    }
+  
+    // Call this method whenever filteredTicket changes (in searchByTitleOrIssue(), getTicketsByPriority(), etc.)
+    resetPagination(): void {
+      this.currentPage = 0;
+    }
+  }
+

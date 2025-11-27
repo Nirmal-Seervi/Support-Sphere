@@ -145,6 +145,74 @@ viewTicketDetails(ticketId:number){
   this.router.navigate(['/view-client-tickets',ticketId]);
 }
 
+// Pagination properties
+currentPage: number = 0;
+pageSize: number = 10;
 
+get totalPages(): number {
+  return Math.ceil(this.filteredTickets.length / this.pageSize);
+}
+
+get paginatedTickets(): any[] {
+  const startIndex = this.currentPage * this.pageSize;
+  const endIndex = Math.min(startIndex + this.pageSize, this.filteredTickets.length);
+  return this.filteredTickets.slice(startIndex, endIndex);
+}
+
+// Method to calculate the correct serial number for paginated results
+getSerialNumber(index: number): number {
+  return (this.currentPage * this.pageSize) + index + 1;
+}
+
+// Pagination methods
+previousPage(): void {
+  if (this.currentPage > 0) {
+    this.currentPage--;
+  }
+}
+
+nextPage(): void {
+  if (this.currentPage < this.totalPages - 1) {
+    this.currentPage++;
+  }
+}
+
+goToPage(pageNumber: number): void {
+  if (pageNumber >= 0 && pageNumber < this.totalPages) {
+    this.currentPage = pageNumber;
+  }
+}
+
+getVisiblePageNumbers(): number[] {
+  const totalVisiblePages = 5;
+  const halfVisiblePages = Math.floor(totalVisiblePages / 2);
+  
+  let startPage = Math.max(1, this.currentPage + 1 - halfVisiblePages);
+  let endPage = Math.min(this.totalPages, startPage + totalVisiblePages - 1);
+
+  if (endPage - startPage + 1 < totalVisiblePages) {
+    startPage = Math.max(1, endPage - totalVisiblePages + 1);
+  }
+
+  const pageNumbers: number[] = [];
+  for (let i = startPage; i <= endPage; i++) {
+    pageNumbers.push(i);
+  }
+  return pageNumbers;
+}
+
+getShowingStart(): number {
+  return this.filteredTickets.length === 0 ? 0 : (this.currentPage * this.pageSize) + 1;
+}
+
+getShowingEnd(): number {
+  const endIndex = Math.min((this.currentPage + 1) * this.pageSize, this.filteredTickets.length);
+  return Math.max(this.getShowingStart(), endIndex);
+}
+
+// Reset pagination when filtering or searching
+resetPagination(): void {
+  this.currentPage = 0;
+}
  
 }

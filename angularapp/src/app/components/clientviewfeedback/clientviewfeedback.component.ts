@@ -124,4 +124,73 @@ export class ClientviewfeedbackComponent implements OnInit {
       }
     });
   }
+  // Pagination properties
+currentPage: number = 0;
+pageSize: number = 5;
+
+get totalPages(): number {
+  return Math.ceil(this.feedbackList.length / this.pageSize);
+}
+
+get paginatedFeedbackList(): any[] {
+  const startIndex = this.currentPage * this.pageSize;
+  const endIndex = Math.min(startIndex + this.pageSize, this.feedbackList.length);
+  return this.feedbackList.slice(startIndex, endIndex);
+}
+
+// Method to calculate the correct serial number for paginated results
+getSerialNumber(index: number): number {
+  return (this.currentPage * this.pageSize) + index + 1;
+}
+
+// Pagination methods
+previousPage(): void {
+  if (this.currentPage > 0) {
+    this.currentPage--;
+  }
+}
+
+nextPage(): void {
+  if (this.currentPage < this.totalPages - 1) {
+    this.currentPage++;
+  }
+}
+
+goToPage(pageNumber: number): void {
+  if (pageNumber >= 0 && pageNumber < this.totalPages) {
+    this.currentPage = pageNumber;
+  }
+}
+
+getVisiblePageNumbers(): number[] {
+  const totalVisiblePages = 5;
+  const halfVisiblePages = Math.floor(totalVisiblePages / 2);
+  
+  let startPage = Math.max(1, this.currentPage + 1 - halfVisiblePages);
+  let endPage = Math.min(this.totalPages, startPage + totalVisiblePages - 1);
+
+  if (endPage - startPage + 1 < totalVisiblePages) {
+    startPage = Math.max(1, endPage - totalVisiblePages + 1);
+  }
+
+  const pageNumbers: number[] = [];
+  for (let i = startPage; i <= endPage; i++) {
+    pageNumbers.push(i);
+  }
+  return pageNumbers;
+}
+
+getShowingStart(): number {
+  return this.feedbackList.length === 0 ? 0 : (this.currentPage * this.pageSize) + 1;
+}
+
+getShowingEnd(): number {
+  const endIndex = Math.min((this.currentPage + 1) * this.pageSize, this.feedbackList.length);
+  return Math.max(this.getShowingStart(), endIndex);
+}
+
+// Method to reset pagination (call this whenever the feedback list is refreshed or filtered)
+resetPagination(): void {
+  this.currentPage = 0;
+}
 }
