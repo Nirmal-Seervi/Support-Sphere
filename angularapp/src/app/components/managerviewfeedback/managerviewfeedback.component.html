@@ -1,3 +1,4 @@
+<app-m-nav></app-m-nav>
 
 <div class="feedback-container">
   <h2 class="page-title">Customer Feedbacks</h2>
@@ -24,7 +25,8 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let f of filteredFeedBacks">
+        <!-- Changed from filteredFeedBacks to paginatedFeedbacks -->
+        <tr *ngFor="let f of paginatedFeedbacks">
           <td><strong>User {{ f.user.username }}</strong></td>
           <td class="feedback-text">{{ f.feedbackText }}</td>
           <td>
@@ -44,7 +46,6 @@
               Show Ticket
             </button>
           
-            <!-- Show Agent button only if ticket has an assigned agent -->
             <button class="btn-agent" 
                     (click)="openDetailModal('agent', f.ticket.supportAgent)"
                     *ngIf="f.ticket?.supportAgent">
@@ -59,13 +60,46 @@
       </tbody>
     </table>
 
-    <div class="no-data" *ngIf="filteredFeedBacks.length === 0">
+    <div class="no-data" *ngIf="paginatedFeedbacks.length === 0">
       No feedback found for the selected filter.
+    </div>
+  </div>
+
+  <!-- Pagination Section -->
+  <div class="pagination-section">
+    <!-- <div class="pagination-info">
+      Showing {{ getShowingStart() }} to {{ getShowingEnd() }} of {{ filteredFeedBacks.length }} feedback{{ filteredFeedBacks.length !== 1 ? 's' : '' }}
+    </div> -->
+
+    <div class="pagination-controls">
+      <button 
+        class="pagination-btn" 
+        [disabled]="currentPage === 0"
+        (click)="previousPage()">
+        <
+      </button>
+
+      <div class="page-numbers">
+        <button 
+          *ngFor="let page of getVisiblePageNumbers()"
+          class="pagination-btn page-number-btn"
+          [class.active]="page === currentPage + 1"
+          (click)="goToPage(page - 1)">
+          {{ page }}
+        </button>
+      </div>
+
+      <button 
+        class="pagination-btn"
+        [disabled]="currentPage >= totalPages - 1"
+        (click)="nextPage()">
+        >
+      </button>
     </div>
   </div>
 </div>
 
-<!-- Reusable Detail Modal -->
+<!-- Reusable Detail Modal (unchanged) -->
 <div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
   <div class="modal-content large" (click)="$event.stopPropagation()">
     <button class="close-btn" (click)="closeModal()">×</button>

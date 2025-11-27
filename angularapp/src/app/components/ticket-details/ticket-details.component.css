@@ -127,6 +127,11 @@
   transform: translateY(-5px);
   box-shadow: 0 15px 40px rgba(192, 132, 252, 0.5);
 }
+.feedback-btn:hover(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  color: #6e7e93;
+
+}
 .feedback-btn.disabled,
 .feedback-btn.disabled {
   background: rgba(255, 255, 255, 0.1);

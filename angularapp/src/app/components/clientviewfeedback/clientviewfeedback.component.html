@@ -1,43 +1,74 @@
-<div class="feedback-page">
-  <button class="back-btn" routerLink="/clientNav">Back</button>
+<app-c-nav></app-c-nav>
 
-  <h1 class="page-title">My Feedback</h1>
+<div class="feedback-page">
+  <h2 class="page-title">My Feedback</h2>
 
   <!-- Loading -->
   <div *ngIf="isLoading" class="empty-state">
     Loading your feedback...
   </div>
 
-  <!-- No Feedback -->
-  <div *ngIf="!isLoading && feedbackList.length === 0" class="empty-state">
-    No Feedback Found
-  </div>
+  <!-- Feedback List with Pagination -->
+  <div *ngIf="!isLoading && feedbackList.length > 0">
+    <div class="feedback-list">
+      <div class="feedback-card" *ngFor="let fb of paginatedFeedbackList; let i = index">
+        <div class="serial">{{ getSerialNumber(i) }}</div>
 
-  <!-- Feedback List -->
-  <div class="feedback-list" *ngIf="!isLoading && feedbackList.length > 0">
-    <div class="feedback-card" *ngFor="let fb of feedbackList; let i = index">
-      <div class="serial">{{ i + 1 }}</div>
+        <div class="feedback-text">
+          {{ fb.feedbackText }}
+        </div>
 
-      <div class="feedback-text">
-        {{ fb.feedbackText }}
+        <div class="rating">
+          <span class="stars">{{ fb.rating }} ★</span>
+        </div>
+
+        <div class="actions">
+          <button class="btn view-ticket" (click)="viewTicket(fb.ticketId)">
+            View Ticket
+          </button>
+          <button class="btn delete" (click)="deleteFeedback(fb.feedbackId)">
+            Delete
+          </button>
+        </div>
       </div>
+    </div>
 
-      <div class="rating">
-        <span class="stars">{{ fb.rating }} ★</span>
-      </div>
+    <!-- Pagination Section -->
+    <div class="pagination-section">
+      <!-- <div class="pagination-info">
+        Showing {{ getShowingStart() }} to {{ getShowingEnd() }} of {{ feedbackList.length }} feedback{{ feedbackList.length !== 1 ? 's' : '' }}
+      </div> -->
 
-      <div class="actions">
-        <button class="btn view-agent" (click)="viewAgent(fb.feedbackId)">
-          View Agent
+      <div class="pagination-controls">
+        <button 
+          class="pagination-btn" 
+          [disabled]="currentPage === 0"
+          (click)="previousPage()">
+          <
         </button>
-        <button class="btn view-ticket" (click)="viewTicket(fb.feedbackId)">
-          View Ticket
-        </button>
-        <button class="btn delete" (click)="deleteFeedback(fb.feedbackId)">
-          Delete
+
+        <div class="page-numbers">
+          <button 
+            *ngFor="let page of getVisiblePageNumbers()"
+            class="pagination-btn page-number-btn"
+            [class.active]="page === currentPage + 1"
+            (click)="goToPage(page - 1)">
+            {{ page }}
+          </button>
+        </div>
+
+        <button 
+          class="pagination-btn"
+          [disabled]="currentPage >= totalPages - 1"
+          (click)="nextPage()">
+          >
         </button>
       </div>
     </div>
   </div>
 
+  <!-- No Feedback -->
+  <div *ngIf="!isLoading && feedbackList.length === 0" class="empty-state">
+    No Feedback Found
+  </div>
 </div>

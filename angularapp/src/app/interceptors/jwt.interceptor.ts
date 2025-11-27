@@ -18,7 +18,7 @@ export class JwtInterceptor implements HttpInterceptor {
     console.log(basicAuthHeaderString)
  
     // URLs where token should NOT be added
-    const excludedUrls = ['/api/register', '/api/login'];
+    const excludedUrls = ['/api/register', '/api/login','api/verify-otp'];
  
     // Check if current request URL matches any excluded URL
     const shouldExclude = excludedUrls.some(url => request.url.includes(url));

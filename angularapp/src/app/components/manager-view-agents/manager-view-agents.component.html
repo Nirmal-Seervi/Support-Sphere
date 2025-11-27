@@ -1,45 +1,81 @@
-<div class="admin-agents-page">
+<app-m-nav></app-m-nav>
 
-    <h1 class="page-title">Manage Support Agents</h1>
-  
-    <div class="controls-bar">
-      <div class="search-box">
-        <input 
-          type="text" 
-          placeholder="Search by Name or Expertise" 
-          [(ngModel)]="search"
-          (input)="searchByNameOrExpertise()"
-        />
-      </div>
-  
-      <div class="filter-box">
-        <select [(ngModel)]="selectedStatus" (change)="filterByStatus()">
-          <option value=""></option>
-          <option *ngFor="let item of Status" [value]="item" style="color: black;">{{ item }}</option>
-        </select>
-      </div>
+<div class="admin-agents-page">
+  <h1 class="page-title">Manage Support Agents</h1>
+
+  <div class="controls-bar">
+    <div class="search-box">
+      <input 
+        type="text" 
+        placeholder="Search by Name or Expertise" 
+        [(ngModel)]="search"
+        (input)="searchByNameOrExpertise()"
+      />
     </div>
-  
-    <div class="agents-list">
-      <div *ngIf="filteredAgents.length === 0" class="empty-message">
-        No agents found.
-      </div>
-  
-      <div class="agent-row" *ngFor="let a of filteredAgents">
-        <div class="col name">{{ a.name }}</div>
-        <div class="col email">{{ a.email }}</div>
-        <div class="col phone">{{ a.phone }}</div>
-        <div class="col expertise">{{ a.expertise }}</div>
-        <div class="col status">
-          <span class="status-tag" [class.active]="a.status === 'Active'">
-            {{ a.status }}`
-          </span>
-        </div>
-        <div class="col actions">
-          <button class="btn edit" (click)="editAgent(a.agentId)">Edit</button>
-          <button class="btn delete" (click)="deleteAgent(a.agentId)">Delete</button>
-        </div>
-      </div>
+
+    <div class="filter-box">
+      <select [(ngModel)]="selectedStatus" (change)="filterByStatus()">
+        <option value=""></option>
+        <option *ngFor="let item of Status" [value]="item" style="color: black;">{{ item }}</option>
+      </select>
     </div>
-  
   </div>
+
+  <div class="agents-list">
+    <div *ngIf="paginatedAgents.length === 0" class="empty-message">
+      No agents found.
+    </div>
+
+    <div class="agent-row" *ngFor="let a of paginatedAgents">
+      <div class="col name">{{ a.name }}</div>
+      <div class="col email">{{ a.email }}</div>
+      <div class="col phone">{{ a.phone }}</div>
+      <div class="col expertise">{{ a.expertise }}</div>
+      <div class="col status">
+        <span class="status-tag" [class.active]="a.status === 'Active'">
+          {{ a.status }}
+        </span>
+      </div>
+      <div class="col actions">
+        <button class="btn edit" (click)="editAgent(a.agentId)">Edit</button>
+        <button class="btn delete" (click)="deleteAgent(a.agentId)">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination Section -->
+  <div class="pagination-section">
+    <!-- <div class="pagination-info">
+      Showing {{ getShowingStart() }} to {{ getShowingEnd() }} of {{ filteredAgents.length }} agents
+    </div> -->
+
+    <div class="pagination-controls">
+      <!-- Previous Button -->
+      <button 
+        class="pagination-btn" 
+        [disabled]="currentPage === 0"
+        (click)="previousPage()">
+        <
+      </button>
+
+      <!-- Page Numbers -->
+      <div class="page-numbers">
+        <button 
+          *ngFor="let page of getVisiblePageNumbers(); let i = index"
+          class="pagination-btn page-number-btn"
+          [class.active]="page === currentPage + 1"
+          (click)="goToPage(page - 1)">
+          {{ page }}
+        </button>
+      </div>
+
+      <!-- Next Button -->
+      <button 
+        class="pagination-btn"
+        [disabled]="currentPage >= totalPages - 1"
+        (click)="nextPage()">
+        >
+      </button>
+    </div>
+  </div>
+</div>

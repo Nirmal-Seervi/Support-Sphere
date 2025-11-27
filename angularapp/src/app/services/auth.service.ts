@@ -7,13 +7,11 @@ import { User } from '../models/user.model';
 import { Login } from '../models/login.model';
 
 export class AuthenticationBean {
- 
   constructor(
     public userId: number,
     public token: string,
     public role: string
   ) {}
- 
 }
 
 @Injectable({
@@ -21,72 +19,77 @@ export class AuthenticationBean {
 })
 export class AuthService {
 
+  // CHANGE THIS TO YOUR BACKEND URL (you already have it)
+  apiUrl = "https://8080-cdaecdfcccaffaebfdceacdebbafcfdecbeccfa.premiumproject.examly.io";
 
-  apiUrl="https://8080-ebebdfaffaebfdceacdebbafcfdecbeccfa.premiumproject.examly.io";
-  
 
-  private isLoggedInSubject = new BehaviorSubject <boolean> (this.hasToken());
+  private isLoggedInSubject = new BehaviorSubject<boolean>(this.hasToken());
   public isLoggedIn$ = this.isLoggedInSubject.asObservable();
 
-  constructor(private httpClient:HttpClient) { }
+  constructor(private httpClient: HttpClient) { }
 
-  register(user:User):Observable<any>{
-    console.log(user);
-    return this.httpClient.post(this.apiUrl+"/api/register",user);
+  // OLD register → REMOVE (we don't use it anymore)
+  // register(user: User): Observable<any> { ... }
+
+  // NEW: STEP 1 — SEND OTP ONLY (user not saved yet)
+  sendRegistrationOtp(user: User): Observable<any> {
+    return this.httpClient.post(`${this.apiUrl}/api/register`, user);
   }
 
-  login(login:Login): Observable<any> {
-    return this.httpClient.post<AuthenticationBean>( this.apiUrl+"/api/login",login).pipe(
+  // NEW: STEP 2 — VERIFY OTP & COMPLETE REGISTRATION
+  verifyRegistrationOtp(email: string, otp: string): Observable<any> {
+    return this.httpClient.post(`${this.apiUrl}/api/verify-otp`, { email, otp });
+  }
+
+  // LOGIN (unchanged — perfect)
+  login(login: Login): Observable<any> {
+    return this.httpClient.post<AuthenticationBean>(`${this.apiUrl}/api/login`, login).pipe(
       map(data => {
-    //console.log(data)
-    localStorage.setItem('userId', "" + data["userId"]);
-    localStorage.setItem('role', data["userRole"]);
-    localStorage.setItem('username', login.email);
-    localStorage.setItem('token',`Bearer ${data["token"]}`  );
-    //console.log(localStorage)
-    this.isLoggedInSubject.next(true);
-    return data;
-    })
+        localStorage.setItem('userId', "" + data["userId"]);
+        localStorage.setItem('role', data["userRole"] || data["role"]);
+        localStorage.setItem('username', login.email);
+        localStorage.setItem('token', `Bearer ${data["token"]}`);
+        this.isLoggedInSubject.next(true);
+        return data;
+      })
     );
   }
+
+  // ALL YOUR OTHER METHODS (keep them — they are perfect)
   getAuthenticatedUserId(): number {
     return parseInt(localStorage.getItem('userId') || '0');
   }
- 
+
   getRole(): string | null {
     return localStorage.getItem('role');
   }
- 
+
   getAuthenticatedUser(): string | null {
     return localStorage.getItem('username');
   }
- 
+
   getUsername(): string | null {
     return localStorage.getItem('username');
   }
- 
+
   getAuthenticatedToken(): string | null {
     if (this.getAuthenticatedUser())
-    return localStorage.getItem('token');
+      return localStorage.getItem('token');
     return null;
   }
- 
+
   isClient(): boolean {
-    console.log(localStorage)
-    let role = localStorage.getItem('role');
-    return role === 'Client';
+    return localStorage.getItem('role') === 'Client';
   }
- 
+
   isManager(): boolean {
-    let role = localStorage.getItem('role');
-    return role === 'Manager';
+    return localStorage.getItem('role') === 'Manager';
   }
- 
+
   isUserLoggedIn(): boolean {
-    let user = localStorage.getItem('username');
-    return (!!user);
+    return !!localStorage.getItem('username');
   }
- 
+
   logout(): void {
     localStorage.removeItem('username');
     localStorage.removeItem('token');
@@ -94,12 +97,8 @@ export class AuthService {
     localStorage.removeItem('role');
     this.isLoggedInSubject.next(false);
   }
- 
+
   private hasToken(): boolean {
     return !!localStorage.getItem('token');
   }
- 
 }
- 
-  
-

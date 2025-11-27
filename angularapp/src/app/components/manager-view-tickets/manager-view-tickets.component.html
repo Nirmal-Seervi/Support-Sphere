@@ -1,3 +1,5 @@
+<app-m-nav></app-m-nav>
+
 <div class="tickets-container">
     <h2 class="page-title">All Tickets</h2>
   
@@ -10,6 +12,13 @@
         [(ngModel)]="search" 
         (input)="searchByTitleOrIssue()"
         class="search-input">
+    </div>
+    
+    <div>
+      <label>Filter by Priority:</label>
+      <select [(ngModel)]="selectedPriority" (change)="getTicketsByPriority()">
+        <option *ngFor="let priority of priorities" [value]="priority" style="color: black;">{{priority}}</option>
+      </select>
     </div>
   
     <!-- Tickets Table -->
@@ -27,7 +36,8 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let ticket of filteredTicket">
+          <!-- Only display paginated results -->
+          <tr *ngFor="let ticket of paginatedTickets">
             <td>{{ ticket.title }}</td>
             <td class="description">{{ ticket.description }}</td>
             <td>{{ ticket.issueCategory }}</td>
@@ -38,15 +48,13 @@
             </td>
             <td>
               <span class="badge status"
-        [ngClass]="{
-          'open'    : ticket.status === 'Open' || ticket.status === 'In Progress',
-          'resolved': ticket.status === 'Resolved' || ticket.status === 'Closed'
-        }">
-    {{ ticket.status }}
-  </span>
+                [ngClass]="{
+                  'open'    : ticket.status === 'Open' || ticket.status === 'In Progress',
+                  'resolved': ticket.status === 'Resolved' || ticket.status === 'Closed'
+                }">
+                {{ ticket.status }}
+              </span>
             </td>
-        
-            <!-- Agent Assigned Column -->
             <td [class.not-assigned]="!ticket.supportAgent">
               <ng-container *ngIf="ticket.supportAgent; else notAssigned">
                 <strong>{{ ticket.supportAgent.name }}</strong>
@@ -54,12 +62,7 @@
               </ng-container>
               <ng-template #notAssigned>Not Assigned</ng-template>
             </td>
-        
-            <!-- Action Column -->
             <td class="actions">
-              <!-- Show Assign button ONLY if:
-                   - Ticket is NOT Resolved/Closed
-                   - AND no agent is assigned yet -->
               <button 
                 class="btn-assign" 
                 (click)="assignTicket(ticket.ticketId)"
@@ -68,14 +71,10 @@
                        !ticket.supportAgent">
                 Assign Agent
               </button>
-        
-              <!-- Optional: Show a label when agent is already assigned -->
               <span class="already-assigned" 
                     *ngIf="ticket.supportAgent && ticket.status !== 'Resolved' && ticket.status !== 'Closed'">
                 Agent Assigned
               </span>
-        
-              <!-- Delete button (you can also restrict it if needed) -->
               <button class="btn-delete" (click)="deleteTicket(ticket.ticketId,ticket.status)">
                 Delete
               </button>
@@ -85,25 +84,57 @@
       </table>
   
       <!-- No Results Message -->
-      <div class="no-results" *ngIf="filteredTicket.length === 0">
-        No tickets found.
-      </div>
-    </div>
-    <!-- Assign Agent Modal -->
-<div class="modal-overlay" *ngIf="showAssignModal" (click)="closeModal()">
-  <div class="modal-content" (click)="$event.stopPropagation()">
-    <h3>Assign Agent to Ticket {{selectedTicketId}}</h3>
-
-    <div class="agent-list">
-      <div 
-        class="agent-option" 
-        *ngFor="let agent of agents" 
-        (click)="assignAgent(agent.agentId)">
-        <strong>{{agent.name}}</strong> <small>(ID: {{agent.agentId}})</small>
+      <div class="no-results" *ngIf="paginatedTickets.length === 0">
+        <p>No tickets found.</p>
       </div>
     </div>
 
-    <button class="btn-close-modal" (click)="closeModal()">Close</button>
-  </div>
+    <!-- Pagination Controls -->
+    <div class="pagination-section">
+      <!-- <div class="pagination-info">
+        Showing {{ getShowingStart() }} to {{ getShowingEnd() }} of {{ filteredTicket.length }} tickets
+      </div> -->
+      
+      <div class="pagination-controls">
+        <!-- Previous Button -->
+        <button 
+          class="pagination-btn" 
+          [disabled]="currentPage === 0"
+          (click)="previousPage()">
+          <
+        </button>
+
+        <!-- Page Numbers -->
+        <div class="page-numbers">
+          <button 
+            *ngFor="let page of getVisiblePageNumbers(); let i = index"
+            class="pagination-btn page-number-btn"
+            [class.active]="page === currentPage + 1"
+            (click)="goToPage(page - 1)">
+            {{ page }}
+          </button>
+        </div>
+
+        <!-- Next Button -->
+        <button 
+          class="pagination-btn"
+          [disabled]="currentPage >= totalPages - 1"
+          (click)="nextPage()">
+          >
+        </button>
+      </div>
+    </div>
+
+    <!-- Assign Agent Modal (unchanged) -->
+    <div class="modal-overlay" *ngIf="showAssignModal" (click)="closeModal()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <h3>Assign Agent to Ticket {{selectedTicketId}}</h3>
+        <div class="agent-list">
+          <div class="agent-option" *ngFor="let agent of agents" (click)="assignAgent(agent.agentId)">
+            <strong>{{agent.name}}</strong> <small>(ID: {{agent.agentId}})</small>
+          </div>
+        </div>
+        <button class="btn-close-modal" (click)="closeModal()">Close</button>
+      </div>
+    </div>
 </div>
-  </div>

@@ -1,4 +1,6 @@
 <!-- add-support-agent.component.html – PERFECT ALIGNMENT + SAME THEME -->
+<app-m-nav></app-m-nav>
+
 <div class="login-wrapper">
   <div class="login-container">
 
@@ -71,34 +73,33 @@
             </small>
           </div>
 
-          <!-- Status – beautiful custom select -->
-          <div class="form-field">
-            <label for="status">Status <span class="req">*</span></label>
-            <div class="custom-select-wrapper">
-              <select id="status" formControlName="status" class="input-field select">
-                <option value="" disabled style="color: black;">Select status</option>
-                <option value="Active" style="color: black;">Active</option>
-                <option value="Inactive" style="color: black;">Inactive</option>
-              </select>
-              <div class="select-arrow">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
+                      <!-- STATUS FIELD - SHOW ONLY IN EDIT MODE -->
+            <div class="form-field" *ngIf="!isAdd">
+              <label for="status">Status <span class="req">*</span></label>
+              <div class="custom-select-wrapper">
+                <select id="status" formControlName="status" class="input-field select">
+                  <option value="Active" style="color: black;">Active</option>
+                  <option value="Inactive" style="color: black;">Inactive</option>
+                </select>
+                <div class="select-arrow">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
               </div>
+              <small class="error-text" *ngIf="supportAgentForm.get('status')?.touched && supportAgentForm.get('status')?.invalid">
+                Status is required.
+              </small>
             </div>
-            <small class="error-text" *ngIf="supportAgentForm.get('status')?.touched && supportAgentForm.get('status')?.invalid">
-              Status is required.
-            </small>
-          </div>
 
-          <!-- Added Date -->
-          <div class="form-field">
-            <label for="addedDate">Added Date <span class="req">*</span></label>
-            <input id="addedDate" type="date" formControlName="addedDate" class="input-field" />
-            <small class="error-text" *ngIf="supportAgentForm.get('addedDate')?.touched && supportAgentForm.get('addedDate')?.invalid">
-              Added date is required.
-            </small>
-          </div>
+            <!-- ADDED DATE FIELD - SHOW ONLY IN EDIT MODE (readonly) -->
+            <div class="form-field" *ngIf="!isAdd">
+              <label for="addedDate">Added Date <span class="req">*</span></label>
+              <input id="addedDate" type="date" formControlName="addedDate" class="input-field" readonly />
+              <small class="error-text" *ngIf="supportAgentForm.get('addedDate')?.touched && supportAgentForm.get('addedDate')?.invalid">
+                Added date is required.
+              </small>
+            </div>
 
           <!-- Shift Timing -->
           <div class="form-field">
