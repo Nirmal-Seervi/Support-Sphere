@@ -18,7 +18,8 @@
   </div>
 
   <div class="feedback-action">
-    <button class="feedback-btn" (click)="addFeedback(ticket.ticketId)" [disabled]="ticket.status !== 'Resolved' ">
+    <button class="feedback-btn"  [disabled]="ticket.status !== 'Resolved' "
+    [class.disabled]="ticket.status === 'Resolved' || ticket.status === 'Closed'">
       Give Feedback
     </button>
 

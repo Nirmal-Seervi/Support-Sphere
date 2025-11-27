@@ -1,5 +1,3 @@
-/* MANAGER DASHBOARD - SupportSphere Premium Theme (Exact Match to Your Original Design) */
-
 .dashboard {
   min-height: 100vh;
   background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
@@ -8,7 +6,6 @@
   padding: 2rem 2rem 6rem;
 }
 
-/* Page Title */
 .dashboard h1 {
   text-align: center;
   font-size: 3.2rem;
@@ -21,7 +18,6 @@
   letter-spacing: -0.5px;
 }
 
-/* Summary Cards Section */
 .summary {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -47,7 +43,10 @@
 .summary-item::before {
   content: '';
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
+  top: 0; 
+  left: 0; 
+  right: 0; 
+  bottom: 0;
   background: linear-gradient(135deg, rgba(184, 230, 255, 0.1), transparent);
   opacity: 0;
   transition: opacity 0.4s ease;
@@ -83,13 +82,41 @@
   line-height: 1;
 }
 
-/* Optional: Add subtle icons or color accents per card (you can customize) */
-.summary-item:nth-child(1) p { background: linear-gradient(to right, #60a5fa, #93c5fd); -webkit-background-clip: text; color: transparent; }
-.summary-item:nth-child(2) p { background: linear-gradient(to right, #34d399, #6ee7b7); -webkit-background-clip: text; color: transparent; }
-.summary-item:nth-child(3) p { background: linear-gradient(to right, #f87171, #fca5a5); -webkit-background-clip: text; color: transparent; }
-.summary-item:nth-child(4) p { background: linear-gradient(to right, #c084fc, #e9d5ff); -webkit-background-clip: text; color: transparent; }
+/* Specific gradient colors for each summary item */
+.summary-item:nth-child(1) p { 
+  background: linear-gradient(to right, #60a5fa, #93c5fd); 
+  -webkit-background-clip: text; 
+  background-clip: text; 
+}
 
-/* Responsive */
+.summary-item:nth-child(2) p { 
+  background: linear-gradient(to right, #34d399, #6ee7b7); 
+  -webkit-background-clip: text; 
+  background-clip: text; 
+}
+
+.summary-item:nth-child(3) p { 
+  background: linear-gradient(to right, #f87171, #fca5a5); 
+  -webkit-background-clip: text; 
+  background-clip: text; 
+}
+
+.summary-item:nth-child(4) p { 
+  background: linear-gradient(to right, #c084fc, #e9d5ff); 
+  -webkit-background-clip: text; 
+  background-clip: text; 
+}
+
+/* Styling for the agent status indicators */
+.summary-item small {
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: inline-block;
+  margin: 0.75rem 0.5rem 0 0;
+  line-height: 1.2;
+}
+
+/* Responsive design */
 @media (max-width: 768px) {
   .dashboard h1 {
     font-size: 2.6rem;

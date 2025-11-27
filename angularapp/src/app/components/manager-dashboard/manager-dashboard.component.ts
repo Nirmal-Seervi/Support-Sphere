@@ -26,6 +26,10 @@ export class ManagerDashboardComponent implements OnInit {
   inactiveCount:number=0
 
   newTicket:number=0;
+  OpenCount:number=0
+  resolvedCount:number=0
+
+  
   
   constructor(private service:TicketService,private feedbackService:FeedbackService,private supportService:SupportAgentService){}
   ngOnInit(): void {
@@ -34,7 +38,7 @@ export class ManagerDashboardComponent implements OnInit {
       console.log(data)
       this.tickets.forEach(t => {
         if(t.status==='Open'){
-        this.satisfiedCount++}
+        this.OpenCount++}
         if(t.status==='Resolved')
         this.unsatisfiedCount++
         if(t.status==='New')
@@ -67,7 +71,6 @@ export class ManagerDashboardComponent implements OnInit {
       })
     })
   }
-  
 
   }
 

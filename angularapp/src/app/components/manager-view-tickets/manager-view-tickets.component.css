@@ -280,4 +280,120 @@ select {
   margin-bottom: 2rem;
   padding: 0 0.5rem;
 }
+/* Pagination Styles - Maintaining existing theme */
 
+.pagination-section {
+  max-width: 900px;
+  margin-left: 32rem ;
+  padding: 5px;
+  border-radius: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pagination-info {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pagination-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.2rem;
+  background: rgba(184, 230, 255, 0.12);
+  color: #B8E6FF;
+  border: 1px solid rgba(184, 230, 255, 0.25);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background: rgba(184, 230, 255, 0.2);
+  border-color: #B8E6FF;
+  color: #e2e8f0;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(184, 230, 255, 0.15);
+}
+
+.pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.page-number-btn {
+  min-width: 42px;
+  height: 42px;
+  padding: 0.5rem;
+  justify-content: center;
+}
+
+.page-number-btn.active {
+  background: #B8E6FF;
+  color: #0f172a;
+  border-color: #B8E6FF;
+  box-shadow: 0 4px 12px rgba(184, 230, 255, 0.3);
+}
+
+.page-numbers {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Responsive pagination adjustments */
+@media (max-width: 768px) {
+  .pagination-section {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .pagination-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pagination-btn {
+    padding: 0.65rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .page-number-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagination-btn {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .page-number-btn {
+    min-width: 32px;
+    height: 32px;
+    padding: 0.3rem;
+  }
+
+  .pagination-info {
+    font-size: 0.9rem;
+  }
+}
