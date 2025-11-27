@@ -1,5 +1,6 @@
 
 <!-- Overall page container -->
+<app-m-nav></app-m-nav>
 <div class="dashboard">
     <!-- Top summary (optional) -->
     <h1>DashBoard</h1>
@@ -8,6 +9,7 @@
       <div class="summary-item">
         <h3>Tickets</h3>
         <p>{{ tickets.length }}</p>
+        <small>New Ticket:{{newTicket}}</small>
       </div>
       <div class="summary-item">
         <h3>Open Tickets</h3>
@@ -16,10 +18,14 @@
       <div class="summary-item">
         <h3>Resolved Tickets</h3>
         <p>{{ unsatisfiedCount }}</p>
+        <small>Happy:{{happyClient}}</small><br>
+        <small>Sad:{{sadClient}}</small>
       </div>
       <div class="summary-item">
         <h3>Agents</h3>
         <p>{{ supportAgents.length }}</p>
+        <small >Active:{{inactiveCount}} </small><br>
+        <small >Inactive:{{activeCount}}</small>
       </div>
     </section>
   </div>

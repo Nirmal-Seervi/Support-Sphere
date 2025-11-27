@@ -21,6 +21,10 @@ export class ManagerViewTicketsComponent implements OnInit{
   selectedAgentId: number | null = null;
 
 
+  selectedPriority:string ='All Priorities';
+  priorities=['All Priorities','High','Medium','Low'];
+
+
   agents : SupportAgent[] = []
   isAssigned = false
 
@@ -48,6 +52,16 @@ export class ManagerViewTicketsComponent implements OnInit{
   searchByTitleOrIssue(){
     this.filteredTicket=this.tickets.filter(t=>t.title.toLowerCase().includes(this.search)||t.issueCategory.toLowerCase().includes(this.search))
   }
+  getTicketsByPriority(){
+    if(this.selectedPriority==='All Priorities'){
+      this.filteredTicket=[...this.tickets];
+    }
+    else{
+      this.filteredTicket=this.tickets.filter(t=>t.priority==this.selectedPriority)
+    }
+    
+  }
+
 
 
   assignTicket(ticketId: number) {

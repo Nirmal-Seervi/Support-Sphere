@@ -1,6 +1,6 @@
 <div class="container">
   <h1>Ticket Details</h1>
-  <button class="back-btn" (click)="back()">Back</button>
+  <!-- <button class="back-btn" (click)="back()">Back</button> -->
 
   <!-- Ticket Info -->
   <div class="ticket-card">
@@ -28,7 +28,7 @@
       (click)="openResolveModal()" 
       [disabled]="ticket.status === 'Resolved' || ticket.status === 'Closed'"
       [class.disabled]="ticket.status === 'Resolved' || ticket.status === 'Closed'">
-      Resolve Ticket
+      Close Ticket
     </button>
   </div>
 </div>

@@ -1,3 +1,5 @@
+<app-m-nav></app-m-nav>
+
 <div class="tickets-container">
     <h2 class="page-title">All Tickets</h2>
   
@@ -10,6 +12,12 @@
         [(ngModel)]="search" 
         (input)="searchByTitleOrIssue()"
         class="search-input">
+    </div>
+    <div>
+      <label>Filter by Priority:</label>
+      <select [(ngModel)]="selectedPriority" (change)="getTicketsByPriority()">
+        <option *ngFor="let priority of priorities" [value]="priority" style="color: black;">{{priority}}</option>
+      </select>
     </div>
   
     <!-- Tickets Table -->
